@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "658682655104",
+    "project_id": "mydataapp-a3750",
+    "storage_bucket": "mydataapp-a3750.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:658682655104:android:6e13b4d067810331a99165",
+        "android_client_info": {
+          "package_name": "com.company.mydata"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA46g-_YqLHG_J4bqr9LqFLMY5BgDAkZGM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
