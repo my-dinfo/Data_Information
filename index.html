@@ -169,26 +169,25 @@
                 width: 3rem !important;
                 max-width: none !important;
             }
-            aside#slide-menu.menu-hover-expanded,
             aside#slide-menu.menu-pinned-open {
                 width: 18rem !important;
                 box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.35) !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #slide-menu-header {
+            aside#slide-menu:not(.menu-pinned-open) #slide-menu-header {
                 justify-content: center !important;
                 padding: 0.5rem 0.25rem !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #slide-menu-scroll,
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #slide-menu-bottom {
+            aside#slide-menu:not(.menu-pinned-open) #slide-menu-scroll,
+            aside#slide-menu:not(.menu-pinned-open) #slide-menu-bottom {
                 padding-left: 0.25rem !important;
                 padding-right: 0.25rem !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #slide-menu-brand-text,
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #slide-menu-close-btn {
+            aside#slide-menu:not(.menu-pinned-open) #slide-menu-brand-text,
+            aside#slide-menu:not(.menu-pinned-open) #slide-menu-close-btn {
                 display: none !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) nav .nav-btn,
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #slide-menu-bottom .nav-btn {
+            aside#slide-menu:not(.menu-pinned-open) nav .nav-btn,
+            aside#slide-menu:not(.menu-pinned-open) #slide-menu-bottom .nav-btn {
                 width: 2.375rem !important;
                 min-height: 2.375rem !important;
                 height: 2.375rem !important;
@@ -199,38 +198,38 @@
                 padding-right: 0 !important;
                 gap: 0 !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) .nav-btn > span.flex-1 {
+            aside#slide-menu:not(.menu-pinned-open) .nav-btn > span.flex-1 {
                 flex: 0 0 auto !important;
                 gap: 0 !important;
                 justify-content: center !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) .nav-btn [data-menu-title-key],
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #nav-namelists-chevron,
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #nav-buildings-chevron,
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #nav-duty-chevron {
+            aside#slide-menu:not(.menu-pinned-open) .nav-btn [data-menu-title-key],
+            aside#slide-menu:not(.menu-pinned-open) #nav-namelists-chevron,
+            aside#slide-menu:not(.menu-pinned-open) #nav-buildings-chevron,
+            aside#slide-menu:not(.menu-pinned-open) #nav-duty-chevron {
                 display: none !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #nav-namelists-submenu,
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #nav-buildings-submenu,
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #nav-duty-submenu {
+            aside#slide-menu:not(.menu-pinned-open) #nav-namelists-submenu,
+            aside#slide-menu:not(.menu-pinned-open) #nav-buildings-submenu,
+            aside#slide-menu:not(.menu-pinned-open) #nav-duty-submenu {
                 display: none !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) .nav-btn[data-nav-parent-active="true"] {
-                background-color: #2563EB !important;
-                color: #FFFFFF !important;
-                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14) !important;
+            aside#slide-menu:not(.menu-pinned-open) .nav-btn[data-nav-parent-active="true"] {
+                background-color: #e5e7eb !important;
+                color: #111827 !important;
+                box-shadow: none !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #sidebar-user-profile {
+            aside#slide-menu:not(.menu-pinned-open) #sidebar-user-profile {
                 justify-content: center !important;
                 padding: 0.25rem 0 !important;
                 background: transparent !important;
                 border-color: transparent !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #sidebar-user-name,
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) .sidebar-logout-label {
+            aside#slide-menu:not(.menu-pinned-open) #sidebar-user-name,
+            aside#slide-menu:not(.menu-pinned-open) .sidebar-logout-label {
                 display: none !important;
             }
-            aside#slide-menu:not(.menu-hover-expanded):not(.menu-pinned-open) #sidebar-logout-btn {
+            aside#slide-menu:not(.menu-pinned-open) #sidebar-logout-btn {
                 width: 2.375rem !important;
                 height: 2.25rem !important;
                 padding: 0 !important;
@@ -306,15 +305,13 @@
         body:not(.role-admin) .role-admin-only {
             display: none !important;
         }
-        .compact-toolbar-control,
-        #absent-tab #absent-table-actions button {
+        .compact-toolbar-control {
             height: 24px !important;
             min-height: 24px !important;
             padding-top: 2px !important;
             padding-bottom: 2px !important;
         }
-        #absent-tab .filter-action-bar,
-        #absent-tab #absent-table-actions {
+        #absent-tab .filter-action-bar {
             align-items: center !important;
         }
         #personnel-tab .personnel-filter-control {
@@ -389,6 +386,11 @@
             padding: 0.4rem 0.6rem !important;
             border-radius: 5px !important;
             min-width: 0;
+        }
+        #civilian-master-title,
+        #custom-table-title,
+        #custom-table-subtable-title {
+            display: none !important;
         }
         .compact-stat-label,
         .compact-stat-value,
@@ -660,7 +662,7 @@
             .di-floating-card
         ) {
             background-color: #FFFFFF !important;
-            border: 1px solid rgba(226, 232, 240, 0.8) !important;
+            border: 1px solid #d1d5db !important;
             border-radius: 5px !important;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
         }
@@ -679,7 +681,7 @@
             .di-floating-card
         ) {
             background-color: #1E293B !important;
-            border-color: #334155 !important;
+            border-color: #475569 !important;
             border-radius: 5px !important;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
         }
@@ -893,6 +895,96 @@
             padding: 0.7rem 0.95rem !important;
             box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
         }
+        #detail-photo-wrap {
+            width: 100%;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .detail-profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #detail-photo-image-wrap,
+        .detail-profile-header > .passport-photo-box {
+            margin-inline: auto;
+        }
+        #personnel-modal #detail-personnel-view > div > div,
+        #personnel-modal #detail-personnel-custom-fields > div,
+        #civilian-master-detail-modal .di-detail-pill-card,
+        #dependent-detail-modal .di-detail-pill-card {
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+        }
+        #personnel-modal #detail-generic-view .di-detail-pill-card {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+        }
+        #personnel-modal #detail-generic-view .di-detail-pill-card > .modal-field-label {
+            width: 100% !important;
+            margin-bottom: 0.25rem !important;
+            white-space: normal !important;
+        }
+        #personnel-modal #detail-personnel-view > div > div > .modal-field-label,
+        #personnel-modal #detail-personnel-custom-fields > div > .modal-field-label,
+        #civilian-master-detail-modal .di-detail-pill-card > .modal-field-label,
+        #dependent-detail-modal .di-detail-pill-card > .modal-field-label {
+            width: auto !important;
+            min-width: 0 !important;
+            flex: 0 1 55%;
+            margin: 0 !important;
+            white-space: normal !important;
+        }
+        #personnel-modal #detail-generic-view .di-detail-pill-card > .detail-value-box {
+            width: 100% !important;
+            text-align: left !important;
+            justify-content: flex-start !important;
+            margin-left: 0 !important;
+        }
+        #personnel-modal #detail-generic-view .di-detail-pill-card.di-detail-pill-card-horizontal {
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+        }
+        #personnel-modal #detail-generic-view .di-detail-pill-card.di-detail-pill-card-horizontal > .modal-field-label {
+            width: auto !important;
+            min-width: 0 !important;
+            flex: 0 1 48%;
+            margin: 0 !important;
+            overflow: visible !important;
+            text-align: left !important;
+            text-overflow: clip !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere;
+        }
+        #personnel-modal #detail-generic-view .di-detail-pill-card.di-detail-pill-card-horizontal > .detail-value-box {
+            width: auto !important;
+            min-width: 0 !important;
+            flex: 1 1 52%;
+            margin-left: auto !important;
+            text-align: right !important;
+            white-space: pre-wrap !important;
+            overflow-wrap: anywhere;
+        }
+        #personnel-modal #detail-personnel-view > div > div > span:not(.modal-field-label),
+        #personnel-modal #detail-personnel-view > div > div > .detail-value-box,
+        #personnel-modal #detail-personnel-custom-fields > div > .detail-value-box,
+        #civilian-master-detail-modal .di-detail-pill-card > .detail-value-box,
+        #dependent-detail-modal .di-detail-pill-card > .detail-value-box {
+            width: auto !important;
+            min-width: 0 !important;
+            flex: 0 1 45%;
+            text-align: right !important;
+            justify-content: flex-end !important;
+            margin-left: auto !important;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        #personnel-modal #detail-generic-view .di-detail-pill-card > .detail-value-box {
+            white-space: pre-wrap;
+        }
         html.dark #detail-personnel-view > div > div,
         html.dark .di-detail-pill-card {
             background-color: #263348 !important;
@@ -936,6 +1028,12 @@
             border: 1px solid rgba(226, 232, 240, 0.9) !important;
             border-radius: 5px !important;
             box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06) !important;
+        }
+        #personnel-form-modal form :is(input:not([type="hidden"]):not([type="file"]), select, textarea) {
+            box-sizing: border-box !important;
+            height: 40px !important;
+            min-height: 40px !important;
+            line-height: 1.35 !important;
         }
         #auth-gateway-screen input,
         #auth-gateway-screen select,
@@ -1372,8 +1470,8 @@
             font-weight: 700 !important;
         }
         #bottom-floating-nav {
-            background: #1D676A !important;
-            border-color: rgba(169, 217, 217, 0.35) !important;
+            background: #e5e7eb !important;
+            border-color: #cbd5e1 !important;
             width: min(390px, calc(100vw - 1rem));
             max-width: calc(100vw - 1rem);
             height: 48px !important;
@@ -1386,8 +1484,8 @@
             padding-right: 0.45rem !important;
         }
         html.dark #bottom-floating-nav {
-            background: #1D676A !important;
-            border-color: rgba(118, 191, 191, 0.4) !important;
+            background: #e5e7eb !important;
+            border-color: #cbd5e1 !important;
         }
         #bottom-floating-nav #global-search-container {
             flex: 1 1 auto !important;
@@ -1422,7 +1520,7 @@
             justify-content: center !important;
             box-sizing: border-box !important;
             background-color: transparent !important;
-            color: #ffffff !important;
+            color: #111827 !important;
             border: none !important;
         }
         #bottom-floating-nav .bottom-nav-btn svg {
@@ -1442,11 +1540,11 @@
             }
         }
         html.dark #bottom-floating-nav .bottom-nav-btn {
-            color: #ffffff !important;
+            color: #111827 !important;
             border: none !important;
         }
         #bottom-floating-nav .bottom-nav-btn:hover {
-            background-color: rgba(255, 255, 255, 0.16) !important;
+            background-color: rgba(15, 23, 42, 0.08) !important;
         }
         #bottom-floating-nav #bottom-nav-search-toggle-btn.hidden {
             display: none !important;
@@ -1463,7 +1561,7 @@
         }
         #bottom-floating-nav #global-search-input {
             background-color: #ffffff !important;
-            border-color: rgba(255, 255, 255, 0.85) !important;
+            border-color: #d1d5db !important;
             color: #000000 !important;
         }
         #bottom-floating-nav #global-search-input::placeholder {
@@ -1471,8 +1569,38 @@
         }
         html.dark #bottom-floating-nav #global-search-input {
             background-color: #ffffff !important;
-            border-color: rgba(255, 255, 255, 0.85) !important;
+            border-color: #d1d5db !important;
             color: #000000 !important;
+        }
+        input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+        textarea {
+            border-color: #d1d5db !important;
+        }
+        .duty-subnav-button {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 0.35rem !important;
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            color: #475569 !important;
+        }
+        .duty-subnav-button svg {
+            width: 0.875rem !important;
+            height: 0.875rem !important;
+            flex-shrink: 0;
+        }
+        .duty-subnav-button.is-active {
+            background-color: #e5e7eb !important;
+            color: #111827 !important;
+        }
+        html.dark .duty-subnav-button {
+            color: #cbd5e1 !important;
+        }
+        html.dark .duty-subnav-button.is-active {
+            background-color: #d1d5db !important;
+            color: #111827 !important;
         }
         #prod-businesses-table,
         #quarters-table,
@@ -1816,6 +1944,86 @@
             from { opacity: 0; transform: translateY(-4px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
+        .main-table-action-bar {
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.25rem !important;
+        }
+        .main-table-action-button {
+            height: 28px !important;
+            min-height: 28px !important;
+            padding: 0.25rem 0.4rem !important;
+            border: 0 !important;
+            border-radius: 0.375rem !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #475569 !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            line-height: 1.25rem !important;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+        .main-table-action-button:not(.hidden) {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 0.3rem !important;
+        }
+        .main-table-action-button.hidden,
+        .main-table-action-button[hidden] {
+            display: none !important;
+        }
+        .main-table-action-button:hover {
+            background: transparent !important;
+            color: #2563eb !important;
+        }
+        html.dark .main-table-action-button {
+            color: #cbd5e1 !important;
+        }
+        html.dark .main-table-action-button:hover {
+            background: transparent !important;
+            color: #93c5fd !important;
+        }
+        .main-table-action-button > svg {
+            width: 0.875rem !important;
+            height: 0.875rem !important;
+            flex-shrink: 0;
+        }
+        #custom-table-count-pill {
+            border-color: #d1d5db !important;
+        }
+        html.dark #custom-table-count-pill {
+            border-color: #475569 !important;
+        }
+        aside#slide-menu .nav-btn {
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            color: #0f172a !important;
+        }
+        aside#slide-menu .nav-btn span {
+            color: inherit !important;
+        }
+        aside#slide-menu .nav-btn.is-active,
+        aside#slide-menu .nav-btn[data-nav-parent-active="true"] {
+            background: #1D676A !important;
+            color: #ffffff !important;
+        }
+        aside#slide-menu .nav-btn:not(.is-active):not([data-nav-parent-active="true"]):hover {
+            background: rgba(15, 23, 42, 0.06) !important;
+        }
+        html.dark aside#slide-menu .nav-btn {
+            color: #cbd5e1 !important;
+        }
+        html.dark aside#slide-menu .nav-btn.is-active,
+        html.dark aside#slide-menu .nav-btn[data-nav-parent-active="true"] {
+            background: #1D676A !important;
+            color: #ffffff !important;
+        }
+        html.dark aside#slide-menu .nav-btn:not(.is-active):not([data-nav-parent-active="true"]):hover {
+            background: rgba(255, 255, 255, 0.08) !important;
+        }
     </style>
 </head>
 <body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 h-screen overflow-hidden flex flex-col md:flex-row antialiased selection:bg-blue-600 selection:text-white">
@@ -1967,7 +2175,7 @@
         <!-- Scrollable Navigation Links -->
         <div id="slide-menu-scroll" class="flex-1 overflow-y-auto p-2.5 space-y-1.5">
             <nav class="flex flex-col gap-1">
-                <button id="nav-dashboard" onclick="switchTab('dashboard')" title="Dashboard Summary" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal bg-blue-600 text-white shadow-sm whitespace-nowrap transition">
+                <button id="nav-dashboard" onclick="switchTab('dashboard')" title="Dashboard Summary" aria-current="page" class="nav-btn is-active flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V19.5a.75.75 0 00.75.75H9.75v-5.25a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V20.25H18a.75.75 0 00.75-.75V9.75"/>
                     </svg>
@@ -2008,29 +2216,6 @@
                         </button>
                     </div>
                 </div>
-                <div data-nav-group="buildings" class="flex flex-col gap-1">
-                    <button type="button" id="nav-buildings" onclick="toggleBuildingsSubmenu()" title="အဆောက်အဦများစာရင်း" aria-expanded="false" aria-controls="nav-buildings-submenu" class="nav-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
-                        <span class="flex items-center gap-2 min-w-0 flex-1">
-                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819"/>
-                            </svg>
-                            <span data-menu-title-key="buildings" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">အဆောက်အဦများစာရင်း</span>
-                        </span>
-                        <svg id="nav-buildings-chevron" class="w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
-                        </svg>
-                    </button>
-                    <div id="nav-buildings-submenu" class="hidden flex flex-col gap-1 pl-4">
-                        <button type="button" id="nav-quarters" onclick="switchTab('quarters')" title="လိုင်းခန်းအဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="quarters" class="font-normal">လိုင်းခန်းအဆောက်အဦစာရင်း</span>
-                        </button>
-                        <button type="button" id="nav-workshop-buildings" onclick="switchTab('workshop-buildings')" title="အလုပ်ရုံ အဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="workshop-buildings" class="font-normal">အလုပ်ရုံ အဆောက်အဦစာရင်း</span>
-                        </button>
-                    </div>
-                </div>
                 <button id="nav-absent" onclick="switchTab('absent')" title="တန်းစီအင်အားစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/>
@@ -2066,22 +2251,48 @@
                 </div>
                 <button id="nav-armory" onclick="switchTab('armory')" title="ကြီးကြပ်/ကန့်သတ်ပစ္စည်းစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5l10 3.6-1.4 3.7L.8 9.2zM10.8 10.1l2.8 1.1 2.4 6.2h3.5l-3.8-7.5m-2.1 7.5L11 20m6.3-2.6 2.8 2.6"/>
+                        <circle cx="8.5" cy="17.2" r="2.3"/>
+                        <circle cx="18" cy="17.2" r="2.3"/>
                     </svg>
                     <span data-menu-title-key="armory" class="font-normal">ကြီးကြပ်/ကန့်သတ်ပစ္စည်းစာရင်း</span>
                 </button>
                 <button id="nav-prod" onclick="switchTab('prod')" title="ထုတ်လုပ်မှုစာရင်းရှင်းတမ်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m3.5 10 4-4 3 2 7-5m-4 0h4v4"/>
                     </svg>
                     <span data-menu-title-key="prod" class="font-normal">ထုတ်လုပ်မှုစာရင်းရှင်းတမ်း</span>
                 </button>
                 <button id="nav-prod-businesses" onclick="switchTab('prod-businesses')" title="လုပ်ငန်းခွဲများစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M4 10V20h16V10M4 4h16l2 6c0 2-3 2-4 0-1 2-3 2-4 0-1 2-3 2-4 0-1 2-3 2-4 0L4 10M9 20v-6h6v6"/>
                     </svg>
                     <span data-menu-title-key="prod-businesses" class="font-normal">လုပ်ငန်းခွဲများစာရင်း</span>
                 </button>
+                <div data-nav-group="buildings" class="flex flex-col gap-1">
+                    <button type="button" id="nav-buildings" onclick="toggleBuildingsSubmenu()" title="အဆောက်အဦများစာရင်း" aria-expanded="false" aria-controls="nav-buildings-submenu" class="nav-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                        <span class="flex items-center gap-2 min-w-0 flex-1">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819"/>
+                            </svg>
+                            <span data-menu-title-key="buildings" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">အဆောက်အဦများစာရင်း</span>
+                        </span>
+                        <svg id="nav-buildings-chevron" class="w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                        </svg>
+                    </button>
+                    <div id="nav-buildings-submenu" class="hidden flex flex-col gap-1 pl-4">
+                        <button type="button" id="nav-quarters" onclick="switchTab('quarters')" title="လိုင်းခန်းအဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
+                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
+                            <span data-menu-title-key="quarters" class="font-normal">လိုင်းခန်းအဆောက်အဦစာရင်း</span>
+                        </button>
+                        <button type="button" id="nav-workshop-buildings" onclick="switchTab('workshop-buildings')" title="အလုပ်ရုံ အဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
+                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
+                            <span data-menu-title-key="workshop-buildings" class="font-normal">အလုပ်ရုံ အဆောက်အဦစာရင်း</span>
+                        </button>
+                    </div>
+                </div>
                 <button id="nav-vehicles" onclick="switchTab('vehicles')" title="ယာဉ်အခြေပြဇယား" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
@@ -2269,12 +2480,6 @@
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
                         <div>
                             <h3 onclick="navigateFromDashboardToNameListMaster('')" title="Name List Master မျက်နှာပြင်သို့ သွားရန် နှိပ်ပါ" class="font-bold text-slate-900 dark:text-white text-xs cursor-pointer hover:text-blue-600 dark:hover:text-blue-400 transition">📊 ဌာနလိုက် အရာရှိ-စစ်သည်-ဝန်ထမ်း အင်အားစာရင်း</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-3">
-                            <span onclick="navigateFromDashboardToNameListMaster('အရာရှိ')" class="inline-flex items-center gap-1.5 cursor-pointer hover:text-blue-600 transition"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>အရာရှိ</span>
-                            <span onclick="navigateFromDashboardToNameListMaster('စစ်သည်')" class="inline-flex items-center gap-1.5 cursor-pointer hover:text-amber-600 transition"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>စစ်သည်</span>
-                            <span onclick="navigateFromDashboardToNameListMaster('အမြဲတမ်းဝန်ထမ်း')" class="inline-flex items-center gap-1.5 cursor-pointer hover:text-emerald-600 transition"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>အမြဲတမ်းဝန်ထမ်း</span>
-                            <span onclick="navigateFromDashboardToNameListMaster('အရပ်သားဝန်ထမ်း')" class="inline-flex items-center gap-1.5 cursor-pointer hover:text-purple-600 transition"><span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>အရပ်သားဝန်ထမ်း</span>
                         </div>
                     </div>
                     <div id="dashboard-personnel-composition-chart" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
@@ -2643,7 +2848,10 @@
                 <div class="space-y-2">
                     <div id="personnel-table-actions" class="flex flex-wrap items-center justify-end gap-2">
                         <button onclick="openPersonnelForm(-1)" class="role-write-action btn-action-light px-2.5 py-1 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
+                        <button onclick="triggerExcelImport('personnel')" class="role-write-action btn-action-light px-2.5 py-1 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                         <button onclick="exportPersonnelExcel()" class="btn-action-light px-2.5 py-1 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
+                        <button type="button" onclick="printMainTable('personnel-tab', 'ဝန်ထမ်းအင်အားစာရင်း')" class="btn-action-light px-2.5 py-1 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Print</button>
+                        <input type="file" id="p-excel-input" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleExcelImport(event, 'personnel')">
                     </div>
 
                     <!-- Search & Filter Bar -->
@@ -2736,7 +2944,7 @@
                 <!-- Table Action Bar (Matched to Dependents Tab) -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 id="civilian-master-title" class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Name List Master</h2>
-                    <div class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
+                    <div id="civilian-master-table-actions" class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
                         <button onclick="addCivilianMasterRecord()" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                         <button id="civilian-master-import-btn" onclick="triggerExcelImport('civilian-master')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                         <button onclick="exportCivilianMasterExcel()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
@@ -2863,6 +3071,7 @@
                         <button onclick="openDependentForm(-1)" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                         <button onclick="triggerExcelImport('dependents')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                         <button onclick="exportDependentsExcel()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
+                        <button type="button" onclick="printMainTable('dependents-tab', 'ရဲမေ-မှီခိုသူများစာရင်း')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Print</button>
                         <input type="file" id="dep-excel-input" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleExcelImport(event, 'dependents')">
                     </div>
                 </div>
@@ -2930,7 +3139,7 @@
                 </div>
 
                 <!-- Action Buttons (Add New, Import, Export, Print, Filter) -->
-                <div class="py-0.5 flex flex-wrap items-center justify-end gap-2">
+                <div id="quarters-table-actions" class="py-0.5 flex flex-wrap items-center justify-end gap-2">
                     <button type="button" onclick="addNewQuarterRow()" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                     <button type="button" onclick="triggerExcelImport('quarters')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                     <button type="button" onclick="exportQuartersExcel()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
@@ -3005,7 +3214,7 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="py-0.5 flex flex-wrap items-center justify-end gap-2">
+                <div id="wb-table-actions" class="py-0.5 flex flex-wrap items-center justify-end gap-2">
                     <button type="button" onclick="addNewWorkshopBuildingRow()" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                     <button type="button" onclick="triggerExcelImport('workshop-buildings')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                     <button type="button" onclick="exportWorkshopBuildingsExcel()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
@@ -3083,7 +3292,7 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="py-0.5 flex flex-wrap items-center justify-end gap-2">
+                <div id="veh-table-actions" class="py-0.5 flex flex-wrap items-center justify-end gap-2">
                     <button type="button" onclick="addNewVehicleRow()" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                     <button type="button" onclick="triggerExcelImport('vehicles')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                     <button type="button" onclick="exportVehiclesExcel()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
@@ -3152,6 +3361,7 @@
 
                 <!-- Top Action Bar (Import, Export, Print, Filter) -->
                 <div id="absent-top-actions" class="py-0.5 flex flex-wrap items-center justify-end gap-2">
+                    <button type="button" onclick="openNewAbsentPersonnelModal()" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                     <button type="button" onclick="triggerExcelImport('absent')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                     <button type="button" onclick="exportAbsentExcel()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
                     <button type="button" onclick="printAbsentScreen()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap inline-flex items-center gap-1" title="Print">
@@ -3219,7 +3429,7 @@
                 <!-- Table 2: ပျက်ကွက်အင်အားစာရင်း (ပျက်ကွက်အကြောင်းအရင်းအလိုက်) -->
                 <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
                     <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-700/70 border-b border-slate-200 dark:border-slate-600 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                        <span class="font-bold text-xs text-slate-900 dark:text-white">📋 ပျက်ကွက်အင်အားစာရင်း</span>
+                        <span class="section-heading-bold font-bold text-xs text-slate-900 dark:text-white">📋 ပျက်ကွက်အင်အားစာရင်း</span>
                         <div class="role-write-action flex items-center gap-1.5 w-full sm:w-auto">
                             <input type="text" id="new-absent-reason-input" placeholder="အကြောင်းအရင်းအသစ်..." class="compact-toolbar-control flex-1 sm:w-48 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-0.5 text-xs outline-none">
                             <button onclick="addCustomAbsentReasonCategory()" class="compact-toolbar-control btn-action-light inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg font-bold text-xs whitespace-nowrap transition">Add New</button>
@@ -3251,13 +3461,10 @@
                     <div id="absent-detail-header" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-700/70 border-b border-slate-200 dark:border-slate-600 flex flex-col gap-2">
                         <div class="flex items-center gap-2">
                             <span class="section-heading-bold font-bold text-xs text-slate-900 dark:text-white">📝 ပျက်ကွက်အမည်စာရင်း</span>
-                            <span id="absent-detail-count-badge" class="section-heading-bold px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-bold text-[11px]">၀ ဦး</span>
+                            <span id="absent-detail-count-badge" class="section-heading-bold px-2 py-0.5 rounded-full text-slate-700 dark:text-slate-200 font-bold text-[11px]">၀ ဦး</span>
                         </div>
                         <div class="filter-action-bar justify-end">
                             <input type="text" id="absent-search" oninput="resetTablePage('absent'); renderAbsentSummary()" placeholder="ပျက်ကွက်အမည်စာရင်း ရှာဖွေရန်..." class="hidden bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-1.5 text-xs outline-none">
-                            <div id="absent-table-actions" class="role-write-action flex items-center gap-1.5 ml-auto">
-                                <button onclick="openNewAbsentPersonnelModal()" class="compact-toolbar-control btn-action-light inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg font-bold text-xs whitespace-nowrap transition">Add New</button>
-                            </div>
                         </div>
                     </div>
                     <div id="absent-detail-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 md:hidden"></div>
@@ -3309,9 +3516,9 @@
                 <!-- Table Action Bar (Left: လုံခြုံရေးစုစုပေါင်း / တပ်တွင်းလုံခြုံရေး / တပ်ပြင်လုံခြုံရေး, Right: Add New, Import, Export, Print, Filter) -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="switchTab('duty')" class="px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap bg-blue-600 text-white border border-blue-600 cursor-pointer">လုံခြုံရေးစုစုပေါင်း</button>
-                        <button type="button" onclick="switchTab('duty-inside')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap cursor-pointer">တပ်တွင်းလုံခြုံရေး</button>
-                        <button type="button" onclick="switchTab('duty-outside')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap cursor-pointer">တပ်ပြင်လုံခြုံရေး</button>
+                        <button type="button" onclick="switchTab('duty')" class="duty-subnav-button is-active px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>လုံခြုံရေးစုစုပေါင်း</span></button>
+                        <button type="button" onclick="switchTab('duty-inside')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်တွင်းလုံခြုံရေး</span></button>
+                        <button type="button" onclick="switchTab('duty-outside')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်ပြင်လုံခြုံရေး</span></button>
                     </div>
                     <input type="text" id="duty-search" oninput="resetTablePage('duty'); renderSecurityDuty()" placeholder="လုံခြုံရေးတာဝန် ရှာဖွေရန်..." class="hidden w-full lg:flex-1 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-1.5 text-xs outline-none focus:border-blue-500">
                     <div id="duty-table-actions" class="flex flex-wrap items-center justify-end gap-2 ml-auto">
@@ -3409,11 +3616,12 @@
                 <!-- Action Bar (Left: လုံခြုံရေးစုစုပေါင်း / တပ်တွင်းလုံခြုံရေး / တပ်ပြင်လုံခြုံရေး, Right: Import, Export, Print, Filter) -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="switchTab('duty')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap cursor-pointer">လုံခြုံရေးစုစုပေါင်း</button>
-                        <button type="button" onclick="switchTab('duty-inside')" class="px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap bg-blue-600 text-white border border-blue-600 cursor-pointer">တပ်တွင်းလုံခြုံရေး</button>
-                        <button type="button" onclick="switchTab('duty-outside')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap cursor-pointer">တပ်ပြင်လုံခြုံရေး</button>
+                        <button type="button" onclick="switchTab('duty')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>လုံခြုံရေးစုစုပေါင်း</span></button>
+                        <button type="button" onclick="switchTab('duty-inside')" class="duty-subnav-button is-active px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်တွင်းလုံခြုံရေး</span></button>
+                        <button type="button" onclick="switchTab('duty-outside')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်ပြင်လုံခြုံရေး</span></button>
                     </div>
-                    <div class="flex flex-wrap items-center justify-end gap-2 ml-auto">
+                    <div id="duty-inside-table-actions" class="flex flex-wrap items-center justify-end gap-2 ml-auto">
+                        <button type="button" onclick="openDutyForm(-1, 'inside')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                         <button type="button" onclick="triggerExcelImport('duty-inside')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                         <button type="button" onclick="exportDutyRosterExcel('inside')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
                         <button type="button" onclick="printDutyScreen('inside')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap inline-flex items-center gap-1" title="Print">
@@ -3472,11 +3680,12 @@
                 <!-- Action Bar (Left: လုံခြုံရေးစုစုပေါင်း / တပ်တွင်းလုံခြုံရေး / တပ်ပြင်လုံခြုံရေး, Right: Import, Export, Print, Filter) -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="switchTab('duty')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap cursor-pointer">လုံခြုံရေးစုစုပေါင်း</button>
-                        <button type="button" onclick="switchTab('duty-inside')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap cursor-pointer">တပ်တွင်းလုံခြုံရေး</button>
-                        <button type="button" onclick="switchTab('duty-outside')" class="px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap bg-blue-600 text-white border border-blue-600 cursor-pointer">တပ်ပြင်လုံခြုံရေး</button>
+                        <button type="button" onclick="switchTab('duty')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>လုံခြုံရေးစုစုပေါင်း</span></button>
+                        <button type="button" onclick="switchTab('duty-inside')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်တွင်းလုံခြုံရေး</span></button>
+                        <button type="button" onclick="switchTab('duty-outside')" class="duty-subnav-button is-active px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်ပြင်လုံခြုံရေး</span></button>
                     </div>
-                    <div class="flex flex-wrap items-center justify-end gap-2 ml-auto">
+                    <div id="duty-outside-table-actions" class="flex flex-wrap items-center justify-end gap-2 ml-auto">
+                        <button type="button" onclick="openDutyForm(-1, 'outside')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                         <button type="button" onclick="triggerExcelImport('duty-outside')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                         <button type="button" onclick="exportDutyRosterExcel('outside')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
                         <button type="button" onclick="printDutyScreen('outside')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap inline-flex items-center gap-1" title="Print">
@@ -3799,7 +4008,7 @@
                         <span class="text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">ရက်စွဲ -</span>
                         <input type="date" id="pb-toolbar-date" onchange="onProdBusinessToolbarDateChange(this.value)" class="filter-select-clean py-1 text-xs font-normal text-slate-700 dark:text-slate-200 outline-none">
                     </div>
-                    <div class="flex flex-wrap items-center justify-end gap-2 ml-auto">
+                    <div id="pb-table-actions" class="flex flex-wrap items-center justify-end gap-2 ml-auto">
                         <button type="button" onclick="triggerExcelImport('prod-businesses')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                         <button type="button" onclick="exportProdBusinessesExcel()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
                         <button type="button" onclick="printProdBusinessesScreen()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap inline-flex items-center gap-1" title="Print">
@@ -3949,6 +4158,7 @@
                         <button onclick="openNewUserFormModal()" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                         <button onclick="triggerExcelImport('users')" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
                         <button onclick="exportUsersExcel()" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
+                        <button type="button" onclick="printMainTable('users-tab', 'အသုံးပြုသူစာရင်း')" class="btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Print</button>
                         <input type="file" id="u-excel-input" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleExcelImport(event, 'users')">
                     </div>
                 </div>
@@ -4438,7 +4648,8 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                             <div>
                                 <label for="veh-modal-group" class="block text-slate-600 dark:text-slate-300 font-semibold mb-1">ယာဉ်အုပ်စု</label>
-                                <select id="veh-modal-group" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-2 outline-none focus:border-blue-500"></select>
+                                <select id="veh-modal-group" onchange="toggleVehicleCustomGroup()" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-2 outline-none focus:border-blue-500"></select>
+                                <input id="veh-modal-group-custom" type="text" aria-label="Custom vehicle group" placeholder="Custom group..." class="hidden w-full mt-1 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-2 outline-none focus:border-blue-500">
                             </div>
                             <div>
                                 <label for="veh-modal-vehicleName" class="block text-slate-600 dark:text-slate-300 font-semibold mb-1">ယာဉ်အမျိုးအမည်</label>
@@ -5004,6 +5215,14 @@
                     </div>
                 </div>
 
+                <div id="custom-table-actions" class="flex flex-wrap items-center justify-end gap-2">
+                    <button type="button" onclick="openCustomTableRowModal(-1)" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
+                    <button type="button" onclick="triggerCustomTableExcelImport()" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
+                    <button type="button" onclick="exportActiveCustomTableExcel()" class="btn-action-light px-2.5 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
+                    <button type="button" onclick="printMainTable('custom-table-tab')" class="btn-action-light px-2.5 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Print</button>
+                    <input type="file" id="custom-table-excel-input" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleCustomTableExcelImport(event)">
+                </div>
+
                 <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
                     <div class="px-4 py-3 bg-slate-100 dark:bg-slate-700/70 border-b border-slate-200 dark:border-slate-600 flex flex-wrap justify-between items-center gap-2">
                         <div class="flex flex-wrap items-center gap-2">
@@ -5012,10 +5231,6 @@
                         </div>
                         <div class="flex flex-wrap items-center justify-end gap-1.5 ml-auto">
                             <button onclick="openRenameCustomTableModal(activeCustomTableId)" class="role-write-action btn-action-light px-2.5 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Page Setup</button>
-                            <button onclick="triggerCustomTableExcelImport()" class="role-write-action btn-action-light px-2.5 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Import</button>
-                            <button onclick="exportActiveCustomTableExcel()" class="btn-action-light px-2.5 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Export</button>
-                            <input type="file" id="custom-table-excel-input" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleCustomTableExcelImport(event)">
-                            <button onclick="openCustomTableRowModal(-1)" class="role-write-action btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap">Add New</button>
                             <button onclick="confirmDeleteCustomTable(activeCustomTableId)" class="role-write-action px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 rounded-lg font-bold text-xs transition whitespace-nowrap">Delete Page</button>
                         </div>
                     </div>
@@ -5287,8 +5502,8 @@ var db = admin.firestore();</pre>
             </div>
             <div id="detail-drawer-body" class="p-4 sm:p-5 space-y-3 text-xs overflow-y-auto flex-1 bg-[#F8FAFC] dark:bg-slate-900/40">
                 <!-- Passport Photo -->
-                <div id="detail-photo-wrap" class="di-floating-card flex flex-wrap items-center justify-center sm:justify-start gap-4 bg-white dark:bg-slate-800 p-4 rounded-[5px] border border-slate-100 dark:border-slate-600 shadow-sm">
-                    <div class="flex flex-col items-center gap-1.5">
+                <div id="detail-photo-wrap" class="di-floating-card flex items-center justify-center gap-3 bg-white dark:bg-slate-800 p-4 rounded-[5px] border border-slate-100 dark:border-slate-600 shadow-sm">
+                    <div id="detail-photo-image-wrap" class="flex flex-col items-center gap-1.5">
                         <div id="detail-photo-container" class="passport-photo-box rounded-[5px] border border-slate-300 dark:border-slate-500 overflow-hidden bg-white dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 shadow-xs">
                             <span id="detail-avatar-fallback" class="text-2xl">👤</span>
                         </div>
@@ -5298,7 +5513,7 @@ var db = admin.firestore();</pre>
 
                 <!-- Standard Personnel Detail View -->
                 <div id="detail-personnel-view" class="space-y-4">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-300 dark:border-slate-600 shadow-xs">
+                    <div class="grid grid-cols-1 gap-3 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-300 dark:border-slate-600 shadow-xs">
                         <div class="min-w-0 w-full">
                             <span class="modal-field-label text-blue-900 dark:text-blue-200 block mb-1 truncate">ကိုယ်ပိုင်အမှတ်</span>
                             <span id="detail-id" class="w-full min-w-0 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700/70 px-3 py-2 text-slate-900 dark:text-white min-h-[36px] flex items-center whitespace-pre-wrap break-words">--</span>
@@ -5372,7 +5587,7 @@ var db = admin.firestore();</pre>
                             <span id="detail-remarks" class="w-full min-w-0 rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700/70 px-3 py-2 text-slate-900 dark:text-white min-h-[36px] flex items-center whitespace-pre-wrap break-words">--</span>
                         </div>
                     </div>
-                    <div id="detail-personnel-custom-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-300 dark:border-slate-600 shadow-xs"></div>
+                    <div id="detail-personnel-custom-fields" class="hidden grid grid-cols-1 gap-3 bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-300 dark:border-slate-600 shadow-xs"></div>
                 </div>
 
                 <!-- Dynamic Record Detail View (for Security Duty, Controlled List, Prod; Statement, User Management) -->
@@ -5388,7 +5603,7 @@ var db = admin.firestore();</pre>
     <div id="personnel-form-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden">
         <div class="bg-white dark:bg-slate-800 rounded-xl max-w-2xl w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden max-h-[92vh] flex flex-col modal-animate">
             <div class="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-800 text-white p-4 flex justify-between items-center flex-shrink-0">
-                <h3 id="personnel-form-title" class="font-bold text-xs text-white">ဝန်ထမ်းအချက်အလက် ပြင်ဆင်ရန်</h3>
+                <h3 id="personnel-form-title" class="font-bold text-xs text-white">အချက်အလက်များပြင်ဆင်ရန်</h3>
                 <button type="button" onclick="closePersonnelFormModal()" class="text-[#1D676A] hover:bg-[#ECF6F6] p-1.5 rounded-xl transition" title="ပိတ်မည်" aria-label="ပိတ်မည်"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
             </div>
             <form id="personnel-form" onsubmit="handleSavePersonnel(event)" class="p-4 sm:p-5 space-y-3 text-xs overflow-y-auto">
@@ -5836,6 +6051,7 @@ var db = admin.firestore();</pre>
         const FIREBASE_SERVICE_ACCOUNT_KEY = 'DI_FIREBASE_SERVICE_ACCOUNT_V1';
         const GSHEETS_CONFIG_KEY = 'DI_GSHEETS_CONFIG_V1';
         const GSHEETS_PENDING_SYNC_KEY = 'DI_GSHEETS_PENDING_SYNC_V1';
+        const MANUAL_OFFLINE_MODE_KEY = 'DI_MANUAL_OFFLINE_MODE_V1';
         const GSHEETS_ADMIN_AUTOPULL_KEY = 'DI_GSHEETS_ADMIN_AUTOPULL_V1';
         const GSHEETS_DEFAULTS_V2_KEY = 'DI_GSHEETS_DEFAULTS_OFF_V2';
         const GSHEETS_NONVIEWER_PREFS_KEY = 'DI_GSHEETS_NONVIEWER_PREFS_V1';
@@ -5939,6 +6155,7 @@ var db = admin.firestore();</pre>
         let firestoreNetworkListenersRegistered = false;
         let hasPendingCloudSync = localStorage.getItem(FIREBASE_PENDING_SYNC_KEY) === '1';
         let hasPendingGoogleSheetsSync = localStorage.getItem(GSHEETS_PENDING_SYNC_KEY) === '1';
+        let manualOfflineMode = localStorage.getItem(MANUAL_OFFLINE_MODE_KEY) === '1';
         let googleSheetsSyncInFlight = false;
         let googleSheetsNetworkListenersRegistered = false;
         let skipGoogleSheetsPushOnce = false;
@@ -6894,10 +7111,7 @@ var db = admin.firestore();</pre>
 
             const jumpInputId = `${containerId}-page-jump`;
             const rowsSelectId = `${containerId}-rows-select`;
-            const presetValues = ['10', '15', '20', '30', '50', '100'];
-            const currentSizeStr = activePageSize === 0 ? 'ALL' : String(activePageSize);
-            const isCustomValue = activePageSize > 0 && !presetValues.includes(currentSizeStr);
-            const selectedPreset = currentSizeStr === 'ALL' ? 'ALL' : currentSizeStr;
+            const rowsInputValue = activePageSize === 0 ? 'All' : toMyanmarNumerals(activePageSize);
             el.innerHTML = `
                 <div class="bg-white dark:bg-slate-800 px-3.5 py-2.5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row items-center justify-between gap-2 text-xs">
                     <div class="text-slate-600 dark:text-slate-300 font-semibold">
@@ -6915,21 +7129,21 @@ var db = admin.firestore();</pre>
                         </button>
                         <form onsubmit="event.preventDefault(); jumpToCustomTablePage('${key}', '${jumpInputId}', ${totalPages});" class="inline-flex items-center gap-1 pl-2 ml-0.5 border-l border-slate-200 dark:border-slate-700">
                             <label for="${jumpInputId}" class="text-[11px] text-slate-600 dark:text-slate-300 font-semibold whitespace-nowrap">Page</label>
-                            <input id="${jumpInputId}" type="text" inputmode="numeric" value="${safePage}" aria-label="Page number input" class="w-12 px-2 py-1 text-center text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white outline-none focus:border-blue-500">
+                            <input id="${jumpInputId}" type="text" inputmode="numeric" value="${toMyanmarNumerals(safePage)}" aria-label="Page number input" class="w-12 px-2 py-1 text-center text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white outline-none focus:border-blue-500">
                             <button type="submit" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-900 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-lg font-bold text-xs transition whitespace-nowrap">Go</button>
                         </form>
                         <div data-rows-per-page-control="${key}" class="inline-flex items-center gap-1 pl-2 ml-0.5 border-l border-slate-200 dark:border-slate-700">
                             <label for="${rowsSelectId}" class="text-[11px] text-slate-600 dark:text-slate-300 font-semibold whitespace-nowrap leading-none">Rows</label>
-                            <select id="${rowsSelectId}" data-auto-fit-select="true" onchange="onTablePageSizePresetChange('${key}', this.value)" aria-label="Rows per page" class="px-1 py-0 leading-tight text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-slate-900 dark:text-white outline-none focus:border-blue-500">
-                                <option value="10" ${selectedPreset === '10' ? 'selected' : ''}>၁၀</option>
-                                <option value="15" ${selectedPreset === '15' ? 'selected' : ''}>၁၅</option>
-                                <option value="20" ${selectedPreset === '20' ? 'selected' : ''}>၂၀</option>
-                                <option value="30" ${selectedPreset === '30' ? 'selected' : ''}>၃၀</option>
-                                <option value="50" ${selectedPreset === '50' ? 'selected' : ''}>၅၀</option>
-                                <option value="100" ${selectedPreset === '100' ? 'selected' : ''}>၁၀၀</option>
-                                ${isCustomValue ? `<option value="${escapeHtml(currentSizeStr)}" selected>${toMyanmarNumerals(activePageSize)}</option>` : ''}
-                                <option value="ALL" ${selectedPreset === 'ALL' ? 'selected' : ''}>All</option>
-                            </select>
+                            <input id="${rowsSelectId}" type="text" inputmode="numeric" list="${rowsSelectId}-options" data-auto-fit-select="true" value="${rowsInputValue}" onchange="onTablePageSizePresetChange('${key}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" aria-label="Rows per page" class="w-14 px-2 py-1 text-center text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-slate-900 dark:text-white outline-none focus:border-blue-500">
+                            <datalist id="${rowsSelectId}-options">
+                                <option value="၁၀"></option>
+                                <option value="၁၅"></option>
+                                <option value="၂၀"></option>
+                                <option value="၃၀"></option>
+                                <option value="၅၀"></option>
+                                <option value="၁၀၀"></option>
+                                <option value="All"></option>
+                            </datalist>
                         </div>
                     </div>
                 </div>
@@ -7740,13 +7954,13 @@ var db = admin.firestore();</pre>
             const el = slideMenuEl || document.getElementById('slide-menu');
             if (!el) return false;
             if (isDesktopSidebarRailMode()) {
-                return el.classList.contains('menu-hover-expanded') || el.classList.contains('menu-pinned-open');
+                return el.classList.contains('menu-pinned-open');
             }
             return !el.classList.contains('-translate-x-full');
         }
 
         let slideMenuHideTimer = null;
-        function toggleSlideMenu(forceState, options = {}) {
+        function toggleSlideMenu(forceState) {
             const slideMenu = document.getElementById('slide-menu');
             const backdrop = document.getElementById('slide-menu-backdrop');
             if (!slideMenu || !backdrop) return;
@@ -7758,11 +7972,14 @@ var db = admin.firestore();</pre>
                 backdrop.classList.remove('opacity-100', 'pointer-events-auto');
                 backdrop.classList.add('opacity-0', 'pointer-events-none', 'invisible');
                 if (shouldOpen) {
-                    slideMenu._hoverSuppressUntil = 0;
                     slideMenu.classList.add('menu-pinned-open');
                 } else {
-                    slideMenu.classList.remove('menu-pinned-open', 'menu-hover-expanded');
-                    slideMenu._hoverSuppressUntil = options.suppressHoverMs ? (Date.now() + options.suppressHoverMs) : 0;
+                    slideMenu.classList.remove('menu-pinned-open');
+                    Object.values(SIDEBAR_NAV_GROUPS).forEach(group => {
+                        if (!group.tabs.includes(activeTabKey)) {
+                            group.toggle(false);
+                        }
+                    });
                 }
                 return;
             }
@@ -7791,55 +8008,17 @@ var db = admin.firestore();</pre>
             }
         }
 
-        function initSidebarHoverMenu() {
+        function initSidebarClickMenu() {
             const slideMenu = document.getElementById('slide-menu');
-            if (!slideMenu || slideMenu.dataset.hoverMenuBound === 'true') return;
-            slideMenu.dataset.hoverMenuBound = 'true';
+            if (!slideMenu || slideMenu.dataset.clickMenuBound === 'true') return;
+            slideMenu.dataset.clickMenuBound = 'true';
 
-            const tryExpandOnHover = () => {
-                if (!isDesktopSidebarRailMode()) return;
-                if (slideMenu._hoverSuppressUntil && Date.now() < slideMenu._hoverSuppressUntil) return;
-                slideMenu.classList.remove('invisible', '-translate-x-full');
-                slideMenu.classList.add('menu-hover-expanded');
-            };
-
-            slideMenu.addEventListener('mouseenter', tryExpandOnHover);
-            slideMenu.addEventListener('mousemove', () => {
-                if (!slideMenu.classList.contains('menu-hover-expanded') && slideMenu._hoverSuppressUntil && Date.now() >= slideMenu._hoverSuppressUntil) {
-                    tryExpandOnHover();
-                }
-            });
-
-            slideMenu.addEventListener('mouseleave', () => {
-                slideMenu._hoverSuppressUntil = 0;
-                if (!isDesktopSidebarRailMode()) return;
-                slideMenu.classList.remove('menu-hover-expanded');
-                if (!slideMenu.classList.contains('menu-pinned-open')) {
-                    Object.values(SIDEBAR_NAV_GROUPS).forEach(group => {
-                        if (!group.tabs.includes(activeTabKey)) {
-                            group.toggle(false);
-                        }
-                    });
-                }
-            });
-
-            Object.entries(SIDEBAR_NAV_GROUPS).forEach(([groupKey, group]) => {
-                const groupEl = slideMenu.querySelector(`[data-nav-group="${groupKey}"]`);
-                if (!groupEl) return;
-                groupEl.addEventListener('mouseenter', () => {
-                    if (!isDesktopSidebarRailMode()) return;
-                    if (!isSlideMenuExpanded(slideMenu)) {
-                        slideMenu.classList.add('menu-hover-expanded');
-                    }
-                    group.toggle(true);
-                });
-                groupEl.addEventListener('mouseleave', () => {
-                    if (!isDesktopSidebarRailMode()) return;
-                    if (!group.tabs.includes(activeTabKey)) {
-                        group.toggle(false);
-                    }
-                });
-            });
+            slideMenu.addEventListener('click', event => {
+                if (!isDesktopSidebarRailMode() || isSlideMenuExpanded(slideMenu)) return;
+                toggleSlideMenu(true);
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }, true);
 
             const slideMenuScroll = document.getElementById('slide-menu-scroll');
             if (slideMenuScroll) {
@@ -7874,7 +8053,7 @@ var db = admin.firestore();</pre>
                 toggleSlideMenu(false);
             });
         }
-        initSidebarHoverMenu();
+        initSidebarClickMenu();
 
         let activeTabKey = 'dashboard';
         let tabHistoryStack = ['dashboard'];
@@ -7909,7 +8088,7 @@ var db = admin.firestore();</pre>
                 duty: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>',
                 'duty-inside': '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>',
                 'duty-outside': '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>',
-                armory: '<path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>',
+                armory: '<path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5l10 3.6-1.4 3.7L.8 9.2zM10.8 10.1l2.8 1.1 2.4 6.2h3.5l-3.8-7.5m-2.1 7.5L11 20m6.3-2.6 2.8 2.6"/><circle cx="8.5" cy="17.2" r="2.3"/><circle cx="18" cy="17.2" r="2.3"/>',
                 prod: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>',
                 'prod-businesses': '<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>',
                 'workshop-buildings': '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/>',
@@ -7992,7 +8171,7 @@ var db = admin.firestore();</pre>
             activeTabKey = tabName;
             if (typeof closeMultiSelectPopover === 'function') closeMultiSelectPopover();
             if (wasMenuOpen) {
-                toggleSlideMenu(false, { suppressHoverMs: isDesktopSidebarRailMode() ? 280 : 0 });
+                toggleSlideMenu(false);
             }
             if (typeof closeHeaderGoogleSheetsPopup === 'function') closeHeaderGoogleSheetsPopup();
             const mainWorkspace = document.getElementById('main-workspace');
@@ -8000,6 +8179,10 @@ var db = admin.firestore();</pre>
             if (typeof updateFloatingScrollButton === 'function') updateFloatingScrollButton();
             const headerTitleEl = document.getElementById('page-header-title');
             const headerIconEl = document.getElementById('page-header-icon');
+            headerTitleEl?.classList.remove('hidden');
+            if (typeof initializeMainTableActionBars === 'function') {
+                initializeMainTableActionBars();
+            }
 
             if (tabRenderFrameId && typeof cancelAnimationFrame === 'function') {
                 cancelAnimationFrame(tabRenderFrameId);
@@ -8041,13 +8224,15 @@ var db = admin.firestore();</pre>
                     if (headerTitleEl) headerTitleEl.textContent = localizeDisplayText(tbl.title);
 
                     document.querySelectorAll('.nav-btn').forEach(btn => {
-                        btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                        btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm', 'is-active');
+                        btn.removeAttribute('aria-current');
                         btn.classList.add('text-slate-700', 'dark:text-slate-300', 'hover:bg-slate-300', 'dark:hover:bg-slate-700');
                     });
                     const customNavBtn = document.getElementById(`nav-custom-${customId}`);
                     if (customNavBtn) {
                         customNavBtn.classList.remove('text-slate-700', 'dark:text-slate-300', 'hover:bg-slate-300', 'dark:hover:bg-slate-700');
-                        customNavBtn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+                        customNavBtn.classList.add('is-active');
+                        customNavBtn.setAttribute('aria-current', 'page');
                     }
                     runScheduledOrSync(() => {
                         renderActiveCustomTable();
@@ -8142,7 +8327,8 @@ var db = admin.firestore();</pre>
             // Highlight active sidebar button & active parent rail icon
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.removeAttribute('data-nav-parent-active');
-                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                btn.removeAttribute('aria-current');
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm', 'is-active');
                 btn.classList.add('text-slate-700', 'dark:text-slate-300', 'hover:bg-slate-300', 'dark:hover:bg-slate-700');
             });
             const navIdMap = {
@@ -8156,7 +8342,8 @@ var db = admin.firestore();</pre>
             const activeNavBtn = document.getElementById(`nav-${navTargetKey}`);
             if (activeNavBtn) {
                 activeNavBtn.classList.remove('text-slate-700', 'dark:text-slate-300', 'hover:bg-slate-300', 'dark:hover:bg-slate-700');
-                activeNavBtn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+                activeNavBtn.classList.add('is-active');
+                activeNavBtn.setAttribute('aria-current', 'page');
             }
             Object.values(SIDEBAR_NAV_GROUPS).forEach(group => {
                 const isActiveGroup = group.tabs.includes(tabName);
@@ -8519,7 +8706,6 @@ var db = admin.firestore();</pre>
             'အချက်အလက်အသေးစိတ်': 'Record Details',
             'ကော်လံပြင်ရန်': 'Columns',
             '+ အသစ်ထည့်': '+ Add New',
-            '+ ထည့်ရန်': '+ Add',
             '+ Role အသစ်': '+ New Role',
             'မူလအတိုင်း': 'Reset Default',
             'မူလ': 'Default',
@@ -9053,7 +9239,7 @@ var db = admin.firestore();</pre>
             'ဓာတ်ပုံအသစ် ရွေးချယ်ရန်': 'Choose New Photo',
             'မူလပုံ ပြန်ထားမည်': 'Reset to Default Photo',
             'အသေးစိတ်ကိုယ်ရေးအချက်အလက်': 'Personal Details',
-            'ဝန်ထမ်းအချက်အလက် ပြင်ဆင်ရန်': 'Edit Personnel Info',
+            'အချက်အလက်များပြင်ဆင်ရန်': 'Edit Personnel Info',
             'ဝန်ထမ်းအချက်အလက်သစ် ထည့်သွင်းရန်': 'Add New Personnel',
             'ပျက်ကွက်ဝန်ထမ်း အချက်အလက်သစ် ထည့်သွင်းရန်': 'Add New Absent Personnel',
             'လုံခြုံရေးတာဝန် အသစ်ထည့်ရန်': 'Add Security Duty',
@@ -10784,6 +10970,13 @@ var db = admin.firestore();</pre>
             showToast('ကြေညာချက်တင်ပြီးပါပြီ', 'success');
         }
 
+        function getPersonnelDetailModalTitle(person) {
+            const displayId = String(person?.id || '').replace(/-/g, ' ').trim();
+            const rank = getRankFull(person?.rankFull || person?.rankAbbr);
+            const name = String(person?.name || '').trim();
+            return [displayId, rank, name].filter(Boolean).join(' ');
+        }
+
         function openPersonnelDetail(index) {
             const p = personnelData[index];
             if (!p) return;
@@ -10796,20 +10989,11 @@ var db = admin.firestore();</pre>
 
             const headerTitleEl = document.getElementById('detail-modal-header-title');
             const displayId = String(p.id || '').replace(/-/g, ' ');
-            const rankFull = getRankFull(p.rankFull || p.rankAbbr);
             if (headerTitleEl) {
-                const subMeta = [rankFull, displayId].filter(Boolean).join(' • ');
-                headerTitleEl.textContent = p.name
-                    ? (subMeta ? `${p.name} (${subMeta})` : p.name)
-                    : (subMeta || '-');
+                headerTitleEl.textContent = getPersonnelDetailModalTitle(p) || '-';
             }
 
-            const photoContainer = document.getElementById('detail-photo-container');
-            if (photoContainer) {
-                photoContainer.innerHTML = p.photo
-                    ? `<img src="${p.photo}" alt="${p.name}" class="w-full h-full object-cover">`
-                    : `<div class="flex flex-col items-center justify-center text-slate-400 gap-1"><span class="text-3xl">👤</span><span class="text-[10px]">No Photo</span></div>`;
-            }
+            renderDetailProfilePhoto(document.getElementById('detail-photo-container'), p.photo, p.name);
 
             const setText = (id, val) => {
                 const el = document.getElementById(id);
@@ -10822,7 +11006,7 @@ var db = admin.firestore();</pre>
             setText('detail-id', displayId);
             setText('detail-rank', getRankFull(p.rankFull || p.rankAbbr));
             setText('detail-fullname', p.name);
-            setText('detail-dept', p.deptAbbr || p.deptFull);
+            setText('detail-dept', getDeptFull(p.deptFull || p.deptAbbr));
             setText('detail-gender', p.gender || 'ကျား');
             setText('detail-dob', formatPersonnelDob(p.dob));
             setText('detail-nrc', p.nrc);
@@ -10863,6 +11047,11 @@ var db = admin.firestore();</pre>
                 }
             }
 
+            document.querySelectorAll('#detail-personnel-view .modal-field-label').forEach((label, index) => {
+                const text = String(label.textContent || '').replace(/^\s*[၀-၉\d]+[။.)]\s*/, '');
+                label.textContent = `${toMyanmarNumerals(index + 1)}။ ${text}`;
+            });
+
             const editBtn = document.getElementById('detail-edit-btn');
             if (editBtn) {
                 editBtn.classList.remove('hidden');
@@ -10874,7 +11063,7 @@ var db = admin.firestore();</pre>
             modal.classList.remove('hidden');
         }
 
-        function openGenericSlideDetail({ code, category, title, subtitle, icon = '📋', photo = '', fields = [], remarks = '', onEdit = null }) {
+        function openGenericSlideDetail({ code, category, title, subtitle, fields = [], remarks = '', onEdit = null, alignNonNameFields = false }) {
             const modal = document.getElementById('personnel-modal');
             const pView = document.getElementById('detail-personnel-view');
             const gView = document.getElementById('detail-generic-view');
@@ -10887,20 +11076,14 @@ var db = admin.firestore();</pre>
             if (headerTitleEl) headerTitleEl.textContent = title || 'အသေးစိတ်အချက်အလက်';
 
             const photoWrap = document.getElementById('detail-photo-wrap');
-            if (photoWrap) photoWrap.classList.toggle('hidden', !photo);
-
-            const photoContainer = document.getElementById('detail-photo-container');
-            if (photoContainer) {
-                photoContainer.innerHTML = photo
-                    ? `<img src="${photo}" alt="${title || ''}" class="w-full h-full object-cover">`
-                    : `<span class="text-3xl">${icon}</span>`;
-            }
+            if (photoWrap) photoWrap.classList.add('hidden');
+            document.getElementById('detail-photo-container')?.replaceChildren();
 
             const allEntries = [
-                ...fields.map(f => ({ label: f.label, value: f.value })),
+                ...fields.map(f => ({ label: f.label, value: f.value, isNameField: f.isNameField === true })),
                 ...(remarks ? [{ label: 'မှတ်ချက် (Remarks)', value: remarks }] : [])
             ];
-            gView.replaceChildren(buildUniformDetailCard(allEntries));
+            gView.replaceChildren(buildUniformDetailCard(allEntries, true, alignNonNameFields));
 
             const editBtn = document.getElementById('detail-edit-btn');
             if (editBtn) {
@@ -10969,7 +11152,8 @@ var db = admin.firestore();</pre>
                     { label: 'စတိုကျန်', value: formatRecordCellNum(w, 'storeQty', q.storeQty, '0') }
                 ],
                 remarks: w.remarks,
-                onEdit: () => selectArmoryForInlineEdit(index)
+                onEdit: () => selectArmoryForInlineEdit(index),
+                alignNonNameFields: true
             });
         }
 
@@ -10996,7 +11180,8 @@ var db = admin.firestore();</pre>
                     { label: 'Jan / Feb / Mar', value: `${formatRecordCellNum(item, 'jan', item.jan, '0')} / ${formatRecordCellNum(item, 'feb', item.feb, '0')} / ${formatRecordCellNum(item, 'mar', item.mar, '0')}` }
                 ],
                 remarks: item.remark,
-                onEdit: () => selectProdForInlineEdit(index)
+                onEdit: () => selectProdForInlineEdit(index),
+                alignNonNameFields: true
             });
         }
 
@@ -12414,22 +12599,6 @@ var db = admin.firestore();</pre>
         }
 
         function isNameListScreenTable(tableEl) {
-            if (!isScreenDataTable(tableEl)) return false;
-            const sec = tableEl.closest('section.tab-content');
-            const tabId = sec?.id || '';
-            if (
-                tabId === 'personnel-tab' ||
-                tabId === 'civilian-master-tab' ||
-                tabId === 'dependents-tab' ||
-                tabId === 'duty-tab' ||
-                tabId === 'duty-inside-tab' ||
-                tabId === 'duty-outside-tab'
-            ) {
-                return true;
-            }
-            if (tabId === 'absent-tab') {
-                return Boolean(tableEl.querySelector('#absent-personnel-detail-tbody'));
-            }
             return false;
         }
 
@@ -14365,6 +14534,104 @@ var db = admin.firestore();</pre>
             });
         }
 
+        function printMainTable(sectionId, titleText = '') {
+            const table = document.getElementById(sectionId)?.querySelector('table');
+            if (!table) {
+                showToast('Print ထုတ်ရန် ဇယားကွက်ကို ရှာမတွေ့ပါ', 'error');
+                return;
+            }
+
+            const printableTable = table.cloneNode(true);
+            printableTable.querySelectorAll('button, input, select, textarea').forEach(control => control.remove());
+            const rows = Array.from(printableTable.rows);
+            const columnCount = Math.max(0, ...rows.map(row => row.cells.length));
+            for (let columnIndex = columnCount - 1; columnIndex >= 0; columnIndex--) {
+                const cells = rows.map(row => row.cells[columnIndex]).filter(Boolean);
+                if (cells.length && cells.every(cell => !cell.textContent.trim() && !cell.querySelector('img, svg'))) {
+                    cells.forEach(cell => cell.remove());
+                }
+            }
+
+            const title = titleText || document.getElementById('custom-table-title')?.textContent.trim() || 'စာရင်း';
+            const rowCount = Array.from(printableTable.tBodies).reduce((total, tbody) => total + tbody.rows.length, 0);
+            const hasHeader = Array.from(printableTable.tHead?.rows || []).some(row => row.cells.length > 0);
+            if (!hasHeader && rowCount === 0) {
+                showToast('Print ထုတ်ရန် ဇယားကွက်အတွင်း အချက်အလက် မရှိပါ', 'info');
+                return;
+            }
+            const printStyles = `
+                @page { size: A4 landscape; margin: 8mm; }
+                #di-print-sheet h2 { margin: 0 0 4px !important; font-size: 15px !important; font-weight: 700 !important; }
+                #di-print-sheet .meta { font-size: 10px !important; color: #475569 !important; margin-bottom: 10px !important; }
+                #di-print-sheet table { width: 100% !important; border-collapse: collapse !important; }
+                #di-print-sheet th, #di-print-sheet td { border: 1px solid #cbd5e1 !important; padding: 5px 7px !important; font-size: 10px !important; }
+                #di-print-sheet th { background: #f1f5f9 !important; font-weight: 700 !important; }
+            `;
+            const bodyHtml = `<h2>${escapeHtml(title)}</h2><div class="meta">ထုတ်သည့်ရက်စွဲ - ${escapeHtml(toMyanmarNumerals(new Date().toLocaleDateString('en-GB')))} · စုစုပေါင်း - ${escapeHtml(toMyanmarNumerals(rowCount))} ခု</div>${printableTable.outerHTML}`;
+            printHtmlDocument(title, printStyles, bodyHtml);
+        }
+
+        function initializeMainTableActionBars() {
+            const actionBarIds = [
+                'personnel-table-actions',
+                'civilian-master-table-actions',
+                'dep-table-actions',
+                'quarters-table-actions',
+                'wb-table-actions',
+                'veh-table-actions',
+                'absent-top-actions',
+                'duty-table-actions',
+                'duty-inside-table-actions',
+                'duty-outside-table-actions',
+                'armory-table-actions',
+                'prod-table-actions',
+                'pb-table-actions',
+                'user-table-actions',
+                'custom-table-actions'
+            ];
+            const icons = {
+                add: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>',
+                import: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7 9m5-5 5 5M4 16.5v2A1.5 1.5 0 005.5 20h13a1.5 1.5 0 001.5-1.5v-2"/></svg>',
+                export: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0 5-5m-5 5-5-5M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>',
+                print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8V4h10v4M7 17H5a2 2 0 01-2-2v-5a2 2 0 012-2h14a2 2 0 012 2v5a2 2 0 01-2 2h-2M7 14h10v6H7z"/></svg>'
+            };
+            const classifyAction = handler => {
+                if (/triggerExcelImport|triggerCustomTableExcelImport/.test(handler)) return 'import';
+                if (/export[A-Z]/.test(handler)) return 'export';
+                if (/print[A-Z]|printMainTable/.test(handler)) return 'print';
+                if (/openPersonnelForm|addCivilianMasterRecord|openDependentForm|addNewQuarterRow|addNewWorkshopBuildingRow|addNewVehicleRow|openNewAbsentPersonnelModal|openDutyForm|openArmoryForm|openProdForm|addNewProdBusinessCard|openNewUserFormModal|openCustomTableRowModal/.test(handler)) return 'add';
+                return '';
+            };
+            const actionOrder = { add: 0, import: 1, export: 2, print: 3 };
+
+            actionBarIds.forEach(id => {
+                const bar = document.getElementById(id);
+                if (!bar) return;
+                bar.classList.add('main-table-action-bar');
+
+                const actions = Array.from(bar.children)
+                    .filter(child => child.tagName === 'BUTTON')
+                    .map(button => {
+                        const action = classifyAction(button.getAttribute('onclick') || '');
+                        if (!action) return null;
+                        button.classList.add('main-table-action-button');
+                        button.dataset.mainTableAction = action;
+                        button.setAttribute('aria-label', button.textContent.trim() || action);
+                        const existingIcon = button.querySelector('svg');
+                        if (existingIcon) {
+                            existingIcon.classList.add('main-table-action-icon');
+                        } else {
+                            button.insertAdjacentHTML('afterbegin', icons[action]);
+                        }
+                        return { button, action };
+                    })
+                    .filter(Boolean)
+                    .sort((left, right) => actionOrder[left.action] - actionOrder[right.action]);
+
+                actions.forEach(({ button }) => bar.appendChild(button));
+            });
+        }
+
         function ensureExcelLibrary() {
             if (typeof XLSX !== 'undefined') return true;
             showToast('Excel Library မရရှိနိုင်သေးပါ', 'error');
@@ -15693,6 +15960,10 @@ var db = admin.firestore();</pre>
         }
 
         async function syncToFirebaseFirestore(reason = 'auto_sync', notify = false) {
+            if (manualOfflineMode) {
+                updateFirebaseSyncUI('offline', 'Offline mode: use Google Sheets Get Data or Send Data to sync');
+                return;
+            }
             const docRef = getFirestoreMasterDocRef();
             const legacyRef = getFirestoreLegacyArtifactDocRef();
             if (!docRef && !legacyRef) {
@@ -15782,6 +16053,36 @@ var db = admin.firestore();</pre>
             }
         }
 
+        function enterManualOfflineMode() {
+            manualOfflineMode = true;
+            localStorage.setItem(MANUAL_OFFLINE_MODE_KEY, '1');
+
+            if (googleSheetsAutoPullTimer) {
+                clearInterval(googleSheetsAutoPullTimer);
+                googleSheetsAutoPullTimer = null;
+            }
+            if (typeof firestoreUnsubscribe === 'function') {
+                firestoreUnsubscribe();
+                firestoreUnsubscribe = null;
+            }
+            if (typeof legacyFirestoreUnsubscribe === 'function') {
+                legacyFirestoreUnsubscribe();
+                legacyFirestoreUnsubscribe = null;
+            }
+
+            if (firestoreDb && typeof firestoreDb.disableNetwork === 'function') {
+                firestoreDb.disableNetwork()
+                    .then(() => updateFirebaseSyncUI('offline', 'Offline mode: use Google Sheets Get Data or Send Data to sync'))
+                    .catch(err => {
+                        console.warn('Firestore offline-mode note:', err);
+                        updateFirebaseSyncUI('offline', `Offline mode; Firestore network pause failed: ${String(err?.message || err).slice(0, 80)}`);
+                    });
+            } else {
+                updateFirebaseSyncUI('offline', 'Offline mode: use Google Sheets Get Data or Send Data to sync');
+            }
+            updateGoogleSheetsSyncUI('offline', 'Offline mode: use Get Data or Send Data to sync');
+        }
+
         function initFirebaseFirestore() {
             try {
                 if (typeof firebase === 'undefined') {
@@ -15816,6 +16117,24 @@ var db = admin.firestore();</pre>
                         firestoreDb.settings({ ignoreUndefinedProperties: true });
                     } catch (settingsErr) {}
                     updateFirebaseSyncUI('connected');
+
+                    if (manualOfflineMode) {
+                        if (typeof firestoreUnsubscribe === 'function') firestoreUnsubscribe();
+                        if (typeof legacyFirestoreUnsubscribe === 'function') legacyFirestoreUnsubscribe();
+                        firestoreUnsubscribe = null;
+                        legacyFirestoreUnsubscribe = null;
+                        if (typeof firestoreDb.disableNetwork === 'function') {
+                            firestoreDb.disableNetwork()
+                                .then(() => updateFirebaseSyncUI('offline', 'Offline mode: use Google Sheets Get Data or Send Data to sync'))
+                                .catch(err => {
+                                    console.warn('Firestore offline initialization note:', err);
+                                    updateFirebaseSyncUI('offline', `Offline mode; Firestore network pause failed: ${String(err?.message || err).slice(0, 80)}`);
+                                });
+                        } else {
+                            updateFirebaseSyncUI('offline', 'Offline mode: use Google Sheets Get Data or Send Data to sync');
+                        }
+                        return;
+                    }
 
                     if (!firestoreNetworkListenersRegistered) {
                         window.addEventListener('online', () => {
@@ -17831,6 +18150,7 @@ function doGet(e) {
             const isConfigured = !!(GOOGLE_SHEETS_CONFIG && GOOGLE_SHEETS_CONFIG.webAppUrl);
             const effStatus = !isConfigured ? 'unconfigured' : status;
             const isQueued = effStatus === 'queued' || (effStatus === 'error' && hasPendingGoogleSheetsSync);
+            const isOffline = effStatus === 'offline';
 
             const isLoggedIn = Boolean(currentSessionUser);
             const isAdmin = typeof isCurrentUserAdmin === 'function' ? isCurrentUserAdmin() : false;
@@ -17839,6 +18159,7 @@ function doGet(e) {
                 effStatus === 'unconfigured' ? 'Google Sheets ချိတ်ဆက်မထားသေးပါ' :
                 effStatus === 'syncing' ? (isAdmin ? 'Google Sheets Syncing...' : 'Google Sheets Get Data Syncing...') :
                 isQueued ? 'Google Sheets Pending Sync' :
+                isOffline ? 'Google Sheets Offline (Local Data)' :
                 effStatus === 'error' ? 'Google Sheets Error' :
                 (isAdmin ? 'Google Sheets Sync (Send / Get Data)' : 'Google Sheets Sync: Get Data')
             );
@@ -17851,6 +18172,7 @@ function doGet(e) {
             const iconColorClass = effStatus === 'unconfigured' ? 'text-slate-300/70' :
                 effStatus === 'syncing' ? 'text-amber-300 animate-pulse' :
                 isQueued ? 'text-orange-400' :
+                isOffline ? 'text-slate-300' :
                 effStatus === 'error' ? 'text-rose-400' :
                 'text-emerald-400';
 
@@ -17868,6 +18190,7 @@ function doGet(e) {
                     effStatus === 'unconfigured' ? 'မချိတ်ဆက်ရသေးပါ' :
                     effStatus === 'syncing' ? 'Syncing...' :
                     isQueued ? 'Queued (Offline)' :
+                    isOffline ? 'Offline (Local)' :
                     effStatus === 'error' ? 'Sync Error' :
                     (GOOGLE_SHEETS_CONFIG.spreadsheetName ? `Connected: ${GOOGLE_SHEETS_CONFIG.spreadsheetName}` : 'Connected')
                 );
@@ -17877,6 +18200,8 @@ function doGet(e) {
                     ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300'
                     : isQueued
                     ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300'
+                    : isOffline
+                    ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300'
                     : effStatus === 'error'
                     ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300'
                     : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300';
@@ -18094,7 +18419,7 @@ function doGet(e) {
                 clearInterval(googleSheetsAutoPullTimer);
                 googleSheetsAutoPullTimer = null;
             }
-            if (GOOGLE_SHEETS_CONFIG && GOOGLE_SHEETS_CONFIG.autoPull && GOOGLE_SHEETS_CONFIG.webAppUrl) {
+            if (!manualOfflineMode && GOOGLE_SHEETS_CONFIG && GOOGLE_SHEETS_CONFIG.autoPull && GOOGLE_SHEETS_CONFIG.webAppUrl) {
                 googleSheetsAutoPullTimer = setInterval(() => {
                     if (navigator.onLine !== false && !googleSheetsSyncInFlight && !googleSheetsPullInFlight && !hasPendingGoogleSheetsSync && !document.hidden) {
                         pullFromGoogleSheets(false);
@@ -18130,6 +18455,12 @@ function doGet(e) {
                 autoSync
             };
             localStorage.setItem(GSHEETS_CONFIG_KEY, JSON.stringify(GOOGLE_SHEETS_CONFIG));
+            if (manualOfflineMode) {
+                populateGoogleSheetsSettingsInputs();
+                updateGoogleSheetsSyncUI('offline', 'Offline mode: use Get Data or Send Data to sync');
+                showToast('Google Sheets settings သိမ်းပြီးပါပြီ။ Online Sync ပြုလုပ်ရန် Get Data သို့မဟုတ် Send Data ကိုနှိပ်ပါ', 'info');
+                return;
+            }
             updateGoogleSheetsSyncUI('syncing', 'Testing...');
 
             try {
@@ -18157,6 +18488,11 @@ function doGet(e) {
         }
 
         async function syncToGoogleSheets(reason = 'auto_sync', notify = false) {
+            const isManualOnlineSync = notify && (reason === 'manual_push' || reason === 'manual_header_push');
+            if (manualOfflineMode && !isManualOnlineSync) {
+                updateGoogleSheetsSyncUI('offline', 'Offline mode: use Get Data or Send Data to sync');
+                return;
+            }
             const webAppUrl = (GOOGLE_SHEETS_CONFIG?.webAppUrl || '').trim();
             if (!webAppUrl) {
                 updateGoogleSheetsSyncUI('unconfigured');
@@ -18201,6 +18537,7 @@ function doGet(e) {
 
                 populateGoogleSheetsSettingsInputs();
                 updateGoogleSheetsSyncUI('connected');
+                if (isManualOnlineSync) enterManualOfflineMode();
                 if (notify) showToast(`Google Sheet (${data.spreadsheetName || ''}) သို့ စာရင်းအားလုံး Update လုပ်ပြီးပါပြီ`, 'success');
             } catch (err) {
                 const errMsg = String(err?.message || err || 'Network error').slice(0, 80);
@@ -18482,6 +18819,11 @@ function doGet(e) {
         }
 
         async function pullFromGoogleSheets(notify = true) {
+            const isManualOnlineSync = notify === true;
+            if (manualOfflineMode && !isManualOnlineSync) {
+                updateGoogleSheetsSyncUI('offline', 'Offline mode: use Get Data or Send Data to sync');
+                return;
+            }
             if (!notify && (googleSheetsSyncInFlight || googleSheetsPullInFlight || hasPendingGoogleSheetsSync)) {
                 return;
             }
@@ -18509,6 +18851,7 @@ function doGet(e) {
                 const mergedState = mergeSheetTablesIntoAppState(data);
                 if (!mergedState || (!mergedState.personnelData && !mergedState.armoryData && !mergedState.prodStatementData && !(mergedState.customTablesData && mergedState.customTablesData.length))) {
                     updateGoogleSheetsSyncUI('connected');
+                    if (isManualOnlineSync) enterManualOfflineMode();
                     if (notify) showToast('Google Sheet တွင် ပြန်ယူရန် ဒေတာမရှိသေးပါ', 'info');
                     return;
                 }
@@ -18530,6 +18873,7 @@ function doGet(e) {
                 localStorage.setItem(GSHEETS_CONFIG_KEY, JSON.stringify(GOOGLE_SHEETS_CONFIG));
                 populateGoogleSheetsSettingsInputs();
                 updateGoogleSheetsSyncUI('connected');
+                if (isManualOnlineSync) enterManualOfflineMode();
                 if (notify) showToast('Google Sheet မှ ဒေတာများကို စနစ်အတွင်းသို့ ပြန်လည်ရယူပြီးပါပြီ', 'success');
             } catch (err) {
                 const msg = String(err?.message || err || 'Pull error').slice(0, 80);
@@ -18543,6 +18887,10 @@ function doGet(e) {
         function initGoogleSheetsSync() {
             populateGoogleSheetsSettingsInputs();
             setupGoogleSheetsAutoPullTimer();
+            if (manualOfflineMode) {
+                updateGoogleSheetsSyncUI('offline', 'Offline mode: use Get Data or Send Data to sync');
+                return;
+            }
             if (!googleSheetsNetworkListenersRegistered) {
                 window.addEventListener('online', () => {
                     if (hasPendingGoogleSheetsSync && GOOGLE_SHEETS_CONFIG?.webAppUrl) {
@@ -19059,7 +19407,7 @@ function doGet(e) {
         }
 
         async function fetchRemoteUsersForLogin(timeoutMs = 12000, targetEmailLower = '', forceRefresh = false) {
-            if (navigator.onLine === false) return false;
+            if (manualOfflineMode || navigator.onLine === false) return false;
             const cleanTarget = normalizeAuthIdentifier(targetEmailLower).toLowerCase();
             if (!forceRefresh && cleanTarget) {
                 const existingTarget = findMatchingLoginAccount(cleanTarget);
@@ -20080,7 +20428,7 @@ function doGet(e) {
             body.classList.toggle('hidden', !willOpen);
         }
 
-        function openDutyForm(index = -1) {
+        function openDutyForm(index = -1, presetDutyType = '') {
             if (!guardWritePermission()) return;
             initInlineDutyControls();
             if (index >= 0) {
@@ -20092,7 +20440,12 @@ function doGet(e) {
             document.getElementById('d-in-type').value = staffTypeList[0] || '';
             syncInlineDutyRanks();
             document.getElementById('d-in-dept').value = DEPT_MAPPING[0]?.abbr || '';
-            document.getElementById('d-in-duty-type').value = securityDutyTypeList[0] || 'တပ်တွင်းလခရ';
+            const requestedDutyType = presetDutyType === 'inside'
+                ? securityDutyTypeList.find(type => String(type).includes('တပ်တွင်း'))
+                : (presetDutyType === 'outside'
+                    ? securityDutyTypeList.find(type => String(type).includes('တပ်ပြင်'))
+                    : '');
+            document.getElementById('d-in-duty-type').value = requestedDutyType || securityDutyTypeList[0] || 'တပ်တွင်းလခရ';
             renderModuleCustomFormInputs('duty', 'duty-custom-fields-container', {});
             const title = document.getElementById('duty-form-title');
             if (title) title.textContent = 'လုံခြုံရေးတာဝန် အသစ်ထည့်ရန်';
@@ -25389,7 +25742,7 @@ function doGet(e) {
 
             if (index >= 0) {
                 const p = personnelData[index];
-                document.getElementById('personnel-form-title').textContent = 'ဝန်ထမ်းအချက်အလက် ပြင်ဆင်ရန်';
+                document.getElementById('personnel-form-title').textContent = 'အချက်အလက်များပြင်ဆင်ရန်';
                 document.getElementById('p-form-id').value = p.id;
                 
                 if (p.photo) {
@@ -26003,17 +26356,51 @@ function doGet(e) {
         let civilianMasterDetailRecord = null;
         let civilianMasterEditReturnIndex = null;
 
+        function renderDetailProfilePhoto(container, photo, name) {
+            if (!container) return;
+            container.replaceChildren();
+            const photoSrc = String(photo || '').trim();
+            if (photoSrc) {
+                const image = document.createElement('img');
+                image.src = photoSrc;
+                image.alt = name || 'Profile photo';
+                image.className = 'w-full h-full object-cover';
+                container.appendChild(image);
+                return;
+            }
+
+            const fallback = document.createElement('div');
+            fallback.className = 'w-full h-full flex items-center justify-center bg-[#1D676A]';
+            fallback.setAttribute('role', 'img');
+            fallback.setAttribute('aria-label', `${name || 'Profile'} profile photo`);
+            fallback.innerHTML = '<svg class="w-3/4 h-3/4" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="32" cy="24" r="11" fill="#ffffff" fill-opacity="0.92"/><path d="M14 55c2.5-10.5 10.5-15 18-15s15.5 4.5 18 15" fill="#ffffff" fill-opacity="0.92"/></svg>';
+            container.appendChild(fallback);
+        }
+
+        function buildDetailProfilePhoto(photo, name) {
+            const wrap = document.createElement('div');
+            wrap.className = 'detail-profile-header w-full';
+            const container = document.createElement('div');
+            container.className = 'passport-photo-box rounded-[5px] border border-slate-300 dark:border-slate-500 overflow-hidden bg-white dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 shadow-xs';
+            renderDetailProfilePhoto(container, photo, name);
+            wrap.appendChild(container);
+            return wrap;
+        }
+
         /** Builds clean elevated rounded pill cards matching the unified popup & card style. */
-        function buildUniformDetailCard(entries) {
+        function buildUniformDetailCard(entries, numbered = false, alignNonNameFields = false) {
             const card = document.createElement('div');
-            const isTwoCol = Array.isArray(entries) && entries.length > 10;
+            const isTwoCol = !numbered && Array.isArray(entries) && entries.length > 10;
             card.className = `grid grid-cols-1 ${isTwoCol ? 'sm:grid-cols-2' : ''} gap-2.5`;
-            entries.forEach(({ label, value }) => {
+            entries.forEach(({ label, value, isNameField = false }, index) => {
                 const field = document.createElement('div');
                 field.className = 'di-detail-pill-card min-w-0 w-full';
+                if (alignNonNameFields && !isNameField && !/(?:\bname\b|\bnomenclature\b|အမည်)/i.test(String(label || ''))) {
+                    field.classList.add('di-detail-pill-card-horizontal');
+                }
                 const fieldLabel = document.createElement('span');
                 fieldLabel.className = 'modal-field-label text-xs font-semibold text-slate-600 dark:text-slate-300 truncate';
-                fieldLabel.textContent = label;
+                fieldLabel.textContent = numbered ? `${toMyanmarNumerals(index + 1)}။ ${label}` : label;
                 const fieldValue = document.createElement('div');
                 fieldValue.setAttribute('data-no-i18n', 'true');
                 fieldValue.className = 'detail-value-box text-xs sm:text-sm font-semibold text-slate-900 dark:text-white whitespace-pre-wrap break-words';
@@ -26031,17 +26418,25 @@ function doGet(e) {
             if (!modal || !title || !fields || !person) return;
 
             civilianMasterDetailRecord = person;
-            title.textContent = `${person.name || person.id || 'ဝန်ထမ်း'} - အချက်အလက်အသေးစိတ်`;
+            title.textContent = getPersonnelDetailModalTitle(person) || 'ဝန်ထမ်း';
             const { visibleBuiltins, customColumns } = getEffectiveModuleColumns('personnel');
             const allBuiltinValues = getCivilianMasterDisplayValues(person);
             const detailEntries = [
-                ...visibleBuiltins.map(col => ({ label: col.displayLabel, value: allBuiltinValues[col.index] })),
+                ...visibleBuiltins.map(col => ({
+                    label: col.displayLabel,
+                    value: col.key === 'rank'
+                        ? getRankFull(person.rankFull || person.rankAbbr)
+                        : (col.key === 'dept' ? getDeptFull(person.deptFull || person.deptAbbr) : allBuiltinValues[col.index])
+                })),
                 ...customColumns.map(col => ({
                     label: col.label,
                     value: (person.customFields && person.customFields[col.key] !== undefined) ? person.customFields[col.key] : ''
                 }))
             ];
-            fields.replaceChildren(buildUniformDetailCard(detailEntries));
+            fields.replaceChildren(
+                buildDetailProfilePhoto(person.photo, person.name),
+                buildUniformDetailCard(detailEntries, true)
+            );
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -29507,6 +29902,7 @@ function doGet(e) {
             initGoogleSheetsSync();
             initMultiSelectFilters();
             initTableFilterButtons();
+            initializeMainTableActionBars();
             if (typeof initModalZStackManager === 'function') initModalZStackManager();
             updateAndroidPermissionButtonUI();
 
@@ -29941,19 +30337,31 @@ function doGet(e) {
             if (!item || !modal || !title || !fields) return;
 
             dependentDetailRecord = item;
-            title.textContent = `${item.memberName || item.headName || 'မှီခိုသူ'} - အချက်အလက်အသေးစိတ်`;
-
             const { builtins, customColumns } = getEffectiveModuleColumns('dependents');
             const valMap = getDependentDisplayValues(item);
+            const sponsor = findMatchedPersonnelForDependent(item);
+            const fullRank = getRankFull(sponsor?.rankFull || item.rankFull || sponsor?.rankAbbr || item.rankAbbr);
+            const fullDept = getDeptFull(sponsor?.deptFull || item.deptFull || sponsor?.deptAbbr || item.deptAbbr);
+            title.textContent = getPersonnelDetailModalTitle({
+                id: valMap.id || item.id,
+                rankFull: fullRank,
+                name: item.memberName || item.headName
+            }) || 'မှီခိုသူ';
             const entries = [
-                ...builtins.map(col => ({ label: col.displayLabel, value: valMap[col.key] })),
+                ...builtins.map(col => ({
+                    label: col.displayLabel,
+                    value: col.key === 'rank' ? fullRank : (col.key === 'dept' ? fullDept : valMap[col.key])
+                })),
                 ...customColumns.map(col => ({
                     label: col.label,
                     value: (item.customFields && item.customFields[col.key] !== undefined) ? item.customFields[col.key] : ''
                 }))
             ];
 
-            fields.replaceChildren(buildUniformDetailCard(entries));
+            fields.replaceChildren(
+                buildDetailProfilePhoto(item.photo || sponsor?.photo, item.memberName || item.headName),
+                buildUniformDetailCard(entries, true)
+            );
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -30626,7 +31034,7 @@ function doGet(e) {
                 subtitle: `စုစုပေါင်း: ${formatRecordCellNum(item, 'total', rowTotalVal, '0')} | အမြတ်ငွေ: ${formatRecordCellNum(item, 'profit', profitVal, '0')}`,
                 icon: '🏢',
                 fields: [
-                    { label: 'အကြောင်းအရာ', value: item.name, full: true },
+                    { label: 'အကြောင်းအရာ', value: item.name, full: true, isNameField: true },
                     { label: 'မတည်ငွေ', value: formatRecordCellNum(item, 'capital', item.capital, '0') },
                     { label: 'အမြတ်ငွေ', value: formatRecordCellNum(item, 'profit', profitVal, '0') },
                     { label: 'ပုံသေပိုင်ပစ္စည်း', value: formatRecordCellNum(item, 'fixedAsset', item.fixedAsset, '0') },
@@ -30636,7 +31044,8 @@ function doGet(e) {
                     { label: 'စုစုပေါင်း', value: formatRecordCellNum(item, 'total', rowTotalVal, '0') }
                 ],
                 remarks: item.remark,
-                onEdit: () => openProdBusinessModal(item.id)
+                onEdit: () => openProdBusinessModal(item.id),
+                alignNonNameFields: true
             });
         }
 
@@ -31455,7 +31864,7 @@ function doGet(e) {
             sections.forEach(sec => {
                 const canInsertDirect = !sec.subGroups.some(sg => sg.title);
                 const addSecBtn = canInsertDirect
-                    ? `<button type="button" onclick="addNewQuarterRow('${escapeHtml(sec.roleGroup)}', '${escapeHtml(sec.subGroup)}')" class="role-write-action ml-2 px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+ ထည့်ရန်</button>`
+                    ? `<button type="button" onclick="addNewQuarterRow('${escapeHtml(sec.roleGroup)}', '${escapeHtml(sec.subGroup)}')" class="role-write-action ml-2 px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+Add</button>`
                     : '';
                 bodyHtml += `
                     <tr class="bg-slate-200/80 dark:bg-slate-700/80">
@@ -31475,7 +31884,7 @@ function doGet(e) {
                                 <td colspan="${totalColSpan}" class="pl-6 pr-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100" style="font-weight:700 !important;">
                                     <div class="flex items-center justify-between gap-2">
                                         <span>${escapeHtml(subGrp.title)}</span>
-                                        <button type="button" onclick="addNewQuarterRow('${escapeHtml(subGrp.roleGroup)}', '${escapeHtml(subGrp.subGroup)}')" class="role-write-action px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+ ထည့်ရန်</button>
+                                        <button type="button" onclick="addNewQuarterRow('${escapeHtml(subGrp.roleGroup)}', '${escapeHtml(subGrp.subGroup)}')" class="role-write-action px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+Add</button>
                                     </div>
                                 </td>
                             </tr>
@@ -31999,7 +32408,8 @@ function doGet(e) {
                     { label: 'အဆောက်အဦတန်ဖိုး', value: formatRecordCellNum(item, 'value', item.value, '0') }
                 ],
                 remarks: item.remark,
-                onEdit: () => openWorkshopBuildingModal(item.id)
+                onEdit: () => openWorkshopBuildingModal(item.id),
+                alignNonNameFields: true
             });
         }
 
@@ -32076,7 +32486,7 @@ function doGet(e) {
                         <td colspan="${totalColSpan}" class="p-2.5 text-xs text-slate-900 dark:text-white font-bold">
                             <div class="flex items-center justify-between gap-2">
                                 <span>${safeGrp}</span>
-                                <button type="button" onclick="addNewWorkshopBuildingRow('${safeGrp}')" class="role-write-action px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+ ထည့်ရန်</button>
+                                <button type="button" onclick="addNewWorkshopBuildingRow('${safeGrp}')" class="role-write-action px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+Add</button>
                             </div>
                         </td>
                     </tr>
@@ -32421,6 +32831,15 @@ function doGet(e) {
             if (modal) modal.classList.add('hidden');
         }
 
+        function toggleVehicleCustomGroup() {
+            const groupSelect = document.getElementById('veh-modal-group');
+            const customInput = document.getElementById('veh-modal-group-custom');
+            if (!groupSelect || !customInput) return;
+            const isCustom = groupSelect.value === '__custom_vehicle_group__';
+            customInput.classList.toggle('hidden', !isCustom);
+            customInput.required = isCustom;
+        }
+
         function openVehicleModal(id = '', presetGroup = '') {
             ensureVehiclesStructure();
             const isEdit = Boolean(id);
@@ -32439,422 +32858,3 @@ function doGet(e) {
                 titleEl.textContent = isEdit
                     ? (isReadOnly ? 'ယာဉ်အခြေပြဇယား အသေးစိတ်' : 'ယာဉ်အခြေပြဇယား ပြင်ဆင်ရန်')
                     : 'ယာဉ်အခြေပြဇယား အသစ်ထည့်ရန်';
-            }
-
-            const activeGroups = [...new Set([...(vehicleGroupList || DEFAULT_VEHICLE_GROUPS)])];
-            const grpFilter = document.getElementById('veh-filter-group')?.value || 'ALL';
-            const selectedGroup = item
-                ? normalizeVehicleGroup(item.vehicleGroup, item.vehicleName)
-                : (presetGroup ? normalizeVehicleGroup(presetGroup) : (grpFilter !== 'ALL' ? grpFilter : activeGroups[0]));
-            const finalGroups = activeGroups.includes(selectedGroup) ? activeGroups : [...activeGroups, selectedGroup];
-            const grpSel = document.getElementById('veh-modal-group');
-            if (grpSel) {
-                grpSel.innerHTML = finalGroups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
-                grpSel.value = selectedGroup;
-            }
-
-            const typeDl = document.getElementById('veh-modal-type-datalist');
-            if (typeDl) {
-                typeDl.innerHTML = (vehicleTypeList || []).map(v => `<option value="${escapeHtml(v)}"></option>`).join('');
-            }
-            const unitDl = document.getElementById('veh-modal-unit-datalist');
-            if (unitDl) {
-                unitDl.innerHTML = (vehicleUnitList || DEFAULT_VEHICLE_UNITS).map(u => `<option value="${escapeHtml(u)}"></option>`).join('');
-            }
-
-            document.getElementById('veh-modal-id').value = item ? item.id : '';
-            document.getElementById('veh-modal-vehicleName').value = item ? (item.vehicleName || '') : '';
-            document.getElementById('veh-modal-unit').value = item ? (item.unit || '') : ((vehicleUnitList && vehicleUnitList[0]) || 'စီး');
-            ['authorized', 'grade1', 'grade2', 'grade3', 'grade4'].forEach(f => {
-                const el = document.getElementById(`veh-modal-${f}`);
-                if (!el) return;
-                el.value = item ? formatRecordInputNum(item, f, Number(item[f]) || 0) : '';
-            });
-            document.getElementById('veh-modal-remark').value = item ? (item.remark || '') : '';
-            renderModuleCustomFormInputs('vehicles', 'vehicles-custom-fields-container', item?.customFields || {});
-
-            const delBtn = document.getElementById('veh-modal-delete-btn');
-            if (delBtn) delBtn.classList.toggle('hidden', !item || isReadOnly);
-
-            form.querySelectorAll('input, select, textarea').forEach(el => {
-                if (el.type !== 'hidden') el.disabled = isReadOnly;
-            });
-
-            recalcVehicleModalTotals();
-            modal.classList.remove('hidden');
-
-            if (!isReadOnly) {
-                setTimeout(() => {
-                    const inp = document.getElementById('veh-modal-vehicleName');
-                    if (inp) {
-                        inp.focus({ preventScroll: true });
-                        if (isEdit) inp.setSelectionRange(inp.value.length, inp.value.length);
-                    }
-                }, 30);
-            }
-        }
-
-        function saveVehicleModal(event) {
-            if (event) event.preventDefault();
-            if (!guardWritePermission()) return;
-
-            const id = String(document.getElementById('veh-modal-id')?.value || '').trim();
-            const vehicleName = String(document.getElementById('veh-modal-vehicleName')?.value || '').trim();
-            if (!vehicleName) {
-                showToast('ယာဉ်အမျိုးအမည် ဖြည့်သွင်းပေးပါ', 'error');
-                document.getElementById('veh-modal-vehicleName')?.focus();
-                return;
-            }
-
-            const existingIdx = id ? (vehiclesData || []).findIndex(r => r.id === id) : -1;
-            const existing = existingIdx >= 0 ? vehiclesData[existingIdx] : null;
-            const customFields = readModuleCustomFormInputs('vehicles', 'vehicles-custom-fields-container', existing?.customFields || {});
-            const vehicleGroupRaw = String(document.getElementById('veh-modal-group')?.value || '').trim();
-            const unit = String(document.getElementById('veh-modal-unit')?.value || '').trim() || ((vehicleUnitList && vehicleUnitList[0]) || 'စီး');
-
-            const rawAuth = document.getElementById('veh-modal-authorized')?.value;
-            const rawG1 = document.getElementById('veh-modal-grade1')?.value;
-            const rawG2 = document.getElementById('veh-modal-grade2')?.value;
-            const rawG3 = document.getElementById('veh-modal-grade3')?.value;
-            const rawG4 = document.getElementById('veh-modal-grade4')?.value;
-            const updated = createVehicleRecord(vehicleName, {
-                ...(existing || {}),
-                id: existing?.id,
-                vehicleGroup: normalizeVehicleGroup(vehicleGroupRaw, vehicleName),
-                vehicleName,
-                unit,
-                authorized: parseMyanmarNumber(rawAuth, 0),
-                grade1: parseMyanmarNumber(rawG1, 0),
-                grade2: parseMyanmarNumber(rawG2, 0),
-                grade3: parseMyanmarNumber(rawG3, 0),
-                grade4: parseMyanmarNumber(rawG4, 0),
-                remark: String(document.getElementById('veh-modal-remark')?.value || '').trim(),
-                customFields,
-                _numLang: buildFieldNumLangMap({
-                    authorized: rawAuth,
-                    grade1: rawG1,
-                    grade2: rawG2,
-                    grade3: rawG3,
-                    grade4: rawG4
-                }, existing?._numLang)
-            });
-
-            if (existingIdx >= 0) {
-                vehiclesData[existingIdx] = updated;
-            } else {
-                vehiclesData.push(updated);
-            }
-
-            saveSystemState();
-            initVehiclesControls();
-            renderVehicles();
-            closeVehicleModal();
-            showToast(`${updated.vehicleName} စာရင်း သိမ်းဆည်းပြီးပါပြီ`, 'success');
-        }
-
-        function deleteVehicleFromModal() {
-            const id = String(document.getElementById('veh-modal-id')?.value || '').trim();
-            if (!id) return;
-            deleteVehicleRow(id);
-        }
-
-        function openVehicleDetailDrawer(id) {
-            const item = (vehiclesData || []).find(r => r.id === id);
-            if (!item) return;
-            const oh = calcVehicleOnHand(item);
-            const bal = calcVehicleBalance(item);
-            openGenericSlideDetail({
-                code: '',
-                category: `${item.vehicleGroup || 'အခြားယာဉ်'} • ${item.unit || 'စီး'}`,
-                title: item.vehicleName || '-',
-                subtitle: `ဖွဲ့စည်း: ${formatRecordCellNum(item, 'authorized', item.authorized, '0')} | ရရှိ: ${formatRecordCellNum(item, 'onHand', oh, '0')} | ရရန်ကျန်: ${formatRecordCellNum(item, 'balance', bal, '0')}`,
-                icon: '🚛',
-                fields: [
-                    { label: 'ယာဉ်အမျိုးအမည်', value: item.vehicleName || '-', full: true },
-                    { label: 'ယာဉ်အုပ်စု', value: item.vehicleGroup || '-' },
-                    { label: 'ရေတွက်ပုံ', value: item.unit || '-' },
-                    { label: 'ဖွဲ့စည်း', value: formatRecordCellNum(item, 'authorized', item.authorized, '0') },
-                    { label: 'ရရှိ', value: formatRecordCellNum(item, 'onHand', oh, '0') },
-                    { label: 'အဆင့်(၁) / အဆင့်(၂)', value: `${formatRecordCellNum(item, 'grade1', item.grade1, '0')} / ${formatRecordCellNum(item, 'grade2', item.grade2, '0')}` },
-                    { label: 'အဆင့်(၃) / အဆင့်(၄)', value: `${formatRecordCellNum(item, 'grade3', item.grade3, '0')} / ${formatRecordCellNum(item, 'grade4', item.grade4, '0')}` },
-                    { label: 'ရရန်ကျန်', value: formatRecordCellNum(item, 'balance', bal, '0') }
-                ],
-                remarks: item.remark,
-                onEdit: () => openVehicleModal(item.id)
-            });
-        }
-
-        function editVehicleRow(id) {
-            openVehicleModal(id);
-        }
-
-        function deleteVehicleRow(id) {
-            if (!guardWritePermission()) return;
-            const idx = (vehiclesData || []).findIndex(r => r.id === id);
-            if (idx < 0) return;
-            const item = vehiclesData[idx];
-            openConfirmModal(`"${item.vehicleName || 'ယာဉ်'}" စာရင်းကို ဖျက်မည်။ သေချာပါသလား?`, () => {
-                vehiclesData.splice(idx, 1);
-                if (document.getElementById('veh-modal-id')?.value === id) closeVehicleModal();
-                saveSystemState();
-                initVehiclesControls();
-                renderVehicles();
-                showToast('ယာဉ်အခြေပြဇယား စာရင်းအား ဖျက်လိုက်ပြီးပါပြီ', 'error');
-            });
-        }
-
-        function addNewVehicleRow(presetGroup = '') {
-            openVehicleModal('', presetGroup);
-        }
-
-        function renderVehicles() {
-            ensureVehiclesStructure();
-            const thead = document.getElementById('vehicles-thead');
-            const tbody = document.getElementById('vehicles-tbody');
-            const tfoot = document.getElementById('vehicles-tfoot');
-            const mobileContainer = document.getElementById('vehicles-mobile-cards');
-            if (!tbody || !tfoot) return;
-
-            const vehCols = getEffectiveModuleColumns('vehicles');
-            const totalColSpan = 1 + vehCols.visibleBuiltins.length + vehCols.customColumns.length + 1;
-
-            if (thead) {
-                const builtinThs = vehCols.visibleBuiltins.map(col => {
-                    if (col.key === 'vehicleName') {
-                        return `<th id="veh-th-name" class="p-2.5 sticky left-12 bg-slate-100 dark:bg-slate-700 z-20">${escapeHtml(col.displayLabel)}</th>`;
-                    }
-                    const alignCls = col.align === 'right' ? 'text-right' : (col.align === 'center' ? 'text-center' : '');
-                    return `<th class="p-2.5 ${alignCls}">${escapeHtml(col.displayLabel)}</th>`;
-                }).join('');
-                const customThs = vehCols.customColumns.map(col => (
-                    `<th class="p-2.5 text-blue-700 dark:text-blue-300">${escapeHtml(col.label)}</th>`
-                )).join('');
-                thead.innerHTML = `<tr><th id="veh-th-sr" class="p-2.5 text-center sticky left-0 bg-slate-100 dark:bg-slate-700 z-20">Sr</th>${builtinThs}${customThs}<th class="role-write-action p-2.5 text-center"></th></tr>`;
-            }
-
-            const filtered = getFilteredVehicles();
-            if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="${totalColSpan}" class="text-center py-8 text-slate-400">ယာဉ်အခြေပြဇယား မရှိသေးပါ</td></tr>`;
-                tfoot.innerHTML = '';
-                if (mobileContainer) {
-                    mobileContainer.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-800 rounded-xl p-6 text-center text-slate-400 border border-slate-200 dark:border-slate-700">ယာဉ်အခြေပြဇယား မရှိသေးပါ</div>`;
-                }
-                updateVehiclesSummaryBoxes(filtered);
-                renderPaginationControls('vehicles-pagination-bar', 'vehicles', 1, 0, 'မျိုး', 0);
-                return;
-            }
-
-            const { paginated: paginatedVeh, currentPage: vehCurrentPage, startIdx: vehStartIdx, pageSize: vehPageSize } = paginateTableItems(filtered, 'vehicles', 0);
-            const groups = getGroupedVehicles(paginatedVeh);
-            let serial = vehStartIdx;
-            let bodyHtml = '';
-            let mobileHtml = '';
-
-            groups.forEach(grp => {
-                const safeGrp = escapeHtml(grp.title);
-                bodyHtml += `
-                    <tr class="bg-slate-100/90 dark:bg-slate-700/70">
-                        <td colspan="${totalColSpan}" class="p-2.5 text-xs text-slate-900 dark:text-white font-bold">
-                            <div class="flex items-center justify-between gap-2">
-                                <span>${safeGrp}</span>
-                                <button type="button" onclick="addNewVehicleRow('${safeGrp}')" class="role-write-action px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+ ထည့်ရန်</button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-
-                grp.items.forEach(item => {
-                    serial += 1;
-                    const safeId = escapeHtml(item.id);
-                    const isHl = typeof isSearchHighlightedRecord === 'function' && isSearchHighlightedRecord('vehicles', item);
-                    const rowHighlightClass = isHl ? 'search-row-highlight' : 'hover:bg-blue-50/70 dark:hover:bg-slate-700/60';
-                    const stickyBgClass = isHl ? 'bg-amber-100 dark:bg-amber-900/40' : 'bg-white dark:bg-slate-800';
-                    const ohVal = calcVehicleOnHand(item);
-                    const balVal = calcVehicleBalance(item);
-
-                    const builtinTds = vehCols.visibleBuiltins.map(col => {
-                        if (col.key === 'vehicleName') {
-                            return `<td class="p-2.5 font-bold text-slate-900 dark:text-white sticky left-12 ${stickyBgClass} z-10 veh-name-cell" data-no-i18n="true">${escapeHtml(item.vehicleName || '-')}</td>`;
-                        }
-                        if (col.key === 'unit') {
-                            return `<td class="p-2.5 text-center font-semibold text-slate-600 dark:text-slate-300" data-no-i18n="true">${escapeHtml(String(item.unit || '').trim() || '-')}</td>`;
-                        }
-                        if (col.key === 'remark') {
-                            return `<td class="p-2.5 text-slate-600 dark:text-slate-400" data-no-i18n="true">${escapeHtml(formatTableTextNum(item.remark, '-'))}</td>`;
-                        }
-                        if (col.key === 'authorized') {
-                            return `<td class="p-2.5 text-right font-semibold text-blue-700 dark:text-blue-300" data-no-i18n="true">${formatRecordCellNum(item, 'authorized', Number(item.authorized) || 0, '_')}</td>`;
-                        }
-                        if (col.key === 'onHand') {
-                            return `<td class="p-2.5 text-right font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-900/10" data-no-i18n="true">${formatRecordCellNum(item, 'onHand', ohVal, '_')}</td>`;
-                        }
-                        if (col.key === 'balance') {
-                            return `<td class="p-2.5 text-right font-bold text-rose-700 dark:text-rose-300 bg-rose-50/40 dark:bg-rose-900/10" data-no-i18n="true">${formatRecordCellNum(item, 'balance', balVal, '_')}</td>`;
-                        }
-                        return `<td class="p-2.5 text-right" data-no-i18n="true">${formatRecordCellNum(item, col.key, Number(item[col.key]) || 0, '_')}</td>`;
-                    }).join('');
-
-                    const customTds = vehCols.customColumns.map(col => {
-                        const cVal = (item.customFields && item.customFields[col.key] !== undefined) ? String(item.customFields[col.key]).trim() : '';
-                        return `<td class="p-2.5" data-no-i18n="true">${escapeHtml(formatTableTextNum(cVal, '-'))}</td>`;
-                    }).join('');
-
-                    bodyHtml += `
-                        <tr onclick="openVehicleDetailDrawer('${safeId}')" ${isHl ? 'data-search-highlighted="true"' : ''} class="${rowHighlightClass} transition text-slate-800 dark:text-slate-200 cursor-pointer">
-                            <td class="p-2.5 text-center font-bold sticky left-0 ${stickyBgClass} z-10">${toMyanmarNumerals(serial)}</td>
-                            ${builtinTds}
-                            ${customTds}
-                            <td class="role-write-action p-2.5 text-center space-x-1" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openVehicleModal('${safeId}')" class="role-write-action p-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg font-bold transition" title="ပြင်ဆင်မည်">✏️</button>
-                                <button type="button" onclick="deleteVehicleRow('${safeId}')" class="role-write-action p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-700 rounded-lg transition" title="ဖျက်မည်">🗑️</button>
-                            </td>
-                        </tr>
-                    `;
-
-                    mobileHtml += `
-                        <div onclick="openVehicleDetailDrawer('${safeId}')" ${isHl ? 'data-search-highlighted="true"' : ''} class="bg-white dark:bg-slate-800 p-3.5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-2.5 cursor-pointer${isHl ? ' search-row-highlight' : ''}">
-                            <div class="flex justify-between items-start gap-2">
-                                <div>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">${toMyanmarNumerals(serial)} &bull; ${escapeHtml(grp.title)}</span>
-                                    <div class="font-bold text-slate-900 dark:text-white text-sm mt-1"><span data-no-i18n="true">${escapeHtml(item.vehicleName || '-')}</span> <span class="text-slate-400 font-normal text-xs" data-no-i18n="true">(${escapeHtml(item.unit || 'စီး')})</span></div>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-3 gap-1.5 text-[11px] bg-slate-50 dark:bg-slate-700/50 p-2 rounded-lg text-center">
-                                <div><span class="block text-slate-400 text-[10px]">ဖွဲ့စည်း</span><strong class="text-blue-700 dark:text-blue-300" data-no-i18n="true">${formatRecordCellNum(item, 'authorized', item.authorized, '0')}</strong></div>
-                                <div><span class="block text-slate-400 text-[10px]">ရရှိ</span><strong class="text-emerald-700 dark:text-emerald-300" data-no-i18n="true">${formatRecordCellNum(item, 'onHand', ohVal, '0')}</strong></div>
-                                <div><span class="block text-slate-400 text-[10px]">ရရန်ကျန်</span><strong class="text-rose-700 dark:text-rose-300" data-no-i18n="true">${formatRecordCellNum(item, 'balance', balVal, '0')}</strong></div>
-                            </div>
-                            <div class="grid grid-cols-4 gap-1 text-[10px] text-center text-slate-500 dark:text-slate-400">
-                                <div>(၁): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade1', item.grade1, '0')}</strong></div>
-                                <div>(၂): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade2', item.grade2, '0')}</strong></div>
-                                <div>(၃): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade3', item.grade3, '0')}</strong></div>
-                                <div>(၄): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade4', item.grade4, '0')}</strong></div>
-                            </div>
-                            ${item.remark ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မှတ်ချက်: <span data-no-i18n="true">${escapeHtml(item.remark)}</span></div>` : ''}
-                            <div class="role-write-action flex justify-end gap-1.5 pt-1 border-t dark:border-slate-700" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openVehicleModal('${safeId}')" class="p-1.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg font-bold transition" title="ပြင်ဆင်မည်" aria-label="ပြင်ဆင်မည်">✏️</button>
-                                <button type="button" onclick="deleteVehicleRow('${safeId}')" class="p-1.5 bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded-lg font-bold transition" title="ဖျက်မည်" aria-label="ဖျက်မည်">🗑️</button>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                const grpTotals = calcVehiclesTotals(grp.items);
-                const grpCells = buildVehiclesTotalCellsHtml(vehCols, grpTotals, { groupName: grp.title, script: getCollectionPreferredScript(grp.items) });
-                bodyHtml += `<tr class="bg-slate-100/90 dark:bg-slate-700/60 border-t border-b border-slate-200 dark:border-slate-600"><td class="p-2.5"></td>${grpCells.builtinTds}${grpCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
-            });
-
-            tbody.innerHTML = bodyHtml;
-            if (mobileContainer) mobileContainer.innerHTML = mobileHtml;
-
-            if (typeof requestAnimationFrame === 'function') {
-                requestAnimationFrame(() => {
-                    const srTh = document.getElementById('veh-th-sr');
-                    const nameTh = document.getElementById('veh-th-name');
-                    if (srTh && nameTh) {
-                        const cbTh = srTh.parentElement?.querySelector('th[data-row-cb-header="true"]');
-                        const photoTh = srTh.parentElement?.querySelector('th[data-row-photo-header="true"]');
-                        const leftOffset = (cbTh ? cbTh.offsetWidth : 0) + (photoTh ? photoTh.offsetWidth : 0) + srTh.offsetWidth;
-                        nameTh.style.left = `${leftOffset}px`;
-                        document.querySelectorAll('.veh-name-cell').forEach(cell => {
-                            cell.style.left = `${leftOffset}px`;
-                        });
-                    }
-                });
-            }
-
-            const grandTotals = calcVehiclesTotals(filtered);
-            const tfootCells = buildVehiclesTotalCellsHtml(vehCols, grandTotals, { isFoot: true, script: getCollectionPreferredScript(filtered) });
-            tfoot.innerHTML = `<tr><td class="p-2.5"></td>${tfootCells.builtinTds}${tfootCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
-            updateVehiclesSummaryBoxes(filtered);
-            renderPaginationControls('vehicles-pagination-bar', 'vehicles', vehCurrentPage, filtered.length, 'မျိုး', vehPageSize);
-        }
-
-        function exportVehiclesExcel() {
-            if (!ensureExcelLibrary()) return;
-            const filtered = getFilteredVehicles();
-            const vehCols = getEffectiveModuleColumns('vehicles');
-            const groups = getGroupedVehicles(filtered);
-            const exportRows = [];
-            let serial = 0;
-            groups.forEach(grp => {
-                grp.items.forEach(item => {
-                    serial += 1;
-                    const rowObj = { 'စဉ်': serial, 'အုပ်စု': grp.title };
-                    const map = {
-                        vehicleName: item.vehicleName || '', unit: item.unit || '',
-                        authorized: Number(item.authorized) || 0, onHand: calcVehicleOnHand(item),
-                        grade1: Number(item.grade1) || 0, grade2: Number(item.grade2) || 0,
-                        grade3: Number(item.grade3) || 0, grade4: Number(item.grade4) || 0,
-                        balance: calcVehicleBalance(item), remark: item.remark || ''
-                    };
-                    vehCols.visibleBuiltins.forEach(col => { rowObj[col.displayLabel] = map[col.key] ?? ''; });
-                    vehCols.customColumns.forEach(col => { rowObj[col.label] = (item.customFields && item.customFields[col.key]) || ''; });
-                    exportRows.push(rowObj);
-                });
-            });
-            const ws = XLSX.utils.json_to_sheet(exportRows.length ? exportRows : [{ 'မှတ်ချက်': 'စာရင်း မရှိပါ' }]);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Vehicles_State');
-            saveWorkbookToLocal(wb, `Vehicles_State_${new Date().toISOString().split('T')[0]}.xlsx`, 'ယာဉ်အခြေပြဇယား Local Excel ဖိုင် သိမ်းဆည်းပြီးပါပြီ');
-        }
-
-        function printVehiclesScreen() {
-            const filtered = getFilteredVehicles();
-            const vehCols = getEffectiveModuleColumns('vehicles');
-            const totals = calcVehiclesTotals(filtered);
-            const screenTitle = getMenuTitle('vehicles', 'ယာဉ်အခြေပြဇယား');
-            const headers = ['စဉ်', ...vehCols.visibleBuiltins.map(c => c.displayLabel), ...vehCols.customColumns.map(c => c.label)];
-            const groups = getGroupedVehicles(filtered);
-            let serial = 0;
-            let rowsHtml = '';
-            if (!filtered.length) {
-                rowsHtml = `<tr><td colspan="${headers.length}" style="text-align:center;color:#64748b;">စာရင်း မရှိပါ</td></tr>`;
-            } else {
-                groups.forEach(grp => {
-                    rowsHtml += `<tr><td colspan="${headers.length}" style="background:#e2e8f0;font-weight:700;">${escapeHtml(grp.title)}</td></tr>`;
-                    grp.items.forEach(item => {
-                        serial += 1;
-                        const map = {
-                            vehicleName: item.vehicleName || '', unit: item.unit || '',
-                            authorized: formatRecordCellNum(item, 'authorized', item.authorized, '_'), onHand: formatRecordCellNum(item, 'onHand', calcVehicleOnHand(item), '_'),
-                            grade1: formatRecordCellNum(item, 'grade1', item.grade1, '_'), grade2: formatRecordCellNum(item, 'grade2', item.grade2, '_'),
-                            grade3: formatRecordCellNum(item, 'grade3', item.grade3, '_'), grade4: formatRecordCellNum(item, 'grade4', item.grade4, '_'),
-                            balance: formatRecordCellNum(item, 'balance', calcVehicleBalance(item), '_'), remark: item.remark || ''
-                        };
-                        rowsHtml += `<tr><td style="text-align:center;">${toMyanmarNumerals(serial)}</td>${vehCols.visibleBuiltins.map(c => `<td${c.align === 'right' ? ' style="text-align:right;"' : (c.align === 'center' ? ' style="text-align:center;"' : '')}>${escapeHtml(map[c.key] ?? '')}</td>`).join('')}${vehCols.customColumns.map(c => `<td>${escapeHtml(formatTableTextNum(item.customFields && item.customFields[c.key], ''))}</td>`).join('')}</tr>`;
-                    });
-                    const grpTotals = calcVehiclesTotals(grp.items);
-                    const subCells = buildVehiclesTotalCellsHtml(vehCols, grpTotals, { isPrint: true, script: getCollectionPreferredScript(grp.items) });
-                    rowsHtml += `<tr style="background:#f8fafc;font-weight:700;"><td></td>${subCells.builtinTds}${subCells.customTds}</tr>`;
-                });
-            }
-            const tfootCells = buildVehiclesTotalCellsHtml(vehCols, totals, { isPrint: true, script: getCollectionPreferredScript(filtered) });
-            const printStyles = `@page { size: A4 landscape; margin: 10mm; } #di-print-sheet h2 { margin: 0 0 4px !important; font-size: 15px !important; font-weight: 700 !important; } #di-print-sheet .meta { font-size: 10px !important; color: #475569 !important; margin-bottom: 10px !important; } #di-print-sheet table { width: 100% !important; border-collapse: collapse !important; } #di-print-sheet th, #di-print-sheet td { border: 1px solid #cbd5e1 !important; padding: 5px 7px !important; font-size: 10px !important; } #di-print-sheet th, #di-print-sheet tfoot td { background: #f1f5f9 !important; font-weight: 700 !important; }`;
-            const bodyHtml = `<h2>${escapeHtml(screenTitle)}</h2><div class="meta">ထုတ်သည့်ရက်စွဲ - ${escapeHtml(toMyanmarNumerals(new Date().toLocaleDateString('en-GB')))} · ဖွဲ့စည်း: ${escapeHtml(toMyanmarNumerals(formatProdNum(totals.authorized)))} · ရရှိ: ${escapeHtml(toMyanmarNumerals(formatProdNum(totals.onHand)))}</div><table><thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr><td></td>${tfootCells.builtinTds}${tfootCells.customTds}</tr></tfoot></table>`;
-            printHtmlDocument(screenTitle, printStyles, bodyHtml);
-        }
-
-        function initTableZeroInputBehavior() {
-            document.addEventListener('focusin', (e) => {
-                const inp = e.target;
-                if (!inp || inp.tagName !== 'INPUT' || inp.disabled || inp.readOnly) return;
-                if (!inp.closest('table')) return;
-                const isNumTableInput = inp.getAttribute('inputmode') === 'decimal'
-                    || inp.dataset.rosterField === 'weaponQty'
-                    || inp.dataset.rosterField === 'ammoQty';
-                if (!isNumTableInput) return;
-                if (String(inp.value || '').trim() === '_') {
-                    inp.value = '';
-                }
-            });
-            document.addEventListener('focusout', (e) => {
-                const inp = e.target;
-                if (!inp || inp.tagName !== 'INPUT' || inp.disabled || inp.readOnly) return;
-                if (!inp.closest('table')) return;
-                if (inp.getAttribute('inputmode') !== 'decimal') return;
-                const raw = String(inp.value || '').trim();
-                if (!raw || parseMyanmarNumber(raw, 0) === 0) {
-                    inp.value = '_';
-                }
-            });
