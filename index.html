@@ -12413,13 +12413,43 @@ var db = admin.firestore();</pre>
             });
         }
 
+        function isNameListScreenTable(tableEl) {
+            if (!isScreenDataTable(tableEl)) return false;
+            const sec = tableEl.closest('section.tab-content');
+            const tabId = sec?.id || '';
+            if (
+                tabId === 'personnel-tab' ||
+                tabId === 'civilian-master-tab' ||
+                tabId === 'dependents-tab' ||
+                tabId === 'duty-tab' ||
+                tabId === 'duty-inside-tab' ||
+                tabId === 'duty-outside-tab'
+            ) {
+                return true;
+            }
+            if (tabId === 'absent-tab') {
+                return Boolean(tableEl.querySelector('#absent-personnel-detail-tbody'));
+            }
+            return false;
+        }
+
         function syncTableRowThumbnails(tableEl) {
+            if (!tableEl) return;
+            if (!isNameListScreenTable(tableEl)) {
+                tableEl.querySelectorAll('th[data-row-photo-header="true"], td[data-row-photo-cell="true"]').forEach(el => el.remove());
+                tableEl.removeAttribute('data-has-row-photo');
+                Array.from(tableEl.querySelectorAll('tr')).forEach(tr => syncMergedRowColSpan(tableEl, tr));
+                syncStickyColumnOffsetsForTable(tableEl);
+                return;
+            }
             const srIdx = findTableSrColumnIndex(tableEl);
-            if (srIdx < 0) return;
+            const isPersonnelDirTable = tableEl.closest('#personnel-tab') !== null;
+            const anchorColIdx = srIdx >= 0 ? srIdx : (isPersonnelDirTable ? 0 : -1);
+            if (anchorColIdx < 0) return;
             const headerRow = tableEl.tHead?.rows?.[0];
             if (!headerRow) return;
 
-            const srTh = headerRow.cells[srIdx];
+            const srTh = headerRow.cells[anchorColIdx];
             if (!srTh) return;
             const isStickySr = srTh.classList.contains('sticky');
             let photoTh = headerRow.querySelector('th[data-row-photo-header="true"]');
@@ -12435,7 +12465,7 @@ var db = admin.firestore();</pre>
                 headerRow.insertBefore(photoTh, srTh);
             }
 
-            const refreshedSrIdx = findTableSrColumnIndex(tableEl);
+            const refreshedSrIdx = srIdx >= 0 ? findTableSrColumnIndex(tableEl) : 1;
             const photoColIdx = Array.from(headerRow.cells || []).indexOf(photoTh);
             const effectiveInsertIdx = photoColIdx >= 0 ? photoColIdx : refreshedSrIdx;
 
@@ -12443,13 +12473,13 @@ var db = admin.firestore();</pre>
                 Array.from(tbody.rows || []).forEach(tr => {
                     const cells = Array.from(tr.cells || []);
                     if (!cells.length) return;
-                    if (cells.length <= effectiveInsertIdx && syncMergedRowColSpan(tableEl, tr)) {
+                    if ((cells.length <= effectiveInsertIdx || cells.length === 1) && syncMergedRowColSpan(tableEl, tr)) {
                         return;
                     }
                     let td = tr.querySelector('td[data-row-photo-cell="true"]');
                     if (!td) {
                         const curCells = Array.from(tr.cells || []);
-                        const refTd = curCells[refreshedSrIdx] || curCells[effectiveInsertIdx] || curCells[0];
+                        const refTd = curCells[srIdx >= 0 ? refreshedSrIdx : effectiveInsertIdx] || curCells[0];
                         td = document.createElement('td');
                         td.setAttribute('data-row-photo-cell', 'true');
                         const isStickyTd = !!(refTd && refTd.classList.contains('sticky'));
@@ -12457,7 +12487,7 @@ var db = admin.firestore();</pre>
                         tr.insertBefore(td, refTd);
                     }
                     const afterInsertCells = Array.from(tr.cells || []);
-                    const resolvedSrCellIdx = afterInsertCells.indexOf(td) + 1;
+                    const resolvedSrCellIdx = srIdx >= 0 ? (afterInsertCells.indexOf(td) + 1) : -1;
                     const meta = resolveRowThumbnailMeta(tableEl, tr, resolvedSrCellIdx);
                     const sig = meta.isSpacer
                         ? 'spacer'
@@ -32828,33 +32858,3 @@ function doGet(e) {
                     inp.value = '_';
                 }
             });
-        }
-
-        function initFloatingScrollButton() {
-            const workspace = document.getElementById('main-workspace');
-            if (workspace) {
-                workspace.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
-                if (typeof MutationObserver !== 'undefined') {
-                    let domSyncTimer = null;
-                    const screenObserver = new MutationObserver(() => {
-                        if (activeTabKey !== 'dashboard') {
-                            dashboardSummariesDirty = true;
-                            return;
-                        }
-                        clearTimeout(domSyncTimer);
-                        domSyncTimer = setTimeout(() => {
-                            if (activeTabKey === 'dashboard' && typeof refreshDashboardDynamicSummaries === 'function') {
-                                refreshDashboardDynamicSummaries(true);
-                            }
-                        }, 120);
-                    });
-                    screenObserver.observe(workspace, { childList: true });
-                }
-            }
-            window.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
-            document.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
-            updateFloatingScrollButton();
-        }
-    </script>
-</body>
-</html>
