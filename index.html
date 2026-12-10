@@ -15,8 +15,8 @@
     <meta name="apple-mobile-web-app-title" content="Data Information">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#1D676A">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Local Tailwind runtime keeps the interface styled when offline -->
+    <script src="tailwindcss.js"></script>
     <!-- SheetJS for Excel Import / Export (Local bundle with CDN fallback) -->
     <script src="xlsx.full.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';"></script>
     <!-- Firebase SDK (Compat App, Auth & Firestore for Google Sign-In & Online Auto-Sync) -->
@@ -96,10 +96,8 @@
             }
         }
         @keyframes diSplashProgress {
-            0% { width: 0%; }
-            35% { width: 52%; }
-            75% { width: 84%; }
-            100% { width: 100%; }
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(300%); }
         }
         #app-di-splash {
             position: fixed;
@@ -123,31 +121,39 @@
             gap: 18px;
         }
         #app-di-splash-letters {
-            font-size: 64px !important;
+            display: flex;
+            width: 96px;
+            height: 96px;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+            font-size: 42px !important;
             line-height: 1 !important;
             font-weight: 800 !important;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.03em;
             color: #FFFFFF !important;
             opacity: 0;
             animation: diSplashFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             will-change: opacity, transform;
         }
         .di-splash-progress-track {
-            width: 152px;
-            height: 5px;
+            width: 180px;
+            height: 6px;
             border-radius: 9999px;
             background: rgba(255, 255, 255, 0.24);
             overflow: hidden;
             box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
         }
         .di-splash-progress-fill {
-            width: 0%;
+            width: 42%;
             height: 100%;
             border-radius: 9999px;
-            background: #FFFFFF;
+            background: linear-gradient(90deg, #fb7185 0%, #fbbf24 20%, #4ade80 40%, #38bdf8 60%, #818cf8 80%, #e879f9 100%);
             box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
-            animation: diSplashProgress 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            will-change: width;
+            animation: diSplashProgress 1.1s linear infinite;
+            will-change: transform;
         }
         #main-workspace {
             contain: style;
@@ -2360,14 +2366,14 @@
     <!-- MAIN CONTENT SHELL -->
     <div class="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
         <!-- Top Modern Theme Header Bar (Fixed) -->
-        <header class="relative bg-[#1D676A] border-b border-[#14494B] text-white px-3 sm:px-4 py-1.5 min-h-[48px] shadow-md flex flex-nowrap justify-between items-center gap-2.5 flex-shrink-0 z-20">
+        <header class="relative bg-[#e5e7eb] border-b border-[#cbd5e1] text-slate-900 px-3 sm:px-4 py-1.5 min-h-[48px] shadow-md flex flex-nowrap justify-between items-center gap-2.5 flex-shrink-0 z-20">
             <div class="flex items-center gap-2 min-w-0 flex-1">
-                <button id="menu-toggle-btn" onclick="toggleSlideMenu()" class="inline-flex md:hidden items-center justify-center w-9 h-9 text-white hover:opacity-80 active:opacity-65 transition cursor-pointer flex-shrink-0" title="မီနူးဖွင့်ရန်" aria-label="Toggle Navigation Menu">
+                <button id="menu-toggle-btn" onclick="toggleSlideMenu()" class="inline-flex md:hidden items-center justify-center w-9 h-9 text-slate-900 hover:opacity-80 active:opacity-65 transition cursor-pointer flex-shrink-0" title="မီနူးဖွင့်ရန်" aria-label="Toggle Navigation Menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
-                <span id="page-header-icon" class="inline-flex items-center justify-center w-5 h-5 flex-shrink-0 text-white" aria-hidden="true">
+                <span id="page-header-icon" class="inline-flex items-center justify-center w-5 h-5 flex-shrink-0 text-slate-900" aria-hidden="true">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V19.5a.75.75 0 00.75.75H9.75v-5.25a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V20.25H18a.75.75 0 00.75-.75V9.75"/>
                     </svg>
@@ -2377,7 +2383,7 @@
             <div class="flex items-center gap-2 sm:gap-2.5 text-xs flex-shrink-0">
                 <!-- Light / Dark / System Mode Toggle Button -->
                 <div class="inline-flex items-center gap-1.5">
-                    <button onclick="toggleTheme()" id="header-theme-toggle-btn" class="inline-flex items-center justify-center w-9 h-9 text-white hover:opacity-80 active:opacity-65 transition cursor-pointer" title="အလင်း/အမှောင်/System ပြောင်းရန်" aria-label="Toggle theme">
+                    <button onclick="toggleTheme()" id="header-theme-toggle-btn" class="inline-flex items-center justify-center w-9 h-9 text-slate-900 hover:opacity-80 active:opacity-65 transition cursor-pointer" title="အလင်း/အမှောင်/System ပြောင်းရန်" aria-label="Toggle theme">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/>
                             <circle cx="12" cy="12" r="4"/>
@@ -2387,11 +2393,11 @@
 
                 <!-- Google Sheets Sync Trigger Icon (Admin: Send/Get Data Popup, User 1-3: Curved Arrow Get Data) -->
                 <div id="gsheets-sync-indicator" title="Google Sheets Sync (Get Data)" class="hidden items-center justify-center w-9 h-9 hover:opacity-80 active:opacity-65 transition cursor-pointer" onclick="toggleHeaderGoogleSheetsPopup(event)">
-                    <svg id="gsheets-sync-icon" class="w-6 h-6 text-slate-300 transition-colors" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg id="gsheets-sync-icon" class="w-6 h-6 text-slate-600 transition-colors" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
                         <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
                     </svg>
-                    <svg id="gsheets-sync-curved-icon" class="w-6 h-6 text-slate-300 transition-colors hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg id="gsheets-sync-curved-icon" class="w-6 h-6 text-slate-600 transition-colors hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/>
                         <path d="M21 3v5h-5"/>
                     </svg>
@@ -2490,6 +2496,16 @@
                             <span id="dash-present-badge" class="compact-stat-sub text-blue-800 dark:text-blue-300">တန်းစီ - ၀</span>
                             <span id="dash-absent-badge" class="compact-stat-sub text-rose-700 dark:text-rose-400">ပျက်ကွက် - ၀</span>
                         </div>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-2">
+                        <h3 class="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">🕘 Recent Activity</h3>
+                    </div>
+                    <div id="dashboard-recent-activity-list" class="space-y-2"></div>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="switchTab('activity')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-xs transition">ဆက်လက်ကြည့်ရှုရန် →</button>
                     </div>
                 </div>
 
@@ -3024,14 +3040,22 @@
                                 <th class="p-3 text-center">စဉ်</th>
                                 <th class="p-3 text-left">ကိုယ်ပိုင်အမှတ်</th>
                                 <th class="p-3 text-left">အဆင့်</th>
-                                <th class="p-3 text-left">ဝန်ထမ်းအမည်</th>
+                                <th class="p-3 text-left">အမည်</th>
+                                <th class="p-3 text-left">တပ်ဝင်ရက်စွဲ</th>
+                                <th class="p-3 text-left">စစ်သက်</th>
+                                <th class="p-3 text-left">တပ်ရောက်ရက်စွဲ</th>
+                                <th class="p-3 text-left">မွေးသက္ကရာဇ်</th>
+                                <th class="p-3 text-left">အသက်</th>
+                                <th class="p-3 text-left">ထင်ရှားသည့်အမှတ်အသား</th>
+                                <th class="p-3 text-left">အိမ်ထောင်ရှိ/မရှိ</th>
+                                <th class="p-3 text-left">နေရပ်လိပ်စာ</th>
                                 <th class="p-3 text-left">ဌာနအမည်</th>
                                 <th class="p-3 text-left">ရာထူး</th>
                                 <th class="p-3 text-left">ကျား/မ</th>
                                 <th class="p-3 text-left">ဝန်ထမ်းအမျိုးအစား</th>
                                 <th class="p-3 text-left">လက်ရှိအခြေအနေ</th>
                                 <th class="p-3 text-left">ပျက်ကွက်အကြောင်းရင်း</th>
-                                <th class="p-3 text-left">နေရပ်လိပ်စာ</th>
+                                <th class="p-3 text-left">တပ်တွင်း/ပြင်</th>
                                 <th class="p-3 text-left">မှတ်ချက်</th>
                                 <th class="p-3 text-center"></th>
                             </tr>
@@ -4283,7 +4307,7 @@
                                 <div id="d-in-location-dropdown" class="hidden absolute z-30 left-0 right-0 mt-1 max-h-48 overflow-y-auto rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 shadow-lg py-1 text-xs"></div>
                                 <datalist id="duty-location-datalist"></datalist>
                             </div>
-                            
+
                             <div class="sm:col-span-2 md:col-span-3 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-slate-700/60 dark:to-slate-800/60 p-3 rounded-xl border border-blue-200 dark:border-slate-600 shadow-sm">
                                 <label for="d-in-armory-select" class="block text-blue-900 dark:text-blue-300 font-bold mb-1.5 flex flex-wrap items-center justify-between gap-1">
                                     <span class="inline-flex items-center gap-1.5">
@@ -5409,6 +5433,19 @@ var db = admin.firestore();</pre>
                     </div>
                 </div>
             </section>
+
+            <section id="activity-tab" class="tab-content hidden space-y-4">
+                <div class="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
+                        <div>
+                            <h2 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">လုပ်ဆောင်ချက်မှတ်တမ်း</h2>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">ဒေတာစာရင်းများ ထည့်သွင်း၊ ပြင်ဆင်၊ ဖျက်ခဲ့သည့် မှတ်တမ်းများ</p>
+                        </div>
+                        <button type="button" onclick="switchTab('dashboard')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-lg font-bold text-xs transition">← Dashboard</button>
+                    </div>
+                    <div id="activity-history-list" class="space-y-2"></div>
+                </div>
+            </section>
         </main>
     </div>
 
@@ -6375,6 +6412,7 @@ var db = admin.firestore();</pre>
         let DEPT_MAPPING = JSON.parse(JSON.stringify(DEFAULT_DEPT_MAPPING));
         let RANK_DEFINITIONS = JSON.parse(JSON.stringify(DEFAULT_RANK_DEFINITIONS));
         let announcementData = [];
+        let activityLog = [];
         let personnelData = [];
         let securityDutyData = [];
         let armoryData = [];
@@ -6935,6 +6973,7 @@ var db = admin.firestore();</pre>
         const ITEMS_PER_PAGE = 15;
         const CIVILIAN_MASTER_ITEMS_PER_PAGE = 20;
         const TABLE_PAGE_SIZES_STORAGE_KEY = 'DI_TABLE_PAGE_SIZES';
+        const TABLE_PAGE_SIZE_PRESETS = [10, 15, 20, 25, 30, 45, 70, 100];
         let tablePageSizeOverrides = (() => {
             try {
                 const raw = localStorage.getItem(TABLE_PAGE_SIZES_STORAGE_KEY);
@@ -7080,8 +7119,20 @@ var db = admin.firestore();</pre>
             } catch (e) {}
         }
 
-        function onTablePageSizePresetChange(key, val) {
+        function onTablePageSizePresetChange(key, val, customInputId) {
+            if (val === 'CUSTOM') {
+                const customInput = document.getElementById(customInputId);
+                customInput?.classList.remove('hidden');
+                customInput?.focus();
+                return;
+            }
             setTablePageSize(key, val);
+        }
+
+        function onCustomTablePageSizeChange(key, input) {
+            if (String(input?.value || '').trim()) {
+                setTablePageSize(key, input.value);
+            }
         }
 
         function jumpToCustomTablePage(key, inputId, totalPages) {
@@ -7129,7 +7180,11 @@ var db = admin.firestore();</pre>
 
             const jumpInputId = `${containerId}-page-jump`;
             const rowsSelectId = `${containerId}-rows-select`;
-            const rowsInputValue = activePageSize === 0 ? 'All' : toMyanmarNumerals(activePageSize);
+            const rowsInputId = `${containerId}-rows-custom`;
+            const rowsPresetValue = activePageSize === 0
+                ? 'ALL'
+                : (TABLE_PAGE_SIZE_PRESETS.includes(activePageSize) ? String(activePageSize) : 'CUSTOM');
+            const customRowsValue = rowsPresetValue === 'CUSTOM' ? toMyanmarNumerals(activePageSize) : '';
             el.innerHTML = `
                 <div class="bg-white dark:bg-slate-800 px-3.5 py-2.5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 flex flex-col lg:flex-row items-center justify-between gap-2 text-xs">
                     <div class="text-slate-600 dark:text-slate-300 font-semibold">
@@ -7152,16 +7207,12 @@ var db = admin.firestore();</pre>
                         </form>
                         <div data-rows-per-page-control="${key}" class="inline-flex items-center gap-1 pl-2 ml-0.5 border-l border-slate-200 dark:border-slate-700">
                             <label for="${rowsSelectId}" class="text-[11px] text-slate-600 dark:text-slate-300 font-semibold whitespace-nowrap leading-none">Rows</label>
-                            <input id="${rowsSelectId}" type="text" inputmode="numeric" list="${rowsSelectId}-options" data-auto-fit-select="true" value="${rowsInputValue}" onchange="onTablePageSizePresetChange('${key}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" aria-label="Rows per page" class="w-14 px-2 py-1 text-center text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-slate-900 dark:text-white outline-none focus:border-blue-500">
-                            <datalist id="${rowsSelectId}-options">
-                                <option value="၁၀"></option>
-                                <option value="၁၅"></option>
-                                <option value="၂၀"></option>
-                                <option value="၃၀"></option>
-                                <option value="၅၀"></option>
-                                <option value="၁၀၀"></option>
-                                <option value="All"></option>
-                            </datalist>
+                            <select id="${rowsSelectId}" data-auto-fit-select="true" onchange="onTablePageSizePresetChange('${key}', this.value, '${rowsInputId}')" aria-label="Rows per page" class="px-2 py-1 text-center text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-slate-900 dark:text-white outline-none focus:border-blue-500">
+                                ${TABLE_PAGE_SIZE_PRESETS.map(size => `<option value="${size}" ${rowsPresetValue === String(size) ? 'selected' : ''}>${toMyanmarNumerals(size)}</option>`).join('')}
+                                <option value="ALL" ${rowsPresetValue === 'ALL' ? 'selected' : ''}>ALL</option>
+                                <option value="CUSTOM" ${rowsPresetValue === 'CUSTOM' ? 'selected' : ''}>Custom (စိတ်ကြိုက်ရေးသွင်းနိုင်သော)</option>
+                            </select>
+                            <input id="${rowsInputId}" type="text" inputmode="numeric" value="${customRowsValue}" placeholder="အရေအတွက်" onchange="onCustomTablePageSizeChange('${key}', this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" aria-label="Custom rows per page" class="${rowsPresetValue === 'CUSTOM' ? '' : 'hidden'} w-16 px-2 py-1 text-center text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-slate-900 dark:text-white outline-none focus:border-blue-500">
                         </div>
                     </div>
                 </div>
@@ -7294,6 +7345,11 @@ var db = admin.firestore();</pre>
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
                 if (!parsed || typeof parsed !== 'object') return;
+                if (Array.isArray(parsed.activityLog)) {
+                    activityLog = parsed.activityLog.filter(entry =>
+                        entry && typeof entry === 'object' && typeof entry.message === 'string'
+                    ).slice(0, 200);
+                }
                 let persistRankMigration = false;
 
                 if (Array.isArray(parsed.staffTypeList) && parsed.staffTypeList.length) {
@@ -7595,71 +7651,11 @@ var db = admin.firestore();</pre>
             return Boolean(globalHighlightedTarget.name && recName === globalHighlightedTarget.name);
         }
 
-        function appendHighlightedSearchText(el, fullText, rawQuery) {
-            const text = String(fullText ?? '');
-            const q = String(rawQuery ?? '').trim();
-            if (!el) return;
-            el.replaceChildren();
-            if (!q || !text) {
-                el.textContent = text;
-                return;
-            }
-            const lowerText = text.toLocaleLowerCase();
-            const lowerQ = q.toLocaleLowerCase();
-            const normText = normalizeMyanmarDigitsToAscii(lowerText);
-            const normQ = normalizeMyanmarDigitsToAscii(lowerQ);
-            const useNorm = !lowerText.includes(lowerQ) && normText.includes(normQ);
-            const haystack = useNorm ? normText : lowerText;
-            const needle = useNorm ? normQ : lowerQ;
-            if (!needle) {
-                el.textContent = text;
-                return;
-            }
-            let pos = 0;
-            let foundAt = haystack.indexOf(needle, pos);
-            if (foundAt < 0) {
-                el.textContent = text;
-                return;
-            }
-            while (foundAt >= 0) {
-                if (foundAt > pos) {
-                    el.appendChild(document.createTextNode(text.slice(pos, foundAt)));
-                }
-                const mark = document.createElement('mark');
-                mark.className = 'search-match-highlight';
-                mark.textContent = text.slice(foundAt, foundAt + needle.length);
-                el.appendChild(mark);
-                pos = foundAt + needle.length;
-                foundAt = haystack.indexOf(needle, pos);
-            }
-            if (pos < text.length) {
-                el.appendChild(document.createTextNode(text.slice(pos)));
-            }
-        }
-
         function clearLiveSearchDomHighlights() {
             document.querySelectorAll('[data-live-search-hl="true"]').forEach(el => {
                 el.removeAttribute('data-live-search-hl');
                 if (!el.hasAttribute('data-search-highlighted')) {
                     el.classList.remove('search-row-highlight');
-                }
-            });
-        }
-
-        function applyLiveSearchHighlightsOnActiveTab(rawQuery) {
-            clearLiveSearchDomHighlights();
-            const q = String(rawQuery || '').trim();
-            if (!q) return;
-            const normQ = normalizeMyanmarDigitsToAscii(q).toLocaleLowerCase();
-            const activeSection = document.querySelector('main section.tab-content:not(.hidden)');
-            if (!activeSection) return;
-            const candidates = activeSection.querySelectorAll('table tbody tr, div[id$="-mobile-cards"] > div, #duty-mobile-container > div');
-            candidates.forEach(el => {
-                if (el.classList.contains('col-filter-hidden')) return;
-                const txt = normalizeMyanmarDigitsToAscii(String(el.textContent || '')).toLocaleLowerCase();
-                if (txt.includes(normQ)) {
-                    el.setAttribute('data-live-search-hl', 'true');
-                    el.classList.add('search-row-highlight');
                 }
             });
         }
@@ -7750,7 +7746,6 @@ var db = admin.firestore();</pre>
                 return;
             }
             if (popover) popover.classList.remove('hidden');
-            applyLiveSearchHighlightsOnActiveTab(rawQuery);
 
             const matches = [];
             const ignoredKeys = new Set(['photo', 'password', 'passwordHash', 'serviceAccountCredential']);
@@ -7792,7 +7787,7 @@ var db = admin.firestore();</pre>
                     ? Object.values(record || {}).find(v => v !== null && v !== undefined && String(v).trim() !== '')
                     : '';
                 const titleStr = String(record.title || record.memberName || record.name || record.headName || record.weaponType || record.nomenclature || record.username || record.id || firstCustomVal || 'စာရင်း');
-                appendHighlightedSearchText(title, titleStr, rawQuery);
+                title.textContent = titleStr;
                 const subtitle = document.createElement('span');
                 subtitle.className = 'block text-slate-500 dark:text-slate-400';
                 const detail = match.type === 'announcement'
@@ -7804,7 +7799,7 @@ var db = admin.firestore();</pre>
                     const matchedToken = flattenSearchableValue(record).find(tok => normalizeMyanmarDigitsToAscii(tok).toLocaleLowerCase().includes(query));
                     if (matchedToken) subStr += ` · ${matchedToken}`;
                 }
-                appendHighlightedSearchText(subtitle, subStr, rawQuery);
+                subtitle.textContent = subStr;
                 resultButton.append(title, subtitle);
                 resultButton.addEventListener('click', () => openGlobalSearchMatch(match));
                 resultsEl.appendChild(resultButton);
@@ -8094,6 +8089,7 @@ var db = admin.firestore();</pre>
             const key = typeof tabName === 'string' && tabName.startsWith('custom-table:') ? 'custom-table' : tabName;
             const paths = {
                 dashboard: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V19.5a.75.75 0 00.75.75H9.75v-5.25a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V20.25H18a.75.75 0 00.75-.75V9.75"/>',
+                activity: '<circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>',
                 officer: '<path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>',
                 soldier: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>',
                 staff: '<path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z"/>',
@@ -8282,6 +8278,7 @@ var db = admin.firestore();</pre>
                 'workshop-buildings': { sectionId: 'workshop-buildings-tab', title: 'အလုပ်ရုံ အဆောက်အဦစာရင်း', category: 'ALL', positionFilter: '' },
                 vehicles: { sectionId: 'vehicles-tab', title: 'ယာဉ်အခြေပြဇယား', category: 'ALL', positionFilter: '' },
                 announcement: { sectionId: 'announcement-tab', title: 'Announcement', category: 'ALL', positionFilter: '' },
+                activity: { sectionId: 'activity-tab', title: 'လုပ်ဆောင်ချက်မှတ်တမ်း', category: 'ALL', positionFilter: '' },
                 users: { sectionId: 'users-tab', title: 'User Management', category: 'ALL', positionFilter: '' },
                 'firestore-sync': { sectionId: 'firestore-sync-tab', title: 'Firestore Update', category: 'ALL', positionFilter: '' },
                 'gsheets-sync': { sectionId: 'gsheets-sync-tab', title: 'Google Sheets Update', category: 'ALL', positionFilter: '' },
@@ -8445,6 +8442,8 @@ var db = admin.firestore();</pre>
                     renderVehicles();
                 } else if (tabName === 'announcement') {
                     renderAnnouncementView();
+                } else if (tabName === 'activity') {
+                    renderActivityHistory();
                 } else if (tabName === 'users') {
                     initInlineUserControls();
                     renderUserManagement();
@@ -14739,57 +14738,9 @@ var db = admin.firestore();</pre>
                     let importedCount = 0;
                     if (scope === 'civilian-master') {
                         rows.forEach(r => {
-                            const getValue = (...keys) => {
-                                for (const key of keys) {
-                                    if (r[key] !== undefined && r[key] !== null && String(r[key]).trim() !== '') {
-                                        return String(r[key]).trim();
-                                    }
-                                }
-                                return '';
-                            };
-                            const idVal = getValue('ကိုယ်ပိုင်အမှတ်', 'ID');
-                            const nameVal = getValue('ဝန်ထမ်းအမည်', 'အမည်', 'Name');
-                            if (!idVal || !nameVal) return;
-
-                            const rankRaw = getValue('အဆင့်', 'Rank');
-                            const deptRaw = getValue('ဌာနအမည်', 'ဌာန', 'Dept');
-                            const statusVal = getValue('လက်ရှိအခြေအနေ', 'Status') || statusList[0] || 'တန်းစီ';
-                            const dobRaw = r['မွေးသက္ကရာဇ်'] ?? r.DOB ?? '';
-                            const dobVal = typeof dobRaw === 'number'
-                                ? new Date(Date.UTC(1899, 11, 30) + dobRaw * 86400000).toISOString().slice(0, 10)
-                                : String(dobRaw).trim();
-                            const pItem = {
-                                id: idVal,
-                                rankFull: getRankFull(rankRaw),
-                                rankAbbr: getRankAbbr(rankRaw),
-                                name: nameVal,
-                                deptFull: getDeptFull(deptRaw),
-                                deptAbbr: getDeptAbbr(deptRaw),
-                                position: posVal,
-                                staffType: staffTypeVal
-                            };
-                            const resolvedRole = resolvePersonnelRoleGroup(pItem);
-                            pItem.roleGroup = resolvedRole;
-                            pItem.position = posVal || resolvedRole;
-                            pItem.gender = getValue('ကျား/မ', 'Gender');
-                            pItem.status = statusVal;
-                            pItem.absentReason = statusVal === 'ပျက်ကွက်' ? getValue('ပျက်ကွက်အကြောင်းရင်း', 'ပျက်ကွက်အကြောင်းအရင်း', 'Absent Reason') : '';
-                            pItem.staffType = staffTypeVal;
-                            pItem.dob = dobVal;
-                            pItem.nrc = getValue('နိုင်ငံသားစိစစ်ရေးကတ်အမှတ်', 'မှတ်ပုံတင်အမှတ်', 'NRC');
-                            pItem.fatherName = getValue('အဘအမည်', 'Father Name', "Father's Name");
-                            pItem.motherName = getValue('အမိအမည်', 'Mother Name', "Mother's Name");
-                            pItem.address = getValue('နေရပ်လိပ်စာ', 'လိပ်စာ', 'Address');
-                            pItem.race = getValue('လူမျိုး', 'Race');
-                            pItem.religion = getValue('ဘာသာ', 'Religion');
-                            pItem.phone = getValue('ဖုန်းနံပါတ်', 'ဖုန်း', 'Phone');
-                            pItem.remarks = getValue('မှတ်ချက်', 'Remarks');
-                            pItem.location = getValue('တည်နေရာ', 'Location');
-                            pItem.occupation = getValue('အလုပ်ကိုင်', 'အလုပ်အကိုင်', 'Occupation');
-                            pItem.occupationType = getValue('အလုပ်အကိုင်အမျိုးအစား', 'Occupation Type');
-                            pItem.maritalStatus = getValue('ပျို/အို', 'Marital Status');
-                            pItem.photo = '';
-                            personnelData.unshift(pItem);
+                            const person = buildCivilianMasterImportRecord(r);
+                            if (!person) return;
+                            personnelData.unshift(person);
                             importedCount++;
                         });
                         const pF = document.getElementById('civilian-filter-position'); if (pF) pF.value = '';
@@ -15556,8 +15507,53 @@ var db = admin.firestore();</pre>
                 .collection('di_system_records').doc('master_state');
         }
 
+        const ACTIVITY_TRACKED_COLLECTIONS = [
+            { key: 'personnelData', label: 'အင်အားစာရင်း', unit: 'ဦး' },
+            { key: 'securityDutyData', label: 'လုံခြုံရေးစာရင်း', unit: 'ခု' },
+            { key: 'armoryData', label: 'ကြီးကြပ်/ကန့်သတ်ပစ္စည်းစာရင်း', unit: 'ခု' },
+            { key: 'dependentsData', label: 'မှီခိုသူစာရင်း', unit: 'ဦး' },
+            { key: 'prodStatementData', label: 'ထုတ်လုပ်မှုစာရင်းရှင်းတမ်း', unit: 'မျိုး' },
+            { key: 'prodSubBusinessesData', label: 'လုပ်ငန်းခွဲစာရင်း', unit: 'ခု' },
+            { key: 'quartersData', label: 'လိုင်းခန်းအဆောက်အဦစာရင်း', unit: 'ခု' },
+            { key: 'workshopBuildingsData', label: 'အလုပ်ရုံအဆောက်အဦစာရင်း', unit: 'ခု' },
+            { key: 'vehiclesData', label: 'ယာဉ်စာရင်း', unit: 'စီး' },
+            { key: 'announcementData', label: 'ကြေညာချက်စာရင်း', unit: 'ခု' },
+            { key: 'userData', label: 'အသုံးပြုသူစာရင်း', unit: 'ဦး' },
+            { key: 'customTablesData', label: 'စိတ်ကြိုက်ဇယားစာရင်း', unit: 'ခု' }
+        ];
+
+        function createDataChangeActivityEntries(previousState, nextState) {
+            if (!previousState || typeof previousState !== 'object') return [];
+            const timestamp = new Date().toISOString();
+            const actor = currentSessionUser?.name || currentSessionUser?.username || 'စနစ်';
+            return ACTIVITY_TRACKED_COLLECTIONS.flatMap(collection => {
+                const previousRecords = previousState[collection.key];
+                const nextRecords = nextState[collection.key];
+                if (!Array.isArray(previousRecords) || !Array.isArray(nextRecords) ||
+                    JSON.stringify(previousRecords) === JSON.stringify(nextRecords)) {
+                    return [];
+                }
+                const difference = nextRecords.length - previousRecords.length;
+                const message = difference > 0
+                    ? `${collection.label} (${toMyanmarNumerals(difference)} ${collection.unit}) အသစ်ထည့်သွင်းခဲ့သည်`
+                    : difference < 0
+                        ? `${collection.label} (${toMyanmarNumerals(Math.abs(difference))} ${collection.unit}) ဖျက်ခဲ့သည်`
+                        : `${collection.label} ကို ပြင်ဆင်ခဲ့သည်`;
+                return [{ timestamp, actor, message }];
+            });
+        }
+
         function saveSystemState(skipCloudSync = false) {
             try {
+                let previousState = null;
+                const previousRaw = localStorage.getItem(STORAGE_KEY);
+                if (previousRaw) {
+                    try {
+                        previousState = JSON.parse(previousRaw);
+                    } catch (err) {
+                        console.warn('Error reading previous system state for activity history:', err);
+                    }
+                }
                 const nowIso = new Date().toISOString();
                 const payload = {
                     updatedAt: nowIso,
@@ -15610,10 +15606,23 @@ var db = admin.firestore();</pre>
                     customTablesData,
                     pendingDeletedGoogleSheets,
                     pendingRenamedGoogleSheets,
-                    googleSheetsConfig: GOOGLE_SHEETS_CONFIG
+                    googleSheetsConfig: GOOGLE_SHEETS_CONFIG,
+                    activityLog
                 };
+                const newActivityEntries = isApplyingRemoteSnapshot
+                    ? []
+                    : createDataChangeActivityEntries(previousState, payload);
+                if (newActivityEntries.length) {
+                    activityLog = [...newActivityEntries.reverse(), ...activityLog].slice(0, 200);
+                    payload.activityLog = activityLog;
+                }
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
                 invalidatePersonnelLookupIndex();
+                if (newActivityEntries.length && activeTabKey === 'dashboard') {
+                    renderDashboardRecentActivity();
+                } else if (newActivityEntries.length && activeTabKey === 'activity') {
+                    renderActivityHistory();
+                }
                 if (typeof refreshDashboardDynamicSummaries === 'function') {
                     refreshDashboardDynamicSummaries(false);
                 }
@@ -15789,6 +15798,11 @@ var db = admin.firestore();</pre>
                 applyMenuTitleOverrides();
                 if (Array.isArray(remoteData.customTablesData)) {
                     customTablesData = remoteData.customTablesData;
+                }
+                if (Array.isArray(remoteData.activityLog)) {
+                    activityLog = remoteData.activityLog.filter(entry =>
+                        entry && typeof entry === 'object' && typeof entry.message === 'string'
+                    ).slice(0, 200);
                 }
                 if (remoteData.googleSheetsConfig && typeof remoteData.googleSheetsConfig === 'object') {
                     const remoteGs = normalizeGoogleSheetsConfig(remoteData.googleSheetsConfig);
@@ -16693,6 +16707,206 @@ function doGet(e) {
             'duty-inside': DUTY_ROSTER_TABLE_SCHEMA,
             'duty-outside': DUTY_ROSTER_TABLE_SCHEMA
         };
+        const NAME_LIST_MASTER_COLUMNS = [
+            { key: 'serial', label: 'စဉ်' },
+            { key: 'id', label: 'ကိုယ်ပိုင်အမှတ်', field: 'id', display: true, aliases: ['ID'] },
+            { key: 'rank', label: 'အဆင့်', field: 'rankAbbr', display: true, aliases: ['Rank'] },
+            { key: 'name', label: 'အမည်', field: 'name', display: true, aliases: ['ဝန်ထမ်းအမည်', 'Name'] },
+            { key: 'enlistmentDate', label: 'တပ်ဝင်ရက်စွဲ', field: 'enlistmentDate', type: 'date', display: true },
+            { key: 'serviceYears', label: 'စစ်သက်', computed: true, display: true },
+            { key: 'unitArrivalDate', label: 'တပ်ရောက်ရက်စွဲ', field: 'unitArrivalDate', type: 'date', display: true },
+            { key: 'dob', label: 'မွေးသက္ကရာဇ်', field: 'dob', type: 'date', display: true, aliases: ['DOB'] },
+            { key: 'age', label: 'အသက်', computed: true, display: true },
+            { key: 'nrc', label: 'နိုင်ငံသားစိစစ်ရေးကတ်အမှတ်', field: 'nrc', aliases: ['မှတ်ပုံတင်အမှတ်', 'NRC'] },
+            { key: 'distinguishingMark', label: 'ထင်ရှားသည့်အမှတ်အသား', field: 'distinguishingMark', display: true },
+            { key: 'bloodGroup', label: 'သွေးအုပ်စု', field: 'bloodGroup' },
+            { key: 'height', label: 'အရပ်', field: 'height' },
+            { key: 'education', label: 'ပညာအရည်အချင်း', field: 'education' },
+            { key: 'race', label: 'လူမျိုး', field: 'race' },
+            { key: 'religion', label: 'ဘာသာ', field: 'religion' },
+            { key: 'parentUnit', label: 'မိခင်တပ်', field: 'parentUnit' },
+            { key: 'maritalStatus', label: 'အိမ်ထောင်ရှိ/မရှိ', field: 'maritalStatus', display: true, aliases: ['ပျို/အို', 'Marital Status'] },
+            { key: 'spouseName', label: 'ဇနီးအမည်', field: 'spouseName' },
+            { key: 'childrenNames', label: 'သား/သမီးအမည်', field: 'childrenNames' },
+            { key: 'parentsName', label: 'မိဘအမည်', field: 'parentsName' },
+            { key: 'address', label: 'နေရပ်လိပ်စာ', field: 'address', display: true, aliases: ['လိပ်စာ', 'Address'] },
+            { key: 'criminalRecord', label: 'ပြစ်မှုရှိ/မရှိ', field: 'criminalRecord' },
+            { key: 'heirNameAndAddress', label: 'အမွေခံအမည်နှင့် နေရပ်လိပ်စာ', field: 'heirNameAndAddress' },
+            { key: 'servedUnits', label: 'တာဝန်ထမ်းဆောင်ခဲ့သောတပ်များ', field: 'servedUnits' },
+            { key: 'currentEducationClass', label: 'လက်ရှိပညာရပ်နှင့် အတန်း', field: 'currentEducationClass' },
+            { key: 'department', label: 'ဌာနအမည်', field: 'deptFull', display: true, aliases: ['ဌာန', 'Dept'] },
+            { key: 'position', label: 'ရာထူး', field: 'position', display: true, aliases: ['Position'] },
+            { key: 'gender', label: 'ကျား/မ', field: 'gender', display: true, aliases: ['Gender'] },
+            { key: 'staffType', label: 'ဝန်ထမ်းအမျိုးအစား', field: 'staffType', display: true, aliases: ['Staff Type'] },
+            { key: 'status', label: 'လက်ရှိအခြေအနေ', field: 'status', display: true, aliases: ['Status'] },
+            { key: 'absentReason', label: 'ပျက်ကွက်အကြောင်းရင်း', field: 'absentReason', display: true, aliases: ['ပျက်ကွက်အကြောင်းအရင်း', 'Absent Reason'] },
+            { key: 'unitPlacement', label: 'တပ်တွင်း/ပြင်', field: 'unitPlacement', display: true, aliases: ['တည်နေရာ', 'Location'] },
+            { key: 'remarks', label: 'မှတ်ချက်', field: 'remarks', display: true, aliases: ['Remarks'] },
+            { key: 'photo', label: 'Profile Photo', field: 'photo', aliases: ['ProfilePhoto', 'Photo'] }
+        ];
+        const NAME_LIST_MASTER_DISPLAY_COLUMNS = NAME_LIST_MASTER_COLUMNS.filter(column => column.display);
+
+        function normalizePersonnelDateValue(value) {
+            if (value instanceof Date && !Number.isNaN(value.getTime())) {
+                return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`;
+            }
+            if (typeof value === 'number' && Number.isFinite(value)) {
+                const date = new Date(Date.UTC(1899, 11, 30) + value * 86400000);
+                return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+            }
+
+            const raw = String(value ?? '').trim();
+            if (!raw) return '';
+            const englishDigits = raw.replace(/[၀-၉]/g, digit => String('၀၁၂၃၄၅၆၇၈၉'.indexOf(digit)));
+            const toIso = (year, month, day) => {
+                const date = new Date(Date.UTC(year, month - 1, day));
+                return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+                    ? `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+                    : '';
+            };
+            const yearFirst = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(englishDigits);
+            if (yearFirst) return toIso(Number(yearFirst[1]), Number(yearFirst[2]), Number(yearFirst[3])) || raw;
+
+            const dayFirst = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(englishDigits);
+            if (dayFirst) {
+                let day = Number(dayFirst[1]);
+                let month = Number(dayFirst[2]);
+                if (month > 12 && day <= 12) [day, month] = [month, day];
+                return toIso(Number(dayFirst[3]), month, day) || raw;
+            }
+
+            const parsed = new Date(englishDigits);
+            return Number.isNaN(parsed.getTime())
+                ? raw
+                : `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+        }
+
+        function calculateCompletedYearsSince(value, today = new Date()) {
+            const normalized = normalizePersonnelDateValue(value);
+            const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(normalized);
+            if (!parts || !(today instanceof Date) || Number.isNaN(today.getTime())) return null;
+
+            const year = Number(parts[1]);
+            const month = Number(parts[2]);
+            const day = Number(parts[3]);
+            let years = today.getFullYear() - year;
+            if (today.getMonth() + 1 < month || (today.getMonth() + 1 === month && today.getDate() < day)) years--;
+            return years >= 0 ? years : null;
+        }
+
+        function getNameListMasterRawValue(person, column) {
+            if (!person || !column) return '';
+            switch (column.key) {
+                case 'rank': return person.rankAbbr || person.rankFull || '';
+                case 'department': return person.deptFull || person.deptAbbr || '';
+                case 'position': return person.position || getPersonnelPosition(person) || '';
+                case 'serviceYears': {
+                    const years = calculateCompletedYearsSince(person.enlistmentDate);
+                    return years === null ? '' : `${toMyanmarNumerals(years)} နှစ်`;
+                }
+                case 'age': {
+                    const years = calculateCompletedYearsSince(person.dob);
+                    return years === null ? '' : `${toMyanmarNumerals(years)} နှစ်`;
+                }
+                case 'absentReason': return person.status === 'ပျက်ကွက်' ? (person.absentReason || '') : '';
+                case 'photo': {
+                    const photo = String(person.photo || '').trim();
+                    return photo.startsWith('data:') || photo.startsWith('attRef:') ? '' : photo;
+                }
+                default: return column.field ? (person[column.field] ?? '') : '';
+            }
+        }
+
+        function getNameListMasterDisplayValue(person, column) {
+            const value = getNameListMasterRawValue(person, column);
+            if (column.key === 'enlistmentDate' || column.key === 'unitArrivalDate' || column.key === 'dob') {
+                return formatDisplayDate(normalizePersonnelDateValue(value));
+            }
+            return value;
+        }
+
+        function getNameListMasterRowValue(row, key) {
+            const column = NAME_LIST_MASTER_COLUMNS.find(item => item.key === key);
+            if (!column || !row || typeof row !== 'object') return undefined;
+            const labels = [column.label, ...(column.aliases || [])];
+            const rowKeys = Object.keys(row);
+            let emptyValue;
+            for (const label of labels) {
+                const matchedKey = rowKeys.find(header => String(header).trim().toLowerCase() === label.toLowerCase());
+                if (!matchedKey || row[matchedKey] === undefined || row[matchedKey] === null) continue;
+                if (String(row[matchedKey]).trim()) return row[matchedKey];
+                if (emptyValue === undefined) emptyValue = row[matchedKey];
+            }
+            return emptyValue;
+        }
+
+        function buildNameListMasterRow(person, serial) {
+            return Object.fromEntries(NAME_LIST_MASTER_COLUMNS.map(column => [
+                column.label,
+                column.key === 'serial' ? serial : getNameListMasterRawValue(person, column)
+            ]));
+        }
+
+        function buildCivilianMasterImportRecord(row) {
+            const getValue = key => {
+                const value = getNameListMasterRowValue(row, key);
+                return value === undefined || value === null ? '' : String(value).trim();
+            };
+            const getLegacyValue = (...keys) => {
+                for (const key of keys) {
+                    if (row[key] !== undefined && row[key] !== null && String(row[key]).trim() !== '') return String(row[key]).trim();
+                }
+                return '';
+            };
+            const id = getValue('id');
+            const name = getValue('name');
+            if (!id || !name) return null;
+
+            const rank = getValue('rank');
+            const department = getValue('department');
+            const position = getValue('position');
+            const staffType = getValue('staffType') || 'သန္ဓေ';
+            const status = getValue('status') || statusList[0] || 'တန်းစီ';
+            const person = {
+                id,
+                rankFull: getRankFull(rank),
+                rankAbbr: getRankAbbr(rank),
+                name,
+                deptFull: getDeptFull(department),
+                deptAbbr: getDeptAbbr(department),
+                position,
+                staffType
+            };
+            NAME_LIST_MASTER_COLUMNS.forEach(column => {
+                if (!column.field || ['id', 'rank', 'name', 'department', 'dob', 'position', 'staffType', 'status', 'absentReason'].includes(column.key)) return;
+                const value = getNameListMasterRowValue(row, column.key);
+                if (value === undefined || value === null) return;
+                person[column.field] = column.type === 'date'
+                    ? normalizePersonnelDateValue(value)
+                    : String(value).trim();
+            });
+
+            person.roleGroup = resolvePersonnelRoleGroup(person);
+            person.position = position || person.roleGroup;
+            person.gender = getValue('gender');
+            person.status = status;
+            person.absentReason = status === 'ပျက်ကွက်' ? getValue('absentReason') : '';
+            person.dob = normalizePersonnelDateValue(getNameListMasterRowValue(row, 'dob'));
+            person.nrc = getValue('nrc');
+            person.fatherName = getLegacyValue('အဘအမည်', 'Father Name', "Father's Name");
+            person.motherName = getLegacyValue('အမိအမည်', 'Mother Name', "Mother's Name");
+            person.parentsName = person.parentsName || getValue('parentsName');
+            person.address = getValue('address');
+            person.race = getValue('race');
+            person.religion = getValue('religion');
+            person.phone = getLegacyValue('ဖုန်းနံပါတ်', 'ဖုန်း', 'Phone');
+            person.remarks = getValue('remarks');
+            person.location = getValue('unitPlacement');
+            person.occupation = getLegacyValue('အလုပ်ကိုင်', 'အလုပ်အကိုင်', 'Occupation');
+            person.occupationType = getLegacyValue('အလုပ်အကိုင်အမျိုးအစား', 'Occupation Type');
+            person.photo = person.photo || '';
+            return person;
+        }
 
         function normalizeTableColumnConfig(cfg) {
             const out = {};
@@ -17836,6 +18050,22 @@ function doGet(e) {
             return { headers, rows };
         }
 
+        function buildNameListMasterSheetRows(records) {
+            const { customColumns } = getEffectiveModuleColumns('personnel');
+            const headers = [
+                ...NAME_LIST_MASTER_COLUMNS.map(column => column.label),
+                ...customColumns.map(column => column.label)
+            ];
+            const sorted = [...(records || [])].sort(compareByRankSeniority);
+            const rows = sorted.map((person, index) => [
+                ...NAME_LIST_MASTER_COLUMNS.map(column =>
+                    column.key === 'serial' ? index + 1 : getNameListMasterRawValue(person, column)
+                ),
+                ...customColumns.map(column => person.customFields?.[column.key] ?? '')
+            ]);
+            return { headers, rows };
+        }
+
         function buildAbsentSummarySheetData() {
             const deptCols = (DEPT_MAPPING || []).map(d => (d.abbr || d.full || '').trim()).filter(Boolean);
             const headers = ['အကြောင်းအရာ', ...deptCols, 'စုစုပေါင်း'];
@@ -17860,7 +18090,7 @@ function doGet(e) {
             const sheets = {};
             const sheetOrder = [];
 
-            const masterSheet = buildPersonnelSheetRows(personnelData);
+            const masterSheet = buildNameListMasterSheetRows(personnelData);
             sheets['NameList_Master'] = masterSheet;
             sheetOrder.push('NameList_Master');
 
@@ -18588,6 +18818,11 @@ function doGet(e) {
                     const ov = cfg.labelOverrides && cfg.labelOverrides[c.key];
                     if (ov) knownHeaders.add(String(ov).toLowerCase());
                 });
+                if (modKey === 'personnel') {
+                    NAME_LIST_MASTER_COLUMNS.forEach(column => {
+                        [column.label, ...(column.aliases || [])].forEach(label => knownHeaders.add(String(label).trim().toLowerCase()));
+                    });
+                }
                 const customColByLabel = new Map();
                 (cfg.customColumns || []).forEach(c => {
                     customColByLabel.set(String(c.label).trim().toLowerCase(), c);
@@ -18638,37 +18873,63 @@ function doGet(e) {
                 });
 
                 fullState.personnelData = masterSheetRows.map(r => {
-                    const id = String(r['ကိုယ်ပိုင်အမှတ်'] || '').trim();
+                    const readValue = key => getNameListMasterRowValue(r, key);
+                    const readText = (key, fallback = '') => {
+                        const value = readValue(key);
+                        return value === undefined || value === null ? fallback : String(value).trim();
+                    };
+                    const id = readText('id');
                     const prev = (id && byId.get(id.toLowerCase())) || {};
-                    const rankText = String(r['အဆင့်'] || prev.rankAbbr || prev.rankFull || '').trim();
-                    const deptText = String(r['ဌာနအမည်'] || prev.deptAbbr || prev.deptFull || '').trim();
-                    const posText = String(r['ရာထူး'] || prev.position || '').trim();
-                    const statusText = String(r['လက်ရှိအခြေအနေ'] || prev.status || 'တန်းစီ').trim();
+                    const rankText = readText('rank', prev.rankAbbr || prev.rankFull || '');
+                    const deptText = readText('department', prev.deptAbbr || prev.deptFull || '');
+                    const posText = readText('position', prev.position || '');
+                    const statusText = readText('status', prev.status || 'တန်းစီ') || 'တန်းစီ';
+                    const photoValue = readValue('photo');
                     return {
                         ...prev,
                         id: id || prev.id || '',
                         rankAbbr: getRankAbbr(rankText) || rankText,
                         rankFull: getRankFull(rankText) || prev.rankFull || rankText,
-                        name: String(r['ဝန်ထမ်းအမည်'] ?? prev.name ?? '').trim(),
+                        name: readText('name', prev.name || ''),
                         deptAbbr: getDeptAbbr(deptText) || deptText,
                         deptFull: getDeptFull(deptText) || prev.deptFull || deptText,
                         position: posText,
                         roleGroup: posText || prev.roleGroup || '',
-                        gender: String(r['ကျား/မ'] ?? prev.gender ?? '').trim(),
-                        staffType: String(r['ဝန်ထမ်းအမျိုးအစား'] ?? prev.staffType ?? '').trim(),
+                        gender: readText('gender', prev.gender || ''),
+                        staffType: readText('staffType', prev.staffType || ''),
                         status: statusText,
-                        absentReason: statusText === 'ပျက်ကွက်' ? String(r['ပျက်ကွက်အကြောင်းရင်း'] ?? prev.absentReason ?? '').trim() : '',
-                        dob: String(r['မွေးသက္ကရာဇ်'] ?? prev.dob ?? '').trim(),
-                        nrc: String(r['နိုင်ငံသားစိစစ်ရေးကတ်အမှတ်'] ?? prev.nrc ?? '').trim(),
+                        absentReason: statusText === 'ပျက်ကွက်' ? readText('absentReason', prev.absentReason || '') : '',
+                        enlistmentDate: normalizePersonnelDateValue(readValue('enlistmentDate') ?? prev.enlistmentDate ?? ''),
+                        unitArrivalDate: normalizePersonnelDateValue(readValue('unitArrivalDate') ?? prev.unitArrivalDate ?? ''),
+                        dob: normalizePersonnelDateValue(readValue('dob') ?? prev.dob ?? ''),
+                        nrc: readText('nrc', prev.nrc || ''),
+                        distinguishingMark: readText('distinguishingMark', prev.distinguishingMark || ''),
+                        bloodGroup: readText('bloodGroup', prev.bloodGroup || ''),
+                        height: readText('height', prev.height || ''),
+                        education: readText('education', prev.education || ''),
+                        race: readText('race', prev.race || ''),
+                        religion: readText('religion', prev.religion || ''),
+                        parentUnit: readText('parentUnit', prev.parentUnit || ''),
+                        maritalStatus: readText('maritalStatus', prev.maritalStatus || ''),
+                        spouseName: readText('spouseName', prev.spouseName || ''),
+                        childrenNames: readText('childrenNames', prev.childrenNames || ''),
+                        parentsName: readText('parentsName', prev.parentsName || ''),
                         fatherName: String(r['အဘအမည်'] ?? prev.fatherName ?? '').trim(),
                         motherName: String(r['အမိအမည်'] ?? prev.motherName ?? '').trim(),
-                        address: String(r['နေရပ်လိပ်စာ'] ?? prev.address ?? '').trim(),
-                        race: String(r['လူမျိုး'] ?? prev.race ?? '').trim(),
-                        religion: String(r['ဘာသာ'] ?? prev.religion ?? '').trim(),
+                        address: readText('address', prev.address || ''),
+                        criminalRecord: readText('criminalRecord', prev.criminalRecord || ''),
+                        heirNameAndAddress: readText('heirNameAndAddress', prev.heirNameAndAddress || ''),
+                        servedUnits: readText('servedUnits', prev.servedUnits || ''),
+                        currentEducationClass: readText('currentEducationClass', prev.currentEducationClass || ''),
+                        unitPlacement: readText('unitPlacement', prev.unitPlacement || ''),
+                        location: String(r['တည်နေရာ'] ?? prev.location ?? '').trim(),
                         phone: String(r['ဖုန်းနံပါတ်'] ?? prev.phone ?? '').trim(),
-                        remarks: String(r['မှတ်ချက်'] ?? prev.remarks ?? '').trim(),
+                        remarks: readText('remarks', prev.remarks || ''),
                         customFields: extractCustomFieldsFromRow(r, pCustomMap, prev.customFields),
-                        photo: (id && localPhotosById.get(id.toLowerCase())) || prev.photo || ''
+                        photo: (id && localPhotosById.get(id.toLowerCase()))
+                            || (photoValue ? String(photoValue).trim() : '')
+                            || prev.photo
+                            || ''
                     };
                 }).filter(p => p.id || p.name);
             }
@@ -23695,9 +23956,46 @@ function doGet(e) {
             container.innerHTML = html;
         }
 
+        function getOrderedActivityLog() {
+            return (Array.isArray(activityLog) ? activityLog : [])
+                .filter(entry => entry && typeof entry === 'object' && typeof entry.message === 'string')
+                .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+        }
+
+        function renderActivityEntry(entry) {
+            return `
+                <article class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 rounded-lg border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/40 px-3 py-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-semibold text-slate-800 dark:text-slate-200 break-words">${escapeHtml(entry.message)}</div>
+                        <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(entry.actor || 'စနစ်')}</div>
+                    </div>
+                    <time class="text-[10px] text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(formatAnnouncementTimestamp(entry.timestamp))}</time>
+                </article>
+            `;
+        }
+
+        function renderDashboardRecentActivity() {
+            const list = document.getElementById('dashboard-recent-activity-list');
+            if (!list) return;
+            const recentItems = getOrderedActivityLog().slice(0, 3);
+            list.innerHTML = recentItems.length
+                ? recentItems.map(renderActivityEntry).join('')
+                : '<p class="text-xs text-slate-500 dark:text-slate-400 py-1">လုပ်ဆောင်ချက်မှတ်တမ်း မရှိသေးပါ။</p>';
+        }
+
+        function renderActivityHistory() {
+            const list = document.getElementById('activity-history-list');
+            if (!list) return;
+            const items = getOrderedActivityLog();
+            list.innerHTML = items.length
+                ? items.map(renderActivityEntry).join('')
+                : '<p class="text-xs text-slate-500 dark:text-slate-400 py-2">လုပ်ဆောင်ချက်မှတ်တမ်း မရှိသေးပါ။</p>';
+        }
+
         function renderDashboardView() {
             renderDashboardAnnouncement();
             renderDashboardForceSummaryCards();
+            renderDashboardRecentActivity();
 
             const officerList = personnelData.filter(p => getPersonnelPosition(p) === 'အရာရှိ');
             const soldierList = personnelData.filter(p => getPersonnelPosition(p) === 'စစ်သည်');
@@ -25278,28 +25576,12 @@ function doGet(e) {
 
         function exportCivilianMasterExcel() {
             if (!ensureExcelLibrary()) return;
-            const records = getCivilianMasterRecords().map((person, idx) => ({
-                'စဉ်': idx + 1,
-                'ကိုယ်ပိုင်အမှတ်': person.id || '',
-                'အဆင့်': person.rankAbbr || person.rankFull || '',
-                'ဝန်ထမ်းအမည်': person.name || '',
-                'ဌာနအမည်': person.deptFull || person.deptAbbr || '',
-                'ရာထူး': getPersonnelPosition(person),
-                'ကျား/မ': person.gender || '',
-                'ဝန်ထမ်းအမျိုးအစား': person.staffType || '',
-                'လက်ရှိအခြေအနေ': person.status || '',
-                'ပျက်ကွက်အကြောင်းရင်း': person.status === 'ပျက်ကွက်' ? (person.absentReason || '') : '',
-                'မွေးသက္ကရာဇ်': person.dob || '',
-                'နိုင်ငံသားစိစစ်ရေးကတ်အမှတ်': person.nrc || '',
-                'အဘအမည်': person.fatherName || '',
-                'အမိအမည်': person.motherName || '',
-                'နေရပ်လိပ်စာ': person.address || '',
-                'လူမျိုး': person.race || '',
-                'ဘာသာ': person.religion || '',
-                'ဖုန်းနံပါတ်': person.phone || '',
-                'မှတ်ချက်': person.remarks || ''
-            }));
-            const ws = XLSX.utils.json_to_sheet(records);
+            const headers = NAME_LIST_MASTER_COLUMNS.map(column => column.label);
+            const records = getCivilianMasterRecords().map((person, idx) => buildNameListMasterRow(person, idx + 1));
+            const ws = XLSX.utils.aoa_to_sheet([
+                headers,
+                ...records.map(record => headers.map(header => record[header] ?? ''))
+            ]);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'Name_List_Master');
             const filePrefix = activePositionFilter ? `${activePositionFilter}_Name_List` : 'Name_List_Master';
@@ -25315,31 +25597,10 @@ function doGet(e) {
                 '"': '&quot;',
                 "'": '&#39;'
             })[character]);
-            const headers = [
-                'ကိုယ်ပိုင်အမှတ်', 'အဆင့်', 'ဝန်ထမ်းအမည်', 'ဌာနအမည်', 'ရာထူး', 'ကျား/မ',
-                'လက်ရှိအခြေအနေ', 'ပျက်ကွက်အကြောင်းရင်း', 'ဝန်ထမ်းအမျိုးအစား', 'မွေးသက္ကရာဇ်',
-                'နိုင်ငံသားစိစစ်ရေးကတ်အမှတ်', 'အဘအမည်', 'အမိအမည်', 'နေရပ်လိပ်စာ',
-                'လူမျိုး', 'ဘာသာ', 'ဖုန်းနံပါတ်', 'မှတ်ချက်'
-            ];
-            const rows = getCivilianMasterRecords().map(person => [
-                person.id,
-                person.rankAbbr || person.rankFull,
-                person.name,
-                person.deptFull || person.deptAbbr,
-                getPersonnelPosition(person),
-                person.gender,
-                person.status,
-                person.status === 'ပျက်ကွက်' ? person.absentReason : '',
-                person.staffType,
-                person.dob,
-                person.nrc,
-                person.fatherName,
-                person.motherName,
-                person.address,
-                person.race,
-                person.religion,
-                person.phone,
-                person.remarks
+            const headers = ['စဉ်', ...NAME_LIST_MASTER_DISPLAY_COLUMNS.map(column => column.label)];
+            const rows = getCivilianMasterRecords().map((person, index) => [
+                toMyanmarNumerals(index + 1),
+                ...NAME_LIST_MASTER_DISPLAY_COLUMNS.map(column => getNameListMasterDisplayValue(person, column))
             ]);
             const posVal = document.getElementById('civilian-filter-position')?.value || activePositionFilter || '';
             const rankVal = document.getElementById('civilian-filter-rank')?.value || '';
@@ -25845,7 +26106,7 @@ function doGet(e) {
             populateStatusSelect();
             const targetPosVal = index >= 0 ? (personnelData[index]?.position || resolvePersonnelRoleGroup(personnelData[index]) || 'အရာရှိ') : (activePositionFilter || 'အရာရှိ');
             populatePositionSelect('p-form-position', targetPosVal);
-            
+
             const form = document.getElementById('personnel-form');
             form.reset();
             populateAddressTypeSelect('p-form-address', index >= 0 ? personnelData[index]?.address || '' : '');
@@ -25861,7 +26122,7 @@ function doGet(e) {
                 const p = personnelData[index];
                 document.getElementById('personnel-form-title').textContent = 'အချက်အလက်များပြင်ဆင်ရန်';
                 document.getElementById('p-form-id').value = p.id;
-                
+
                 if (p.photo) {
                     document.getElementById('p-form-photo-base64').value = p.photo;
                     document.getElementById('p-form-photo-preview').innerHTML = `<img src="${p.photo}" class="w-full h-full object-cover">`;
@@ -26221,26 +26482,7 @@ function doGet(e) {
         }
 
         function getCivilianMasterDisplayValues(person) {
-            return [
-                person.id,
-                getRankAbbr(person.rankAbbr || person.rankFull),
-                person.name,
-                getDeptAbbr(person.deptAbbr || person.deptFull),
-                getPersonnelPosition(person),
-                person.gender,
-                person.staffType,
-                person.status,
-                person.status === 'ပျက်ကွက်' ? (person.absentReason || '') : '',
-                person.dob,
-                person.nrc,
-                person.fatherName,
-                person.motherName,
-                person.address,
-                person.race,
-                person.religion,
-                person.phone,
-                person.remarks
-            ];
+            return NAME_LIST_MASTER_DISPLAY_COLUMNS.map(column => getNameListMasterDisplayValue(person, column));
         }
 
         function formatStrengthCountPct(count, whole) {
@@ -26296,13 +26538,7 @@ function doGet(e) {
             const mobileContainer = document.getElementById('civilian-master-mobile-cards');
             if (!container) return;
 
-            const { visibleBuiltins } = getEffectiveModuleColumns('personnel');
-            const summaryTableVisibleKeys = new Set([
-                'id', 'rank', 'name', 'dept', 'position', 'gender',
-                'staffType', 'status', 'absentReason', 'address', 'remarks'
-            ]);
-            const tableBuiltins = visibleBuiltins.filter(col => summaryTableVisibleKeys.has(col.key));
-            const tableCustomColumns = [];
+            const tableBuiltins = NAME_LIST_MASTER_DISPLAY_COLUMNS;
             const totalMasterCols = tableBuiltins.length + 2;
             if (thead) {
                 const headTr = document.createElement('tr');
@@ -26313,12 +26549,6 @@ function doGet(e) {
                 tableBuiltins.forEach(col => {
                     const th = document.createElement('th');
                     th.className = 'p-3 text-left';
-                    th.textContent = col.displayLabel;
-                    headTr.appendChild(th);
-                });
-                tableCustomColumns.forEach(col => {
-                    const th = document.createElement('th');
-                    th.className = 'p-3 text-left text-blue-700 dark:text-blue-300';
                     th.textContent = col.label;
                     headTr.appendChild(th);
                 });
@@ -26365,11 +26595,7 @@ function doGet(e) {
 
             let mobileCardsHtml = '';
             paginatedPersonnel.forEach((person, index) => {
-                const allBuiltinValues = getCivilianMasterDisplayValues(person);
-                const values = [
-                    ...tableBuiltins.map(col => allBuiltinValues[col.index]),
-                    ...tableCustomColumns.map(col => (person.customFields && person.customFields[col.key] !== undefined) ? person.customFields[col.key] : '')
-                ];
+                const values = getCivilianMasterDisplayValues(person);
                 const isPersonHl = typeof isSearchHighlightedRecord === 'function' && isSearchHighlightedRecord('personnel', person);
                 const row = document.createElement('tr');
                 row.className = `hover:bg-blue-50/60 dark:hover:bg-slate-700/50 transition text-slate-800 dark:text-slate-200 cursor-pointer${isPersonHl ? ' search-row-highlight' : ''}`;
@@ -26392,7 +26618,7 @@ function doGet(e) {
                         cls += ' font-semibold text-slate-900 dark:text-white';
                     }
                     cell.className = cls;
-                    if (colDef && colDef.key === 'dept') {
+                    if (colDef && colDef.key === 'department') {
                         const dc = getDeptColor(value);
                         if (dc) {
                             cell.style.setProperty('color', dc, 'important');
@@ -26536,20 +26762,12 @@ function doGet(e) {
 
             civilianMasterDetailRecord = person;
             title.textContent = getPersonnelDetailModalTitle(person) || 'ဝန်ထမ်း';
-            const { visibleBuiltins, customColumns } = getEffectiveModuleColumns('personnel');
-            const allBuiltinValues = getCivilianMasterDisplayValues(person);
-            const detailEntries = [
-                ...visibleBuiltins.map(col => ({
-                    label: col.displayLabel,
-                    value: col.key === 'rank'
-                        ? getRankFull(person.rankFull || person.rankAbbr)
-                        : (col.key === 'dept' ? getDeptFull(person.deptFull || person.deptAbbr) : allBuiltinValues[col.index])
-                })),
-                ...customColumns.map(col => ({
-                    label: col.label,
-                    value: (person.customFields && person.customFields[col.key] !== undefined) ? person.customFields[col.key] : ''
-                }))
-            ];
+            const detailEntries = NAME_LIST_MASTER_COLUMNS
+                .filter(column => column.key !== 'serial' && column.key !== 'photo')
+                .map(column => ({
+                    label: column.label,
+                    value: getNameListMasterDisplayValue(person, column)
+                }));
             fields.replaceChildren(
                 buildDetailProfilePhoto(person.photo, person.name),
                 buildUniformDetailCard(detailEntries, true)
@@ -26583,7 +26801,7 @@ function doGet(e) {
             e.preventDefault();
             if (!guardWritePermission()) return;
             const index = parseInt(document.getElementById('p-form-index').value);
-            
+
             let rawName = document.getElementById('p-form-name').value.trim();
             rawName = rawName.replace(/^(ဦး|ဒေါ်)\s*/g, '');
 
@@ -27283,7 +27501,7 @@ function doGet(e) {
 
             container.innerHTML = userRoles.map(r => {
                 const desc = ROLE_DESCRIPTIONS[r] || "စိတ်ကြိုက် ရာထူးအခွင့်အာဏာ အဆင့်";
-                const badgeColor = r === 'Admin' 
+                const badgeColor = r === 'Admin'
                     ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300'
                     : r === 'User1'
                     ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300'
@@ -27806,6 +28024,7 @@ function doGet(e) {
                     'workshop-buildings': 'အလုပ်ရုံ အဆောက်အဦစာရင်း',
                     vehicles: 'ယာဉ်အခြေပြဇယား',
                     announcement: 'Announcement',
+                    activity: 'လုပ်ဆောင်ချက်မှတ်တမ်း',
                     users: 'User Management',
                     'firestore-sync': 'Firestore Update',
                     'gsheets-sync': 'Google Sheets Update',
@@ -33117,222 +33336,3 @@ function doGet(e) {
             const oh = calcVehicleOnHand(item);
             const bal = calcVehicleBalance(item);
             openGenericSlideDetail({
-                code: '',
-                category: `${item.vehicleGroup || 'အခြားယာဉ်'} • ${item.unit || 'စီး'}`,
-                title: item.vehicleName || '-',
-                subtitle: `ဖွဲ့စည်း: ${formatRecordCellNum(item, 'authorized', item.authorized, '0')} | ရရှိ: ${formatRecordCellNum(item, 'onHand', oh, '0')} | ရရန်ကျန်: ${formatRecordCellNum(item, 'balance', bal, '0')}`,
-                icon: '🚛',
-                fields: [
-                    { label: 'ယာဉ်အမျိုးအမည်', value: item.vehicleName || '-', full: true },
-                    { label: 'ယာဉ်အုပ်စု', value: item.vehicleGroup || '-' },
-                    { label: 'ရေတွက်ပုံ', value: item.unit || '-' },
-                    { label: 'ဖွဲ့စည်း', value: formatRecordCellNum(item, 'authorized', item.authorized, '0') },
-                    { label: 'ရရှိ', value: formatRecordCellNum(item, 'onHand', oh, '0') },
-                    { label: 'အဆင့်(၁) / အဆင့်(၂)', value: `${formatRecordCellNum(item, 'grade1', item.grade1, '0')} / ${formatRecordCellNum(item, 'grade2', item.grade2, '0')}` },
-                    { label: 'အဆင့်(၃) / အဆင့်(၄)', value: `${formatRecordCellNum(item, 'grade3', item.grade3, '0')} / ${formatRecordCellNum(item, 'grade4', item.grade4, '0')}` },
-                    { label: 'ရရန်ကျန်', value: formatRecordCellNum(item, 'balance', bal, '0') }
-                ],
-                remarks: item.remark,
-                onEdit: () => openVehicleModal(item.id),
-                alignNonNameFields: true
-            });
-        }
-
-        function editVehicleRow(id) {
-            openVehicleModal(id);
-        }
-
-        function deleteVehicleRow(id) {
-            if (!guardWritePermission()) return;
-            const idx = (vehiclesData || []).findIndex(r => r.id === id);
-            if (idx < 0) return;
-            const item = vehiclesData[idx];
-            openConfirmModal(`"${item.vehicleName || 'ယာဉ်'}" စာရင်းကို ဖျက်မည်။ သေချာပါသလား?`, () => {
-                vehiclesData.splice(idx, 1);
-                if (document.getElementById('veh-modal-id')?.value === id) closeVehicleModal();
-                saveSystemState();
-                initVehiclesControls();
-                renderVehicles();
-                showToast('ယာဉ်အခြေပြဇယား စာရင်းအား ဖျက်လိုက်ပြီးပါပြီ', 'error');
-            });
-        }
-
-        function addNewVehicleRow(presetGroup = '') {
-            openVehicleModal('', presetGroup);
-        }
-
-        function renderVehicles() {
-            ensureVehiclesStructure();
-            const thead = document.getElementById('vehicles-thead');
-            const tbody = document.getElementById('vehicles-tbody');
-            const tfoot = document.getElementById('vehicles-tfoot');
-            const mobileContainer = document.getElementById('vehicles-mobile-cards');
-            if (!tbody || !tfoot) return;
-
-            const vehCols = getEffectiveModuleColumns('vehicles');
-            const totalColSpan = 1 + vehCols.visibleBuiltins.length + vehCols.customColumns.length + 1;
-
-            if (thead) {
-                const builtinThs = vehCols.visibleBuiltins.map(col => {
-                    if (col.key === 'vehicleName') {
-                        return `<th id="veh-th-name" class="p-2.5 sticky left-12 bg-slate-100 dark:bg-slate-700 z-20">${escapeHtml(col.displayLabel)}</th>`;
-                    }
-                    const alignCls = col.align === 'right' ? 'text-right' : (col.align === 'center' ? 'text-center' : '');
-                    return `<th class="p-2.5 ${alignCls}">${escapeHtml(col.displayLabel)}</th>`;
-                }).join('');
-                const customThs = vehCols.customColumns.map(col => (
-                    `<th class="p-2.5 text-blue-700 dark:text-blue-300">${escapeHtml(col.label)}</th>`
-                )).join('');
-                thead.innerHTML = `<tr><th id="veh-th-sr" class="p-2.5 text-center sticky left-0 bg-slate-100 dark:bg-slate-700 z-20">${escapeHtml(localizeDisplayText('စဉ်'))}</th>${builtinThs}${customThs}<th class="role-write-action p-2.5 text-center"></th></tr>`;
-            }
-
-            const filtered = getFilteredVehicles();
-            if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="${totalColSpan}" class="text-center py-8 text-slate-400">ယာဉ်အခြေပြဇယား မရှိသေးပါ</td></tr>`;
-                tfoot.innerHTML = '';
-                if (mobileContainer) {
-                    mobileContainer.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-800 rounded-xl p-6 text-center text-slate-400 border border-slate-200 dark:border-slate-700">ယာဉ်အခြေပြဇယား မရှိသေးပါ</div>`;
-                }
-                updateVehiclesSummaryBoxes(filtered);
-                renderPaginationControls('vehicles-pagination-bar', 'vehicles', 1, 0, 'မျိုး', 0);
-                return;
-            }
-
-            const { paginated: paginatedVeh, currentPage: vehCurrentPage, startIdx: vehStartIdx, pageSize: vehPageSize } = paginateTableItems(filtered, 'vehicles', 0);
-            const groups = getGroupedVehicles(paginatedVeh);
-            let serial = vehStartIdx;
-            let bodyHtml = '';
-            let mobileHtml = '';
-
-            groups.forEach(grp => {
-                const safeGrp = escapeHtml(grp.title);
-                bodyHtml += `
-                    <tr class="bg-slate-100/90 dark:bg-slate-700/70">
-                        <td colspan="${totalColSpan}" class="p-2.5 text-xs text-slate-900 dark:text-white font-bold">${safeGrp}</td>
-                    </tr>
-                `;
-
-                grp.items.forEach(item => {
-                    serial += 1;
-                    const safeId = escapeHtml(item.id);
-                    const isHl = typeof isSearchHighlightedRecord === 'function' && isSearchHighlightedRecord('vehicles', item);
-                    const rowHighlightClass = isHl ? 'search-row-highlight' : 'hover:bg-blue-50/70 dark:hover:bg-slate-700/60';
-                    const stickyBgClass = isHl ? 'bg-amber-100 dark:bg-amber-900/40' : 'bg-white dark:bg-slate-800';
-                    const ohVal = calcVehicleOnHand(item);
-                    const balVal = calcVehicleBalance(item);
-
-                    const builtinTds = vehCols.visibleBuiltins.map(col => {
-                        if (col.key === 'vehicleName') {
-                            return `<td class="p-2.5 font-bold text-slate-900 dark:text-white sticky left-12 ${stickyBgClass} z-10 veh-name-cell" data-no-i18n="true">${escapeHtml(item.vehicleName || '-')}</td>`;
-                        }
-                        if (col.key === 'unit') {
-                            return `<td class="p-2.5 text-center font-semibold text-slate-600 dark:text-slate-300" data-no-i18n="true">${escapeHtml(String(item.unit || '').trim() || '-')}</td>`;
-                        }
-                        if (col.key === 'remark') {
-                            return `<td class="p-2.5 text-slate-600 dark:text-slate-400" data-no-i18n="true">${escapeHtml(formatTableTextNum(item.remark, '-'))}</td>`;
-                        }
-                        if (col.key === 'authorized') {
-                            return `<td class="p-2.5 text-right font-semibold text-blue-700 dark:text-blue-300" data-no-i18n="true">${formatRecordCellNum(item, 'authorized', Number(item.authorized) || 0, '_')}</td>`;
-                        }
-                        if (col.key === 'onHand') {
-                            return `<td class="p-2.5 text-right font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-900/10" data-no-i18n="true">${formatRecordCellNum(item, 'onHand', ohVal, '_')}</td>`;
-                        }
-                        if (col.key === 'balance') {
-                            return `<td class="p-2.5 text-right font-bold text-rose-700 dark:text-rose-300 bg-rose-50/40 dark:bg-rose-900/10" data-no-i18n="true">${formatRecordCellNum(item, 'balance', balVal, '_')}</td>`;
-                        }
-                        return `<td class="p-2.5 text-right" data-no-i18n="true">${formatRecordCellNum(item, col.key, Number(item[col.key]) || 0, '_')}</td>`;
-                    }).join('');
-
-                    const customTds = vehCols.customColumns.map(col => {
-                        const cVal = (item.customFields && item.customFields[col.key] !== undefined) ? String(item.customFields[col.key]).trim() : '';
-                        return `<td class="p-2.5" data-no-i18n="true">${escapeHtml(formatTableTextNum(cVal, '-'))}</td>`;
-                    }).join('');
-
-                    bodyHtml += `
-                        <tr onclick="openVehicleDetailDrawer('${safeId}')" ${isHl ? 'data-search-highlighted="true"' : ''} class="${rowHighlightClass} transition text-slate-800 dark:text-slate-200 cursor-pointer">
-                            <td class="p-2.5 text-center font-bold sticky left-0 ${stickyBgClass} z-10">${toMyanmarNumerals(serial)}</td>
-                            ${builtinTds}
-                            ${customTds}
-                            <td class="role-write-action p-2.5 text-center space-x-1" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openVehicleModal('${safeId}')" class="role-write-action p-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg font-bold transition" title="ပြင်ဆင်မည်">✏️</button>
-                                <button type="button" onclick="deleteVehicleRow('${safeId}')" class="role-write-action p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-700 rounded-lg transition" title="ဖျက်မည်">🗑️</button>
-                            </td>
-                        </tr>
-                    `;
-
-                    mobileHtml += `
-                        <div onclick="openVehicleDetailDrawer('${safeId}')" ${isHl ? 'data-search-highlighted="true"' : ''} class="bg-white dark:bg-slate-800 p-3.5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-2.5 cursor-pointer${isHl ? ' search-row-highlight' : ''}">
-                            <div class="flex justify-between items-start gap-2">
-                                <div>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">${toMyanmarNumerals(serial)} &bull; ${escapeHtml(grp.title)}</span>
-                                    <div class="font-bold text-slate-900 dark:text-white text-sm mt-1"><span data-no-i18n="true">${escapeHtml(item.vehicleName || '-')}</span> <span class="text-slate-400 font-normal text-xs" data-no-i18n="true">(${escapeHtml(item.unit || 'စီး')})</span></div>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-3 gap-1.5 text-[11px] bg-slate-50 dark:bg-slate-700/50 p-2 rounded-lg text-center">
-                                <div><span class="block text-slate-400 text-[10px]">ဖွဲ့စည်း</span><strong class="text-blue-700 dark:text-blue-300" data-no-i18n="true">${formatRecordCellNum(item, 'authorized', item.authorized, '0')}</strong></div>
-                                <div><span class="block text-slate-400 text-[10px]">ရရှိ</span><strong class="text-emerald-700 dark:text-emerald-300" data-no-i18n="true">${formatRecordCellNum(item, 'onHand', ohVal, '0')}</strong></div>
-                                <div><span class="block text-slate-400 text-[10px]">ရရန်ကျန်</span><strong class="text-rose-700 dark:text-rose-300" data-no-i18n="true">${formatRecordCellNum(item, 'balance', balVal, '0')}</strong></div>
-                            </div>
-                            <div class="grid grid-cols-4 gap-1 text-[10px] text-center text-slate-500 dark:text-slate-400">
-                                <div>(၁): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade1', item.grade1, '0')}</strong></div>
-                                <div>(၂): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade2', item.grade2, '0')}</strong></div>
-                                <div>(၃): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade3', item.grade3, '0')}</strong></div>
-                                <div>(၄): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade4', item.grade4, '0')}</strong></div>
-                            </div>
-                            ${item.remark ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မှတ်ချက်: <span data-no-i18n="true">${escapeHtml(item.remark)}</span></div>` : ''}
-                            <div class="role-write-action flex justify-end gap-1.5 pt-1 border-t dark:border-slate-700" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openVehicleModal('${safeId}')" class="p-1.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg font-bold transition" title="ပြင်ဆင်မည်" aria-label="ပြင်ဆင်မည်">✏️</button>
-                                <button type="button" onclick="deleteVehicleRow('${safeId}')" class="p-1.5 bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded-lg font-bold transition" title="ဖျက်မည်" aria-label="ဖျက်မည်">🗑️</button>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                const grpTotals = calcVehiclesTotals(grp.items);
-                const grpCells = buildVehiclesTotalCellsHtml(vehCols, grpTotals, { groupName: grp.title, script: getCollectionPreferredScript(grp.items) });
-                bodyHtml += `<tr class="bg-slate-100/90 dark:bg-slate-700/60 border-t border-b border-slate-200 dark:border-slate-600"><td class="p-2.5"></td>${grpCells.builtinTds}${grpCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
-            });
-
-            tbody.innerHTML = bodyHtml;
-            if (mobileContainer) mobileContainer.innerHTML = mobileHtml;
-
-            if (typeof requestAnimationFrame === 'function') {
-                requestAnimationFrame(() => {
-                    const srTh = document.getElementById('veh-th-sr');
-                    const nameTh = document.getElementById('veh-th-name');
-                    if (srTh && nameTh) {
-                        const cbTh = srTh.parentElement?.querySelector('th[data-row-cb-header="true"]');
-                        const photoTh = srTh.parentElement?.querySelector('th[data-row-photo-header="true"]');
-                        const leftOffset = (cbTh ? cbTh.offsetWidth : 0) + (photoTh ? photoTh.offsetWidth : 0) + srTh.offsetWidth;
-                        nameTh.style.left = `${leftOffset}px`;
-                        document.querySelectorAll('.veh-name-cell').forEach(cell => {
-                            cell.style.left = `${leftOffset}px`;
-                        });
-                    }
-                });
-            }
-
-            const grandTotals = calcVehiclesTotals(filtered);
-            const tfootCells = buildVehiclesTotalCellsHtml(vehCols, grandTotals, { isFoot: true, script: getCollectionPreferredScript(filtered) });
-            tfoot.innerHTML = `<tr><td class="p-2.5"></td>${tfootCells.builtinTds}${tfootCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
-            updateVehiclesSummaryBoxes(filtered);
-            renderPaginationControls('vehicles-pagination-bar', 'vehicles', vehCurrentPage, filtered.length, 'မျိုး', vehPageSize);
-        }
-
-        function exportVehiclesExcel() {
-            if (!ensureExcelLibrary()) return;
-            const filtered = getFilteredVehicles();
-            const vehCols = getEffectiveModuleColumns('vehicles');
-            const groups = getGroupedVehicles(filtered);
-            const exportRows = [];
-            let serial = 0;
-            groups.forEach(grp => {
-                grp.items.forEach(item => {
-                    serial += 1;
-                    const rowObj = { 'စဉ်': serial, 'အုပ်စု': grp.title };
-                    const map = {
-                        vehicleName: item.vehicleName || '', unit: item.unit || '',
-                        authorized: Number(item.authorized) || 0, onHand: calcVehicleOnHand(item),
-                        grade1: Number(item.grade1) || 0, grade2: Number(item.grade2) || 0,
-                        grade3: Number(item.grade3) || 0, grade4: Number(item.grade4) || 0,
-                        balance: calcVehicleBalance(item), remark: item.remark || ''
