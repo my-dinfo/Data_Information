@@ -1319,117 +1319,17 @@
             color: #ffffff !important;
             font-weight: 700 !important;
         }
+        .duty-roster-mobile-cards {
+            display: none;
+        }
         @media (max-width: 767px) {
-            #duty-inside-view .duty-roster-table,
-            #duty-outside-view .duty-roster-table {
-                display: block !important;
-                width: 100% !important;
-                min-width: 0 !important;
-                table-layout: auto !important;
-                white-space: normal !important;
-                border-collapse: separate !important;
-                border-spacing: 0 !important;
-            }
-            #duty-inside-view .duty-roster-table thead,
-            #duty-outside-view .duty-roster-table thead,
-            #duty-inside-view .duty-roster-table tbody,
-            #duty-outside-view .duty-roster-table tbody,
-            #duty-inside-view .duty-roster-table tfoot,
-            #duty-outside-view .duty-roster-table tfoot {
-                display: block !important;
-            }
-            #duty-inside-view .duty-roster-table thead,
-            #duty-outside-view .duty-roster-table thead {
+            #duty-inside-view .duty-roster-table-wrap,
+            #duty-outside-view .duty-roster-table-wrap {
                 display: none !important;
             }
-            #duty-inside-view .duty-roster-table tbody,
-            #duty-outside-view .duty-roster-table tbody {
-                padding: 0.5rem !important;
-            }
-            #duty-inside-view .duty-roster-table tbody tr[data-duty-roster-row],
-            #duty-outside-view .duty-roster-table tbody tr[data-duty-roster-row] {
-                display: block !important;
-                margin-bottom: 0.5rem !important;
-                padding: 0.375rem !important;
-                border: 1px solid #d1d5db !important;
-                border-radius: 5px !important;
-                background: #ffffff !important;
-                box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
-            }
-            #duty-inside-view .duty-roster-table tbody tr[data-duty-roster-row] > td,
-            #duty-outside-view .duty-roster-table tbody tr[data-duty-roster-row] > td,
-            #duty-inside-view .duty-roster-table tfoot tr > td,
-            #duty-outside-view .duty-roster-table tfoot tr > td {
+            #duty-inside-view .duty-roster-mobile-cards,
+            #duty-outside-view .duty-roster-mobile-cards {
                 display: grid !important;
-                grid-template-columns: minmax(5.5rem, 0.7fr) minmax(0, 1.3fr);
-                align-items: start;
-                gap: 0.5rem;
-                width: auto !important;
-                min-width: 0 !important;
-                padding: 0.5rem !important;
-                border-bottom: 1px solid #e5e7eb !important;
-                text-align: left !important;
-                white-space: normal !important;
-                overflow-wrap: anywhere;
-            }
-            #duty-inside-view .duty-roster-table tbody tr[data-duty-roster-row] > td::before,
-            #duty-outside-view .duty-roster-table tbody tr[data-duty-roster-row] > td::before,
-            #duty-inside-view .duty-roster-table tfoot tr > td::before,
-            #duty-outside-view .duty-roster-table tfoot tr > td::before {
-                content: attr(data-label);
-                color: #64748b;
-                font-weight: 600;
-            }
-            #duty-inside-view .duty-roster-table tbody tr[data-duty-roster-row] > td:last-child,
-            #duty-outside-view .duty-roster-table tbody tr[data-duty-roster-row] > td:last-child {
-                display: flex !important;
-                justify-content: flex-end;
-                border-bottom: 0 !important;
-            }
-            #duty-inside-view .duty-roster-table tbody tr > td[colspan],
-            #duty-outside-view .duty-roster-table tbody tr > td[colspan] {
-                display: block !important;
-                text-align: center !important;
-            }
-            #duty-inside-view .duty-roster-table tbody tr > td[colspan]::before,
-            #duty-outside-view .duty-roster-table tbody tr > td[colspan]::before {
-                content: none !important;
-            }
-            #duty-inside-view .duty-roster-table tfoot,
-            #duty-outside-view .duty-roster-table tfoot {
-                margin: 0 0.5rem 0.5rem !important;
-                border: 1px solid #cbd5e1 !important;
-                border-radius: 5px !important;
-                overflow: hidden;
-            }
-            #duty-inside-view .duty-roster-table tfoot tr,
-            #duty-outside-view .duty-roster-table tfoot tr {
-                display: block !important;
-            }
-            #duty-inside-view .duty-roster-table tfoot td:empty,
-            #duty-outside-view .duty-roster-table tfoot td:empty {
-                display: none !important;
-            }
-            html.dark #duty-inside-view .duty-roster-table tbody tr[data-duty-roster-row],
-            html.dark #duty-outside-view .duty-roster-table tbody tr[data-duty-roster-row] {
-                border-color: #475569 !important;
-                background: #1e293b !important;
-            }
-            html.dark #duty-inside-view .duty-roster-table tbody tr[data-duty-roster-row] > td,
-            html.dark #duty-outside-view .duty-roster-table tbody tr[data-duty-roster-row] > td,
-            html.dark #duty-inside-view .duty-roster-table tfoot tr > td,
-            html.dark #duty-outside-view .duty-roster-table tfoot tr > td {
-                border-bottom-color: #475569 !important;
-            }
-            html.dark #duty-inside-view .duty-roster-table tbody tr[data-duty-roster-row] > td::before,
-            html.dark #duty-outside-view .duty-roster-table tbody tr[data-duty-roster-row] > td::before,
-            html.dark #duty-inside-view .duty-roster-table tfoot tr > td::before,
-            html.dark #duty-outside-view .duty-roster-table tfoot tr > td::before {
-                color: #94a3b8;
-            }
-            html.dark #duty-inside-view .duty-roster-table tfoot,
-            html.dark #duty-outside-view .duty-roster-table tfoot {
-                border-color: #475569 !important;
             }
         }
         /* Auto-Fit Table Columns & Ultra-Compact Row Height across all screens */
@@ -21842,24 +21742,41 @@ function doGet(e) {
             const filteredData = getFilteredDutyRosterData(safeMode);
             filteredData.postEntries.forEach(({ postName, visibleRowEntries }) => {
                 const postRows = visibleRowEntries.map(e => e.row);
+                const pt = calcDutyRosterRowsTotals(postRows);
+                const postScript = getDutyRosterNumScript(postRows);
                 const tfoot = container.querySelector(`tfoot[data-duty-post-tfoot="${CSS.escape(encodeURIComponent(postName))}"]`);
                 if (tfoot) {
-                    const pt = calcDutyRosterRowsTotals(postRows);
                     const fc = tfoot.querySelector('[data-duty-tot-key="filledCount"]');
                     const fl = tfoot.querySelector('[data-duty-tot-key="filledLabel"]');
                     const wq = tfoot.querySelector('[data-duty-tot-key="weaponQty"]');
                     const aq = tfoot.querySelector('[data-duty-tot-key="ammoQty"]');
                     if (fc) fc.textContent = pt.filledCount > 0 ? `${toMyanmarNumerals(pt.filledCount)} ဦး` : '_';
                     if (fl) fl.textContent = pt.filledCount > 0 ? `စုစုပေါင်း (${toMyanmarNumerals(pt.filledCount)} ဦး)` : 'စုစုပေါင်း (_)';
-                    const postScript = getDutyRosterNumScript(postRows);
                     if (wq) wq.textContent = formatNumberByDigitScript(pt.weaponQty, postScript, '_');
                     if (aq) aq.textContent = formatNumberByDigitScript(pt.ammoQty, postScript, '_');
+                }
+                const mobileSummary = container.querySelector(`[data-duty-roster-mobile-summary="${CSS.escape(encodeURIComponent(postName))}"]`);
+                if (mobileSummary) {
+                    const filled = mobileSummary.querySelector('[data-duty-mobile-total="filled"]');
+                    const weapons = mobileSummary.querySelector('[data-duty-mobile-total="weapons"]');
+                    const ammo = mobileSummary.querySelector('[data-duty-mobile-total="ammo"]');
+                    if (filled) filled.textContent = toMyanmarNumerals(pt.filledCount);
+                    if (weapons) weapons.textContent = formatNumberByDigitScript(pt.weaponQty, postScript, '_');
+                    if (ammo) ammo.textContent = formatNumberByDigitScript(pt.ammoQty, postScript, '_');
                 }
             });
             const grandCard = container.querySelector('[data-duty-grand-summary-card]');
             if (grandCard) {
                 grandCard.outerHTML = buildDutyGroupCommandSummaryCardHtml(filteredData.postEntries, getDutyModeSummaryHeadingLabel(safeMode));
             }
+        }
+
+        function toggleDutyRosterMobileDetails(button) {
+            const details = button?.nextElementSibling;
+            if (!details || !details.matches('[data-duty-roster-mobile-details]')) return;
+            const isExpanded = !details.classList.toggle('hidden');
+            button.setAttribute('aria-expanded', String(isExpanded));
+            button.querySelector('svg')?.classList.toggle('rotate-180', isExpanded);
         }
 
         function renderDutyRosterTable(mode) {
@@ -22068,17 +21985,19 @@ function doGet(e) {
 
                 const postRowsList = visibleRowEntries.map(e => e.row);
                 const postTotals = calcDutyRosterRowsTotals(postRowsList);
-                const postTotalRowHtml = buildDutyRosterTotalRowHtml(rosterCols, postTotals, { labelText: 'စုစုပေါင်း', isPrint: false, includeActionCol: true, script: getDutyRosterNumScript(postRowsList) });
+                const postNumScript = getDutyRosterNumScript(postRowsList);
+                const postTotalRowHtml = buildDutyRosterTotalRowHtml(rosterCols, postTotals, { labelText: 'စုစုပေါင်း', isPrint: false, includeActionCol: true, script: postNumScript });
 
                 return `
-                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <div data-duty-roster-post-card data-duty-roster-filled-count="${postTotals.filledCount}" data-duty-roster-weapon-qty="${postTotals.weaponQty}" data-duty-roster-ammo-qty="${postTotals.ammoQty}" data-duty-roster-num-script="${postNumScript || ''}" class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
                         <div class="duty-group-header-row px-3.5 py-2 border-b border-blue-200 dark:border-slate-600 flex flex-wrap items-center justify-between gap-2">
                             ${headingHtml}
                             <span class="px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-600 text-blue-900 dark:text-blue-100 text-[10px] font-bold">
                                 အင်အား: ${toMyanmarNumerals(filledCount)} ဦး
                             </span>
                         </div>
-                        <div class="overflow-x-auto">
+                        <div class="duty-roster-mobile-cards grid grid-cols-1 gap-2 p-3 md:hidden"></div>
+                        <div class="duty-roster-table-wrap overflow-x-auto">
                             <table class="duty-roster-table w-full text-left text-xs whitespace-nowrap">
                                 <thead class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                                     <tr>
@@ -22100,13 +22019,72 @@ function doGet(e) {
                 `;
             }).join('');
 
-            container.querySelectorAll('.duty-roster-table').forEach(table => {
-                const labels = Array.from(table.querySelectorAll('thead th'), th => th.textContent.replace(/\s+/g, ' ').trim());
-                table.querySelectorAll('tbody tr, tfoot tr').forEach(row => {
-                    Array.from(row.cells).forEach((cell, index) => {
-                        cell.dataset.label = labels[index] || '';
-                    });
-                });
+            container.querySelectorAll('[data-duty-roster-post-card]').forEach(postCard => {
+                const table = postCard.querySelector('.duty-roster-table');
+                const mobileCards = postCard.querySelector('.duty-roster-mobile-cards');
+                if (!table || !mobileCards) return;
+
+                const rows = Array.from(table.querySelectorAll('tbody tr[data-duty-roster-row]'));
+                const visibleColumns = [...rosterCols.visibleBuiltins, ...rosterCols.customColumns];
+                const headerCellIndex = key => {
+                    const index = rosterCols.visibleBuiltins.findIndex(col => col.key === key);
+                    return index < 0 ? -1 : index + 1;
+                };
+                const getCellHtml = (cells, index) => index < 0 ? '' : (cells[index]?.innerHTML.trim() || '-');
+                const coreKeys = new Set(['personId', 'rankAbbr', 'name', 'deptAbbr']);
+                const rowCards = rows.map((row, rowIndex) => {
+                    const cells = Array.from(row.cells);
+                    const personIdHtml = getCellHtml(cells, headerCellIndex('personId'));
+                    const rankHtml = getCellHtml(cells, headerCellIndex('rankAbbr'));
+                    const nameHtml = getCellHtml(cells, headerCellIndex('name'));
+                    const deptHtml = getCellHtml(cells, headerCellIndex('deptAbbr'));
+                    const rowNumber = cells[0]?.textContent.trim() || toMyanmarNumerals(rowIndex + 1);
+                    const titleHtml = [rankHtml, nameHtml].filter(value => value && value !== '-').join(' ') || 'စာရင်းမရှိပါ';
+                    const isEditingMobileRow = row.dataset.dutyRosterRow.endsWith(':draft') ||
+                        (editingDutyRosterRow?.mode === safeMode && editingDutyRosterRow?.dutyIdx === Number(row.dataset.dutyRosterRow.split(':').pop()));
+                    const fieldsHtml = visibleColumns.map((column, columnIndex) => {
+                        if (coreKeys.has(column.key)) return '';
+                        const cellIndex = columnIndex + 1;
+                        const fieldValueHtml = getCellHtml(cells, cellIndex);
+                        return `<div class="flex items-start justify-between gap-2"><span class="font-semibold text-slate-500 dark:text-slate-300">${escapeHtml(column.displayLabel || column.label)}</span><div class="min-w-0 text-right" data-no-i18n="true">${fieldValueHtml}</div></div>`;
+                    }).join('');
+                    const actionsHtml = cells[cells.length - 1]?.innerHTML || '';
+
+                    return `
+                        <div data-duty-roster-mobile-row="${escapeHtml(row.dataset.dutyRosterRow || '')}" class="bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-2">
+                            <div class="flex justify-between items-start gap-2">
+                                <div class="min-w-0">
+                                    <span class="text-xs font-bold text-blue-600 dark:text-blue-400" data-no-i18n="true">${personIdHtml}</span>
+                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm" data-no-i18n="true">${titleHtml}</h4>
+                                    <p class="text-xs text-slate-500" data-no-i18n="true">${deptHtml}</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${rowNumber}</span>
+                            </div>
+                            <button type="button" onclick="toggleDutyRosterMobileDetails(this)" aria-expanded="${isEditingMobileRow}" class="w-full flex items-center justify-between gap-2 text-xs font-semibold text-blue-700 dark:text-blue-300 py-1">
+                                <span>အသေးစိတ်ကြည့်ရန်</span>
+                                <svg class="w-4 h-4 transition-transform ${isEditingMobileRow ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div data-duty-roster-mobile-details class="${isEditingMobileRow ? '' : 'hidden'} text-xs space-y-1 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-700/50 p-2.5 rounded-lg border border-slate-100 dark:border-slate-600">
+                                ${fieldsHtml || '<div class="text-slate-400">အသေးစိတ်မရှိပါ</div>'}
+                            </div>
+                            <div class="flex justify-end gap-1.5 pt-1">${actionsHtml}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                const totals = {
+                    filledCount: Number(postCard.dataset.dutyRosterFilledCount) || 0,
+                    weaponQty: Number(postCard.dataset.dutyRosterWeaponQty) || 0,
+                    ammoQty: Number(postCard.dataset.dutyRosterAmmoQty) || 0
+                };
+                const summaryScript = postCard.dataset.dutyRosterNumScript || null;
+                const summaryHtml = `
+                    <div data-duty-roster-mobile-summary="${escapeHtml(postCard.querySelector('tfoot')?.dataset.dutyPostTfoot || '')}" class="text-xs space-y-1 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 p-2.5 rounded-lg border border-slate-200 dark:border-slate-600 font-bold">
+                        <div>စုစုပေါင်းအင်အား: <span data-duty-mobile-total="filled">${toMyanmarNumerals(totals.filledCount)}</span> ဦး</div>
+                        <div>လက်နက်အရေအတွက်: <span data-duty-mobile-total="weapons">${formatNumberByDigitScript(totals.weaponQty, summaryScript, '_')}</span> | ခဲယမ်းအရေအတွက်: <span data-duty-mobile-total="ammo">${formatNumberByDigitScript(totals.ammoQty, summaryScript, '_')}</span></div>
+                    </div>
+                `;
+                mobileCards.innerHTML = `${rowCards || '<div class="bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-center text-xs text-slate-400">စာရင်းမရှိပါ</div>'}${summaryHtml}`;
             });
             container.innerHTML += buildDutyGroupCommandSummaryCardHtml(filteredData.postEntries, getDutyModeSummaryHeadingLabel(safeMode));
             renderPaginationControls(`duty-${safeMode}-pagination-bar`, rosterPageKey, rosterCurrentPage, filteredData.postEntries.length, 'စခန်း', rosterPageSize);
@@ -33336,3 +33314,25 @@ function doGet(e) {
 
             const grandTotals = calcVehiclesTotals(filtered);
             const tfootCells = buildVehiclesTotalCellsHtml(vehCols, grandTotals, { isFoot: true, script: getCollectionPreferredScript(filtered) });
+            tfoot.innerHTML = `<tr><td class="p-2.5"></td>${tfootCells.builtinTds}${tfootCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
+            updateVehiclesSummaryBoxes(filtered);
+            renderPaginationControls('vehicles-pagination-bar', 'vehicles', vehCurrentPage, filtered.length, 'မျိုး', vehPageSize);
+        }
+
+        function exportVehiclesExcel() {
+            if (!ensureExcelLibrary()) return;
+            const filtered = getFilteredVehicles();
+            const vehCols = getEffectiveModuleColumns('vehicles');
+            const groups = getGroupedVehicles(filtered);
+            const exportRows = [];
+            let serial = 0;
+            groups.forEach(grp => {
+                grp.items.forEach(item => {
+                    serial += 1;
+                    const rowObj = { 'စဉ်': serial, 'အုပ်စု': grp.title };
+                    const map = {
+                        vehicleName: item.vehicleName || '', unit: item.unit || '',
+                        authorized: Number(item.authorized) || 0, onHand: calcVehicleOnHand(item),
+                        grade1: Number(item.grade1) || 0, grade2: Number(item.grade2) || 0,
+                        grade3: Number(item.grade3) || 0, grade4: Number(item.grade4) || 0,
+                        balance: calcVehicleBalance(item), remark: item.remark || ''
