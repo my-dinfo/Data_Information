@@ -19599,11 +19599,16 @@ function doGet(e) {
                             .then(cred => ({ cred, err: null }))
                             .catch(err => ({ cred: null, err }))
                         : Promise.resolve(null);
-
-                    const [_, fbRes] = await Promise.all([
-                        needRemoteFetch ? fetchRemoteUsersForLogin(12000, emailLower, true) : Promise.resolve(false),
-                        tryFbLogin
-                    ]);
+                    const remoteUsersPromise = needRemoteFetch
+                        ? fetchRemoteUsersForLogin(12000, emailLower, true)
+                        : Promise.resolve(false);
+                    if (needRemoteFetch) {
+                        remoteUsersPromise.catch(err => console.warn('Remote account refresh failed during login:', err));
+                    }
+                    const fbRes = await tryFbLogin;
+                    if (needRemoteFetch && (!matched || !isUserApprovedForAccess(matched) || !fbRes?.cred?.user)) {
+                        await remoteUsersPromise;
+                    }
                     attemptedFbResult = fbRes;
                     const fbCred = fbRes?.cred || null;
 
@@ -19744,6 +19749,14 @@ function doGet(e) {
                 saveRememberedLoginCredentials(emailVal, passVal, rememberMe);
                 applyUserSession(matched, true, matched.firebaseUid || '');
                 syncToFirebaseFirestore('login_sync', false);
+            } catch (err) {
+                const errCode = String(err?.code || '');
+                const isNetworkError = errCode === 'auth/network-request-failed' || errCode.endsWith('/timeout');
+                const message = isNetworkError
+                    ? 'အင်တာနက် ချိတ်ဆက်မှု နှေးကွေးနေပါသည် — ခဏအကြာ ထပ်မံကြိုးစားပါ'
+                    : `အကောင့်ဝင်ရာတွင် အမှားဖြစ်ပေါ်ပါသည် (${errCode || String(err?.message || err || 'Unknown error').slice(0, 60)})`;
+                setAuthGatewayError(message);
+                showToast(message, 'error');
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
@@ -33320,3 +33333,6 @@ function doGet(e) {
             document.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
             updateFloatingScrollButton();
         }
+    </script>
+</body>
+</html>
