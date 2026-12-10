@@ -120,20 +120,10 @@
             justify-content: center;
             gap: 18px;
         }
-        #app-di-splash-letters {
-            display: flex;
-            width: 96px;
-            height: 96px;
-            align-items: center;
-            justify-content: center;
-            border: 3px solid rgba(255, 255, 255, 0.92);
-            border-radius: 50%;
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
-            font-size: 42px !important;
-            line-height: 1 !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.03em;
-            color: #FFFFFF !important;
+        #app-di-splash-logo {
+            width: 112px;
+            height: 112px;
+            object-fit: contain;
             opacity: 0;
             animation: diSplashFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             will-change: opacity, transform;
@@ -164,82 +154,18 @@
         }
         aside#slide-menu {
             contain: layout style paint;
-            will-change: transform, width;
+            will-change: transform;
             backface-visibility: hidden;
-            transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms ease-out, box-shadow 180ms ease;
+            transition: transform 150ms ease-out, box-shadow 180ms ease;
         }
         @media (min-width: 768px) {
             aside#slide-menu {
                 visibility: visible !important;
                 transform: translateX(0) !important;
-                width: 3rem !important;
-                max-width: none !important;
-            }
-            aside#slide-menu.menu-pinned-open {
-                width: 18rem !important;
+                width: max-content !important;
+                min-width: 18rem !important;
+                max-width: min(36rem, calc(100vw - 2rem)) !important;
                 box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.35) !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) #slide-menu-header {
-                justify-content: center !important;
-                padding: 0.5rem 0.25rem !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) #slide-menu-scroll,
-            aside#slide-menu:not(.menu-pinned-open) #slide-menu-bottom {
-                padding-left: 0.25rem !important;
-                padding-right: 0.25rem !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) #slide-menu-brand-text,
-            aside#slide-menu:not(.menu-pinned-open) #slide-menu-close-btn {
-                display: none !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) nav .nav-btn,
-            aside#slide-menu:not(.menu-pinned-open) #slide-menu-bottom .nav-btn {
-                width: 2.375rem !important;
-                min-height: 2.375rem !important;
-                height: 2.375rem !important;
-                margin-left: auto !important;
-                margin-right: auto !important;
-                justify-content: center !important;
-                padding-left: 0 !important;
-                padding-right: 0 !important;
-                gap: 0 !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) .nav-btn > span.flex-1 {
-                flex: 0 0 auto !important;
-                gap: 0 !important;
-                justify-content: center !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) .nav-btn [data-menu-title-key],
-            aside#slide-menu:not(.menu-pinned-open) #nav-namelists-chevron,
-            aside#slide-menu:not(.menu-pinned-open) #nav-buildings-chevron,
-            aside#slide-menu:not(.menu-pinned-open) #nav-duty-chevron {
-                display: none !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) #nav-namelists-submenu,
-            aside#slide-menu:not(.menu-pinned-open) #nav-buildings-submenu,
-            aside#slide-menu:not(.menu-pinned-open) #nav-duty-submenu {
-                display: none !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) .nav-btn[data-nav-parent-active="true"] {
-                background-color: #e5e7eb !important;
-                color: #111827 !important;
-                box-shadow: none !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) #sidebar-user-profile {
-                justify-content: center !important;
-                padding: 0.25rem 0 !important;
-                background: transparent !important;
-                border-color: transparent !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) #sidebar-user-name,
-            aside#slide-menu:not(.menu-pinned-open) .sidebar-logout-label {
-                display: none !important;
-            }
-            aside#slide-menu:not(.menu-pinned-open) #sidebar-logout-btn {
-                width: 2.375rem !important;
-                height: 2.25rem !important;
-                padding: 0 !important;
-                justify-content: center !important;
             }
             #slide-menu-backdrop {
                 display: none !important;
@@ -636,6 +562,64 @@
         html.dark #slide-menu-scroll.is-scrolling::-webkit-scrollbar-thumb {
             background: rgba(148, 163, 184, 0.75) !important;
         }
+        #duty-inside-view .duty-roster-table-wrap,
+        #duty-outside-view .duty-roster-table-wrap,
+        #absent-tab #absent-strength-card > .overflow-x-auto {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scrollbar-color: transparent transparent;
+        }
+        #duty-inside-view .duty-roster-table-wrap::-webkit-scrollbar,
+        #duty-outside-view .duty-roster-table-wrap::-webkit-scrollbar,
+        #absent-tab #absent-strength-card > .overflow-x-auto::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        #duty-inside-view .duty-roster-table-wrap:hover,
+        #duty-inside-view .duty-roster-table-wrap.is-scrolling,
+        #duty-outside-view .duty-roster-table-wrap:hover,
+        #duty-outside-view .duty-roster-table-wrap.is-scrolling,
+        #absent-tab #absent-strength-card > .overflow-x-auto:hover,
+        #absent-tab #absent-strength-card > .overflow-x-auto.is-scrolling {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(100, 116, 139, 0.75) transparent;
+        }
+        #duty-inside-view .duty-roster-table-wrap:hover::-webkit-scrollbar,
+        #duty-inside-view .duty-roster-table-wrap.is-scrolling::-webkit-scrollbar,
+        #duty-outside-view .duty-roster-table-wrap:hover::-webkit-scrollbar,
+        #duty-outside-view .duty-roster-table-wrap.is-scrolling::-webkit-scrollbar,
+        #absent-tab #absent-strength-card > .overflow-x-auto:hover::-webkit-scrollbar,
+        #absent-tab #absent-strength-card > .overflow-x-auto.is-scrolling::-webkit-scrollbar {
+            display: block !important;
+            width: 5px !important;
+            height: 5px !important;
+        }
+        #duty-inside-view .duty-roster-table-wrap:hover::-webkit-scrollbar-thumb,
+        #duty-inside-view .duty-roster-table-wrap.is-scrolling::-webkit-scrollbar-thumb,
+        #duty-outside-view .duty-roster-table-wrap:hover::-webkit-scrollbar-thumb,
+        #duty-outside-view .duty-roster-table-wrap.is-scrolling::-webkit-scrollbar-thumb,
+        #absent-tab #absent-strength-card > .overflow-x-auto:hover::-webkit-scrollbar-thumb,
+        #absent-tab #absent-strength-card > .overflow-x-auto.is-scrolling::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.75) !important;
+            border-radius: 9999px;
+        }
+        html.dark #duty-inside-view .duty-roster-table-wrap:hover,
+        html.dark #duty-inside-view .duty-roster-table-wrap.is-scrolling,
+        html.dark #duty-outside-view .duty-roster-table-wrap:hover,
+        html.dark #duty-outside-view .duty-roster-table-wrap.is-scrolling,
+        html.dark #absent-tab #absent-strength-card > .overflow-x-auto:hover,
+        html.dark #absent-tab #absent-strength-card > .overflow-x-auto.is-scrolling {
+            scrollbar-color: rgba(148, 163, 184, 0.75) transparent;
+        }
+        html.dark #duty-inside-view .duty-roster-table-wrap:hover::-webkit-scrollbar-thumb,
+        html.dark #duty-inside-view .duty-roster-table-wrap.is-scrolling::-webkit-scrollbar-thumb,
+        html.dark #duty-outside-view .duty-roster-table-wrap:hover::-webkit-scrollbar-thumb,
+        html.dark #duty-outside-view .duty-roster-table-wrap.is-scrolling::-webkit-scrollbar-thumb,
+        html.dark #absent-tab #absent-strength-card > .overflow-x-auto:hover::-webkit-scrollbar-thumb,
+        html.dark #absent-tab #absent-strength-card > .overflow-x-auto.is-scrolling::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.75) !important;
+        }
         /* Smooth modal & slide-over drawer animations */
         @keyframes fadeScaleIn {
             from { opacity: 0; transform: scale(0.96); }
@@ -698,6 +682,21 @@
         .modal-animate {
             border-radius: 5px !important;
             box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+        }
+        .modal-animate > div:first-child {
+            min-height: 48px;
+            height: auto !important;
+        }
+        .modal-animate > div:first-child :is(h1, h2, h3) {
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 1.35em;
+            height: auto !important;
+            overflow: visible !important;
+            overflow-wrap: anywhere;
+            text-overflow: clip !important;
+            white-space: normal !important;
+            line-height: 1.35 !important;
         }
         #personnel-modal > .modal-animate > div:first-child,
         #civilian-master-detail-modal > .modal-animate > div:first-child,
@@ -912,8 +911,15 @@
         }
         .detail-profile-header {
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 0.5rem;
+        }
+        .detail-profile-screen-title {
+            text-align: center;
+            font-weight: 700;
+            color: #0f172a;
         }
         #detail-photo-image-wrap,
         .detail-profile-header > .passport-photo-box {
@@ -1573,11 +1579,6 @@
         #bottom-floating-nav #bottom-nav-search-toggle-btn.hidden {
             display: none !important;
         }
-        @media (max-width: 767px) {
-            #bottom-floating-nav #bottom-nav-menu-btn {
-                display: none !important;
-            }
-        }
         @media (min-width: 768px) {
             header #menu-toggle-btn {
                 display: none !important;
@@ -1608,7 +1609,7 @@
             background: transparent !important;
             border: 0 !important;
             box-shadow: none !important;
-            color: #475569 !important;
+            color: #000000 !important;
         }
         .duty-subnav-button svg {
             width: 0.875rem !important;
@@ -1616,15 +1617,15 @@
             flex-shrink: 0;
         }
         .duty-subnav-button.is-active {
-            background-color: #e5e7eb !important;
-            color: #111827 !important;
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
         }
         html.dark .duty-subnav-button {
-            color: #cbd5e1 !important;
+            color: #f1f5f9 !important;
         }
         html.dark .duty-subnav-button.is-active {
-            background-color: #d1d5db !important;
-            color: #111827 !important;
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
         }
         #prod-businesses-table,
         #quarters-table,
@@ -1915,10 +1916,11 @@
         [data-rows-per-page-control] select[data-auto-fit-select="true"] {
             -webkit-appearance: none !important;
             appearance: none !important;
-            padding: 1px 16px 1px 6px !important;
-            line-height: 1.25 !important;
-            height: auto !important;
-            min-height: 0 !important;
+            box-sizing: border-box !important;
+            padding: 4px 16px 4px 6px !important;
+            line-height: 16px !important;
+            height: 26px !important;
+            min-height: 26px !important;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23475569' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 8l4 4 4-4'/%3E%3C/svg%3E") !important;
             background-repeat: no-repeat !important;
             background-position: right 4px center !important;
@@ -2014,6 +2016,126 @@
             height: 0.875rem !important;
             flex-shrink: 0;
         }
+        main .name-list-view-button {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.35rem !important;
+            color: #000000 !important;
+            background: transparent !important;
+            border: 0 !important;
+        }
+        html.dark main .name-list-view-button:not(.is-selected) {
+            color: #f1f5f9 !important;
+        }
+        main .name-list-view-button.is-selected {
+            color: #ffffff !important;
+            background-color: #1d4ed8 !important;
+        }
+        main .name-list-view-button.is-selected:hover {
+            background-color: #1e40af !important;
+        }
+        main .building-view-button {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.35rem !important;
+            color: #000000 !important;
+            background: transparent !important;
+            border: 0 !important;
+        }
+        html.dark main .building-view-button:not(.is-active) {
+            color: #f1f5f9 !important;
+        }
+        main .building-view-button.is-active {
+            color: #ffffff !important;
+            background-color: #1d4ed8 !important;
+        }
+        main :is([id$="-table-actions"], #absent-top-actions, .main-table-action-bar, .filter-action-bar) button:not(:disabled):hover,
+        main .table-top-action-group button:not(:disabled):hover,
+        main .duty-subnav-button:hover,
+        main .name-list-view-button:hover,
+        main .name-list-view-button.is-selected:hover,
+        main .building-view-button:hover {
+            background-color: #e5e7eb !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            color: #334155 !important;
+        }
+        html.dark main :is([id$="-table-actions"], #absent-top-actions, .main-table-action-bar, .filter-action-bar) button:not(:disabled):hover,
+        html.dark main .table-top-action-group button:not(:disabled):hover,
+        html.dark main .duty-subnav-button:hover,
+        html.dark main .name-list-view-button:hover,
+        html.dark main .name-list-view-button.is-selected:hover,
+        html.dark main .building-view-button:hover {
+            background-color: #475569 !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            color: #f1f5f9 !important;
+        }
+        main .duty-subnav-button.is-active:hover,
+        main .name-list-view-button.is-selected:hover,
+        main .building-view-button.is-active:hover {
+            background-color: #1e40af !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            color: #ffffff !important;
+        }
+        html.dark main .duty-subnav-button.is-active:hover,
+        html.dark main .name-list-view-button.is-selected:hover,
+        html.dark main .building-view-button.is-active:hover {
+            background-color: #1e40af !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            color: #ffffff !important;
+        }
+        main .duty-subnav-button.is-active,
+        main .duty-subnav-button.is-active :is(span, svg),
+        html.dark main .duty-subnav-button.is-active,
+        html.dark main .duty-subnav-button.is-active :is(span, svg) {
+            color: #ffffff !important;
+        }
+        main :is(.name-list-view-button, .building-view-button) > svg {
+            width: 0.875rem !important;
+            height: 0.875rem !important;
+            flex-shrink: 0;
+        }
+        html.light #main-workspace .compact-stat-label,
+        html.light #main-workspace .compact-stat-label *,
+        html.light #main-workspace .stat-card-label,
+        html.light #main-workspace .stat-card-label * {
+            color: #1d4ed8 !important;
+            font-weight: 700 !important;
+        }
+        html.dark #main-workspace .compact-stat-label,
+        html.dark #main-workspace .compact-stat-label *,
+        html.dark #main-workspace .stat-card-label,
+        html.dark #main-workspace .stat-card-label * {
+            color: #60a5fa !important;
+            font-weight: 700 !important;
+        }
+        html.light #main-workspace .compact-stat-value,
+        html.light #main-workspace .compact-stat-value *,
+        html.light #main-workspace .compact-stat-sub,
+        html.light #main-workspace .stat-card-value,
+        html.light #main-workspace .stat-card-value * ,
+        html.dark #main-workspace .compact-stat-value,
+        html.dark #main-workspace .compact-stat-value *,
+        html.dark #main-workspace .compact-stat-sub,
+        html.dark #main-workspace .stat-card-value,
+        html.dark #main-workspace .stat-card-value * {
+            color: #000000 !important;
+            font-weight: 700 !important;
+        }
+        #main-workspace :is(#duty-tab, #duty-inside-tab, #duty-outside-tab) .duty-subnav-button.is-active {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+        }
+        #main-workspace :is(#duty-tab, #duty-inside-tab, #duty-outside-tab) .duty-subnav-button.is-active span,
+        #main-workspace :is(#duty-tab, #duty-inside-tab, #duty-outside-tab) .duty-subnav-button.is-active svg {
+            color: #ffffff !important;
+        }
+        #main-workspace :is(#duty-tab, #duty-inside-tab, #duty-outside-tab) .duty-subnav-button.is-active:hover {
+            background-color: #1e40af !important;
+        }
         #custom-table-count-pill {
             border-color: #d1d5db !important;
         }
@@ -2052,10 +2174,10 @@
 </head>
 <body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 h-screen overflow-hidden flex flex-col md:flex-row antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Launch Fade-In Splash Overlay ("DI" + Loading Progress Bar) -->
+    <!-- Launch Fade-In Splash Overlay (App Logo + Loading Progress) -->
     <div id="app-di-splash" aria-hidden="true">
         <div class="di-splash-stack">
-            <div id="app-di-splash-letters">DI</div>
+            <img id="app-di-splash-logo" src="di-logo.png" alt="">
             <div class="di-splash-progress-track">
                 <div id="di-splash-progress-bar" class="di-splash-progress-fill"></div>
             </div>
@@ -2185,13 +2307,13 @@
         <!-- Brand & Close Header -->
         <div id="slide-menu-header" class="p-3 bg-slate-300 dark:bg-slate-950 border-b border-slate-400/70 dark:border-slate-700 flex items-center justify-between gap-2 flex-shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
-                <img src="icon-192.png" alt="Data Information" style="border-radius: 0px;" class="w-8 h-8 rounded-none object-cover shadow flex-shrink-0">
+                <img src="di-logo.png" alt="Data Information" style="border-radius: 0px;" class="w-8 h-8 rounded-none object-cover shadow flex-shrink-0">
                 <div id="slide-menu-brand-text" class="truncate">
                     <div id="slide-menu-brand-title" class="font-extrabold text-slate-900 dark:text-white leading-tight truncate tracking-wide">Data Information</div>
                     <div id="slide-menu-brand-subtitle" class="text-slate-700 dark:text-slate-200 font-bold truncate">Your Data, Your Knowledge.</div>
                 </div>
             </div>
-            <button id="slide-menu-close-btn" onclick="toggleSlideMenu(false)" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-300/60 dark:hover:bg-slate-700 transition" title="Close menu" aria-label="Close menu">
+            <button id="slide-menu-close-btn" onclick="toggleSlideMenu(false)" class="md:hidden p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-300/60 dark:hover:bg-slate-700 transition" title="Close menu" aria-label="Close menu">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>
@@ -2205,41 +2327,12 @@
                     </svg>
                     <span data-menu-title-key="dashboard" class="font-normal">Dashboard Summary</span>
                 </button>
-                <div data-nav-group="namelists" class="flex flex-col gap-1">
-                    <button type="button" id="nav-namelists" onclick="toggleNameListSubmenu()" title="အမည်စာရင်းများ" aria-expanded="false" aria-controls="nav-namelists-submenu" class="nav-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
-                        <span class="flex items-center gap-2 min-w-0 flex-1">
-                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
-                            </svg>
-                            <span data-menu-title-key="namelists" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">အမည်စာရင်းများ</span>
-                        </span>
-                        <svg id="nav-namelists-chevron" class="w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
-                        </svg>
-                    </button>
-                    <div id="nav-namelists-submenu" class="hidden flex flex-col gap-1 pl-4">
-                        <button type="button" id="nav-officer" onclick="switchTab('officer')" title="အရာရှိအမည်စာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="officer" class="font-normal">အရာရှိအမည်စာရင်း</span>
-                        </button>
-                        <button type="button" id="nav-soldier" onclick="switchTab('soldier')" title="စစ်သည်အမည်စာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="soldier" class="font-normal">စစ်သည်အမည်စာရင်း</span>
-                        </button>
-                        <button type="button" id="nav-staff" onclick="switchTab('staff')" title="အမြဲတမ်းဝန်ထမ်းစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="staff" class="font-normal">အမြဲတမ်းဝန်ထမ်းစာရင်း</span>
-                        </button>
-                        <button type="button" id="nav-civilian" onclick="switchTab('civilian')" title="အရပ်သားဝန်ထမ်းစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="civilian" class="font-normal">အရပ်သားဝန်ထမ်းစာရင်း</span>
-                        </button>
-                        <button type="button" id="nav-dependents" onclick="switchTab('dependents')" title="ရဲမေ-မှီခိုသူများစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="dependents" class="font-normal">ရဲမေ-မှီခိုသူများစာရင်း</span>
-                        </button>
-                    </div>
-                </div>
+                <button type="button" id="nav-namelists" onclick="openNameListsScreen()" title="အမည်စာရင်းများ" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
+                    </svg>
+                    <span data-menu-title-key="namelists" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">အမည်စာရင်းများ</span>
+                </button>
                 <button id="nav-absent" onclick="switchTab('absent')" title="တန်းစီအင်အားစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/>
@@ -2247,31 +2340,14 @@
                     <span data-menu-title-key="absent" class="font-normal">တန်းစီအင်အားစာရင်း</span>
                 </button>
                 <div data-nav-group="duty" class="flex flex-col gap-1">
-                    <button type="button" id="nav-duty" onclick="toggleDutySubmenu()" title="လုံခြုံရေးတာဝန်အမည်စာရင်း" aria-expanded="false" aria-controls="nav-duty-submenu" class="nav-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                    <button type="button" id="nav-duty" onclick="switchTab('duty')" title="လုံခြုံရေးတာဝန်အမည်စာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
                         <span class="flex items-center gap-2 min-w-0 flex-1">
                             <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
                             </svg>
                             <span data-menu-title-key="duty" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">လုံခြုံရေးတာဝန်အမည်စာရင်း</span>
                         </span>
-                        <svg id="nav-duty-chevron" class="w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
-                        </svg>
                     </button>
-                    <div id="nav-duty-submenu" class="hidden flex flex-col gap-1 pl-4">
-                        <button type="button" id="nav-duty-total" onclick="switchTab('duty')" title="လုံခြုံရေးစုစုပေါင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="duty-total" class="font-normal">လုံခြုံရေးစုစုပေါင်း</span>
-                        </button>
-                        <button type="button" id="nav-duty-inside" onclick="switchTab('duty-inside')" title="တပ်တွင်းလုံခြုံရေး" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="duty-inside" class="font-normal">တပ်တွင်းလုံခြုံရေး</span>
-                        </button>
-                        <button type="button" id="nav-duty-outside" onclick="switchTab('duty-outside')" title="တပ်ပြင်လုံခြုံရေး" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="duty-outside" class="font-normal">တပ်ပြင်လုံခြုံရေး</span>
-                        </button>
-                    </div>
                 </div>
                 <button id="nav-armory" onclick="switchTab('armory')" title="ကြီးကြပ်/ကန့်သတ်ပစ္စည်းစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -2295,27 +2371,14 @@
                     <span data-menu-title-key="prod-businesses" class="font-normal">လုပ်ငန်းခွဲများစာရင်း</span>
                 </button>
                 <div data-nav-group="buildings" class="flex flex-col gap-1">
-                    <button type="button" id="nav-buildings" onclick="toggleBuildingsSubmenu()" title="အဆောက်အဦများစာရင်း" aria-expanded="false" aria-controls="nav-buildings-submenu" class="nav-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                    <button type="button" id="nav-buildings" onclick="switchTab('quarters')" title="အဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
                         <span class="flex items-center gap-2 min-w-0 flex-1">
                             <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819"/>
                             </svg>
-                            <span data-menu-title-key="buildings" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">အဆောက်အဦများစာရင်း</span>
+                            <span data-menu-title-key="buildings" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">အဆောက်အဦစာရင်း</span>
                         </span>
-                        <svg id="nav-buildings-chevron" class="w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
-                        </svg>
                     </button>
-                    <div id="nav-buildings-submenu" class="hidden flex flex-col gap-1 pl-4">
-                        <button type="button" id="nav-quarters" onclick="switchTab('quarters')" title="လိုင်းခန်းအဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="quarters" class="font-normal">လိုင်းခန်းအဆောက်အဦစာရင်း</span>
-                        </button>
-                        <button type="button" id="nav-workshop-buildings" onclick="switchTab('workshop-buildings')" title="အလုပ်ရုံ အဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current opacity-70 flex-shrink-0"></span>
-                            <span data-menu-title-key="workshop-buildings" class="font-normal">အလုပ်ရုံ အဆောက်အဦစာရင်း</span>
-                        </button>
-                    </div>
                 </div>
                 <button id="nav-vehicles" onclick="switchTab('vehicles')" title="ယာဉ်အခြေပြဇယား" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -2361,7 +2424,7 @@
     </aside>
 
     <!-- DESKTOP COLLAPSED ICON RAIL SPACER -->
-    <div id="sidebar-rail-spacer" class="hidden md:block w-12 flex-shrink-0 pointer-events-none" aria-hidden="true"></div>
+    <div id="sidebar-rail-spacer" class="hidden md:block w-72 flex-shrink-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- MAIN CONTENT SHELL -->
     <div class="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
@@ -2939,6 +3002,13 @@
             </section>
 
             <section id="civilian-master-tab" class="tab-content hidden space-y-3">
+                <div class="name-list-view-switcher hidden flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <button type="button" data-name-list-tab="officer" onclick="switchNameListView('officer')" aria-pressed="true" class="name-list-view-button name-list-admin-option text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">အရာရှိ</button>
+                    <button type="button" data-name-list-tab="soldier" onclick="switchNameListView('soldier')" aria-pressed="false" class="name-list-view-button name-list-admin-option text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">စစ်သည်</button>
+                    <button type="button" data-name-list-tab="staff" onclick="switchNameListView('staff')" aria-pressed="false" class="name-list-view-button name-list-admin-option text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">အမြဲတမ်းဝန်ထမ်း</button>
+                    <button type="button" data-name-list-tab="civilian" onclick="switchNameListView('civilian')" aria-pressed="false" class="name-list-view-button name-list-admin-option text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">အရပ်သားဝန်ထမ်း</button>
+                    <button type="button" data-name-list-tab="dependents" onclick="switchNameListView('dependents')" aria-pressed="false" class="name-list-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">ရဲမေ-မှီခို</button>
+                </div>
                 <!-- Compact Force Category Summary Cards (Name List Master: အရာရှိ၊ စစ်သည်၊ အမြဲတမ်းဝန်ထမ်း၊ အရပ်သားဝန်ထမ်း) -->
                 <div id="master-role-summary-cards" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <div class="compact-stat-card bg-blue-50 dark:bg-slate-700/60 border border-blue-200 dark:border-slate-600 flex flex-wrap items-center justify-between gap-1 shadow-xs">
@@ -3086,6 +3156,13 @@
 
             <!-- DEPENDENTS TAB (ရဲမေ-မှီခိုသူ (ဇနီး-သား/သမီးများစာရင်း)) -->
             <section id="dependents-tab" class="tab-content hidden space-y-3">
+                <div id="dependents-name-list-shortcuts" class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <button type="button" data-name-list-tab="officer" onclick="switchNameListView('officer')" aria-pressed="false" class="name-list-view-button name-list-admin-option text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">အရာရှိ</button>
+                    <button type="button" data-name-list-tab="soldier" onclick="switchNameListView('soldier')" aria-pressed="false" class="name-list-view-button name-list-admin-option text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">စစ်သည်</button>
+                    <button type="button" data-name-list-tab="staff" onclick="switchNameListView('staff')" aria-pressed="false" class="name-list-view-button name-list-admin-option text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">အမြဲတမ်းဝန်ထမ်း</button>
+                    <button type="button" data-name-list-tab="civilian" onclick="switchNameListView('civilian')" aria-pressed="false" class="name-list-view-button name-list-admin-option text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">အရပ်သားဝန်ထမ်း</button>
+                    <button type="button" data-name-list-tab="dependents" onclick="switchNameListView('dependents')" aria-pressed="true" class="name-list-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">ရဲမေ-မှီခို</button>
+                </div>
                 <!-- 4 Compact Summary Cards -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <div class="compact-stat-card bg-blue-50 dark:bg-slate-700/60 border border-blue-200 dark:border-slate-600 flex flex-wrap items-center justify-between gap-1 shadow-xs">
@@ -3159,6 +3236,10 @@
 
             <!-- QUARTERS ALLOCATION TAB (လိုင်းခန်းအဆောက်အဦစာရင်း) -->
             <section id="quarters-tab" class="tab-content hidden space-y-3">
+                <div class="building-view-switcher flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <button type="button" onclick="switchTab('quarters')" aria-pressed="true" class="building-view-button is-active text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>လိုင်းခန်း</button>
+                    <button type="button" onclick="switchTab('workshop-buildings')" aria-pressed="false" class="building-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 12l-2-2 2.7-3.7z"/></svg>အလုပ်ရုံ</button>
+                </div>
                 <input type="hidden" id="quarters-search">
                 <!-- 4 Summary Cards (အရာရှိ၊ စစ်သည်၊ ဝန်ထမ်း၊ စုစုပေါင်း) -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
@@ -3234,6 +3315,10 @@
 
             <!-- WORKSHOP BUILDINGS TAB (အလုပ်ရုံ အဆောက်အဦစာရင်း) -->
             <section id="workshop-buildings-tab" class="tab-content hidden space-y-3">
+                <div class="building-view-switcher flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <button type="button" onclick="switchTab('quarters')" aria-pressed="false" class="building-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>လိုင်းခန်း</button>
+                    <button type="button" onclick="switchTab('workshop-buildings')" aria-pressed="true" class="building-view-button is-active text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 12l-2-2 2.7-3.7z"/></svg>အလုပ်ရုံ</button>
+                </div>
                 <input type="hidden" id="wb-search">
                 <!-- 4 Summary Cards -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
@@ -3451,7 +3536,7 @@
                     </div>
                     <div id="absent-strength-mobile-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 md:hidden"></div>
                     <div class="hidden md:block overflow-x-auto">
-                        <table id="absent-strength-table" class="w-full text-xs whitespace-nowrap">
+                        <table id="absent-strength-table" aria-label="ရှိရင်း-တန်းစီ-ပျက်ကွက်" class="w-full text-xs whitespace-nowrap">
                             <thead class="bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                                 <tr>
                                     <th class="p-3 text-left">အကြောင်းအရာ</th>
@@ -3472,14 +3557,14 @@
                 <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
                     <div class="px-3.5 py-2 bg-slate-100 dark:bg-slate-700/70 border-b border-slate-200 dark:border-slate-600 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                         <span class="section-heading-bold font-bold text-xs text-slate-900 dark:text-white">📋 ပျက်ကွက်အင်အားစာရင်း</span>
-                        <div class="role-write-action flex items-center gap-1.5 w-full sm:w-auto">
+                        <div class="role-write-action table-top-action-group flex items-center gap-1.5 w-full sm:w-auto">
                             <input type="text" id="new-absent-reason-input" placeholder="အကြောင်းအရင်းအသစ်..." class="compact-toolbar-control flex-1 sm:w-48 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-0.5 text-xs outline-none">
                             <button onclick="addCustomAbsentReasonCategory()" class="compact-toolbar-control btn-action-light inline-flex items-center justify-center px-2.5 py-0.5 rounded-lg font-bold text-xs whitespace-nowrap transition">Add New</button>
                         </div>
                     </div>
                     <div id="absent-reasons-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 md:hidden"></div>
                     <div class="hidden md:block overflow-x-auto">
-                        <table class="w-full text-xs whitespace-nowrap">
+                        <table aria-label="ပျက်ကွက်အင်အားစာရင်း" class="w-full text-xs whitespace-nowrap">
                             <thead class="bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                                 <tr>
                                     <th class="px-3 py-1.5 text-left">ပျက်ကွက်အကြောင်းအရင်း</th>
@@ -3511,7 +3596,7 @@
                     </div>
                     <div id="absent-detail-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 md:hidden"></div>
                     <div class="hidden md:block overflow-x-auto">
-                        <table class="w-full text-left text-xs whitespace-nowrap">
+                        <table aria-label="ပျက်ကွက်အမည်စာရင်း" class="w-full text-left text-xs whitespace-nowrap">
                             <thead class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                                 <tr>
                                     <th class="p-3 text-center">စဉ်</th>
@@ -3557,7 +3642,7 @@
 
                 <!-- Table Action Bar (Left: လုံခြုံရေးစုစုပေါင်း / တပ်တွင်းလုံခြုံရေး / တပ်ပြင်လုံခြုံရေး, Right: Add New, Import, Export, Print, Filter) -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
+                    <div class="duty-screen-switcher flex flex-wrap items-center gap-1.5">
                         <button type="button" onclick="switchTab('duty')" class="duty-subnav-button is-active px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>လုံခြုံရေးစုစုပေါင်း</span></button>
                         <button type="button" onclick="switchTab('duty-inside')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်တွင်းလုံခြုံရေး</span></button>
                         <button type="button" onclick="switchTab('duty-outside')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်ပြင်လုံခြုံရေး</span></button>
@@ -3657,7 +3742,7 @@
 
                 <!-- Action Bar (Left: လုံခြုံရေးစုစုပေါင်း / တပ်တွင်းလုံခြုံရေး / တပ်ပြင်လုံခြုံရေး, Right: Import, Export, Print, Filter) -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
+                    <div class="duty-screen-switcher flex flex-wrap items-center gap-1.5">
                         <button type="button" onclick="switchTab('duty')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>လုံခြုံရေးစုစုပေါင်း</span></button>
                         <button type="button" onclick="switchTab('duty-inside')" class="duty-subnav-button is-active px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်တွင်းလုံခြုံရေး</span></button>
                         <button type="button" onclick="switchTab('duty-outside')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်ပြင်လုံခြုံရေး</span></button>
@@ -3721,7 +3806,7 @@
 
                 <!-- Action Bar (Left: လုံခြုံရေးစုစုပေါင်း / တပ်တွင်းလုံခြုံရေး / တပ်ပြင်လုံခြုံရေး, Right: Import, Export, Print, Filter) -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-1.5">
+                    <div class="duty-screen-switcher flex flex-wrap items-center gap-1.5">
                         <button type="button" onclick="switchTab('duty')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>လုံခြုံရေးစုစုပေါင်း</span></button>
                         <button type="button" onclick="switchTab('duty-inside')" class="duty-subnav-button px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်တွင်းလုံခြုံရေး</span></button>
                         <button type="button" onclick="switchTab('duty-outside')" class="duty-subnav-button is-active px-3 py-1.5 rounded-lg font-bold text-xs transition whitespace-nowrap cursor-pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7l8-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg><span>တပ်ပြင်လုံခြုံရေး</span></button>
@@ -3769,6 +3854,13 @@
             <datalist id="duty-roster-serial-datalist"></datalist>
 
 <section id="armory-tab" class="tab-content hidden space-y-3">
+                <div class="building-view-switcher flex flex-wrap items-center gap-x-4 gap-y-1" role="group" aria-label="ပစ္စည်းအမျိုးအစား">
+                    <button type="button" data-armory-category-view="လက်နက်" onclick="setArmoryCategoryView('လက်နက်')" aria-pressed="false" class="building-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">လက်နက်</button>
+                    <button type="button" data-armory-category-view="ခဲယမ်း" onclick="setArmoryCategoryView('ခဲယမ်း')" aria-pressed="false" class="building-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">ခဲယမ်း</button>
+                    <button type="button" data-armory-category-view="ကြီးကြပ်" onclick="setArmoryCategoryView('ကြီးကြပ်')" aria-pressed="false" class="building-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">ကြီးကြပ်</button>
+                    <button type="button" data-armory-category-view="ကန့်သတ်" onclick="setArmoryCategoryView('ကန့်သတ်')" aria-pressed="false" class="building-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">ကန့်သတ်</button>
+                    <button type="button" data-armory-category-view="ဆက်စပ်ပစ္စည်း" onclick="setArmoryCategoryView('ဆက်စပ်ပစ္စည်း')" aria-pressed="false" class="building-view-button text-black dark:text-slate-100 font-bold text-xs sm:text-sm px-1.5 py-1 rounded-lg border-0 bg-transparent">ဆက်စပ်ပစ္စည်း</button>
+                </div>
                 <!-- 4 Compact Summary Cards -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <div class="compact-stat-card bg-blue-50 dark:bg-slate-700/60 border border-blue-200 dark:border-slate-600 flex flex-wrap items-center justify-between gap-1 shadow-xs">
@@ -5516,18 +5608,6 @@ var db = admin.firestore();</pre>
             </div>
         </div>
 
-        <!-- Desktop Menu Toggle Icon (Right of Search Bar) -->
-        <button id="bottom-nav-menu-btn"
-                type="button"
-                onclick="toggleSlideMenu()"
-                class="bottom-nav-btn active:scale-90 transition-all duration-200 cursor-pointer flex-shrink-0"
-                title="မီနူးဖွင့်/ပိတ်ရန်"
-                aria-label="Toggle Navigation Menu">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-        </button>
-
         <!-- 4. Tailless Upward Arrow Icon (Rightmost) -->
         <button id="bottom-nav-up-btn"
                 type="button"
@@ -5559,6 +5639,7 @@ var db = admin.firestore();</pre>
                 <!-- Passport Photo -->
                 <div id="detail-photo-wrap" class="di-floating-card flex items-center justify-center gap-3 bg-white dark:bg-slate-800 p-4 rounded-[5px] border border-slate-100 dark:border-slate-600 shadow-sm">
                     <div id="detail-photo-image-wrap" class="flex flex-col items-center gap-1.5">
+                        <span id="detail-photo-screen-title" class="detail-profile-screen-title text-xs text-slate-800 dark:text-slate-100"></span>
                         <div id="detail-photo-container" class="passport-photo-box rounded-[5px] border border-slate-300 dark:border-slate-500 overflow-hidden bg-white dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 shadow-xs">
                             <span id="detail-avatar-fallback" class="text-2xl">👤</span>
                         </div>
@@ -5671,7 +5752,7 @@ var db = admin.firestore();</pre>
                         <span class="text-xl">📷</span>
                     </div>
                     <div class="flex-1 min-w-0 space-y-1">
-                        <label class="block text-slate-700 dark:text-slate-300 font-semibold">Profile Photo တင်ရန်</label>
+                        <label class="block text-slate-700 dark:text-slate-300 font-semibold">Profile Photo</label>
                         <input type="file" id="p-form-photo-input" accept="image/*" onchange="handlePhotoUpload(event)" class="w-full text-[11px] text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700">
                     </div>
                 </div>
@@ -5687,7 +5768,7 @@ var db = admin.firestore();</pre>
                         <input type="text" id="p-form-rank-custom" class="w-full mt-1.5 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-2 outline-none hidden">
                     </div>
                     <div>
-                        <label class="block text-slate-600 dark:text-slate-300 font-semibold mb-1">ဝန်ထမ်းအမည်</label>
+                        <label class="block text-slate-600 dark:text-slate-300 font-semibold mb-1">အမည်</label>
                         <input type="text" id="p-form-name" required class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-2 outline-none focus:border-blue-500">
                     </div>
                     <div>
@@ -5772,6 +5853,7 @@ var db = admin.firestore();</pre>
                         <input type="text" id="p-form-remarks" class="w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-2 outline-none focus:border-blue-500">
                     </div>
                 </div>
+                <div id="personnel-name-list-master-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 border-t border-slate-200 dark:border-slate-700"></div>
                 <div id="personnel-custom-fields-container" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 border-t border-slate-200 dark:border-slate-700"></div>
 
                 <div class="pt-2 flex justify-end items-center gap-2 border-t dark:border-slate-700">
@@ -6135,12 +6217,12 @@ var db = admin.firestore();</pre>
         const DEFAULT_MENU_TITLES = [
             { key: 'dashboard', navId: 'nav-dashboard', tabKeys: ['dashboard'], defaultLabel: 'Dashboard Summary' },
             { key: 'namelists', navId: 'nav-namelists', tabKeys: [], defaultLabel: 'အမည်စာရင်းများ' },
-            { key: 'officer', navId: 'nav-officer', tabKeys: ['officer'], defaultLabel: 'အရာရှိအမည်စာရင်း' },
-            { key: 'soldier', navId: 'nav-soldier', tabKeys: ['soldier'], defaultLabel: 'စစ်သည်အမည်စာရင်း' },
-            { key: 'staff', navId: 'nav-staff', tabKeys: ['staff'], defaultLabel: 'အမြဲတမ်းဝန်ထမ်းစာရင်း' },
-            { key: 'civilian', navId: 'nav-civilian', tabKeys: ['civilian'], defaultLabel: 'အရပ်သားဝန်ထမ်းစာရင်း' },
-            { key: 'dependents', navId: 'nav-dependents', tabKeys: ['dependents'], defaultLabel: 'ရဲမေ-မှီခိုသူများစာရင်း' },
-            { key: 'buildings', navId: 'nav-buildings', tabKeys: [], defaultLabel: 'အဆောက်အဦများစာရင်း' },
+            { key: 'officer', navId: 'nav-officer', tabKeys: ['officer'], defaultLabel: 'အရာရှိ' },
+            { key: 'soldier', navId: 'nav-soldier', tabKeys: ['soldier'], defaultLabel: 'စစ်သည်' },
+            { key: 'staff', navId: 'nav-staff', tabKeys: ['staff'], defaultLabel: 'အမြဲတမ်းဝန်ထမ်း' },
+            { key: 'civilian', navId: 'nav-civilian', tabKeys: ['civilian'], defaultLabel: 'အရပ်သားဝန်ထမ်း' },
+            { key: 'dependents', navId: 'nav-dependents', tabKeys: ['dependents'], defaultLabel: 'ရဲမေ-မှီခို' },
+            { key: 'buildings', navId: 'nav-buildings', tabKeys: [], defaultLabel: 'အဆောက်အဦစာရင်း' },
             { key: 'quarters', navId: 'nav-quarters', tabKeys: ['quarters'], defaultLabel: 'လိုင်းခန်းအဆောက်အဦစာရင်း' },
             { key: 'workshop-buildings', navId: 'nav-workshop-buildings', tabKeys: ['workshop-buildings'], defaultLabel: 'အလုပ်ရုံ အဆောက်အဦစာရင်း' },
             { key: 'absent', navId: 'nav-absent', tabKeys: ['absent'], defaultLabel: 'တန်းစီအင်အားစာရင်း' },
@@ -6413,6 +6495,7 @@ var db = admin.firestore();</pre>
         let RANK_DEFINITIONS = JSON.parse(JSON.stringify(DEFAULT_RANK_DEFINITIONS));
         let announcementData = [];
         let activityLog = [];
+        let activityLogRetentionTimer = null;
         let personnelData = [];
         let securityDutyData = [];
         let armoryData = [];
@@ -7119,6 +7202,182 @@ var db = admin.firestore();</pre>
             } catch (e) {}
         }
 
+        const CUSTOM_TABLE_VIEW_STORAGE_KEY = 'di.customTableViews.v1';
+
+        function readCustomTableViewPreferences() {
+            const raw = localStorage.getItem(CUSTOM_TABLE_VIEW_STORAGE_KEY);
+            if (!raw) return {};
+            try {
+                const parsed = JSON.parse(raw);
+                return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+            } catch (error) {
+                console.error('Unable to read saved table view preferences.', error);
+                return {};
+            }
+        }
+
+        function getCustomViewTableKey(tableEl) {
+            if (!tableEl) return '';
+            if (tableEl.id) return tableEl.id;
+            const section = tableEl.closest('section.tab-content');
+            if (!section) return '';
+            const tables = Array.from(section.querySelectorAll('table')).filter(table => !table.closest('[data-tab-filter-panel]'));
+            return `${section.id || 'screen'}-table-${tables.indexOf(tableEl) + 1}`;
+        }
+
+        function getCustomViewHeaderColumns(tableEl) {
+            const headerRow = tableEl?.tHead?.rows?.[0];
+            if (!headerRow) return [];
+            const occurrences = new Map();
+            return Array.from(headerRow.cells).filter(cell => (
+                !cell.hasAttribute('data-row-cb-header') && !cell.hasAttribute('data-row-photo-header')
+            )).map((cell, index) => {
+                const label = String(cell.textContent || '').replace(/\s+/g, ' ').trim();
+                const occurrence = occurrences.get(label) || 0;
+                occurrences.set(label, occurrence + 1);
+                const key = `${label || '_blank'}::${occurrence}`;
+                cell.dataset.customViewColumnKey = key;
+                return { cell, key, label, index };
+            });
+        }
+
+        function applyCustomTableView(tableEl) {
+            if (!tableEl) return;
+            const tableKey = getCustomViewTableKey(tableEl);
+            const preferences = readCustomTableViewPreferences();
+            const hiddenKeys = new Set(Array.isArray(preferences[tableKey]) ? preferences[tableKey] : []);
+            const columns = getCustomViewHeaderColumns(tableEl);
+            columns.forEach(({ cell, key }) => {
+                cell.style.display = hiddenKeys.has(key) ? 'none' : '';
+            });
+            Array.from(tableEl.tBodies || []).forEach(tbody => {
+                Array.from(tbody.rows || []).forEach(row => {
+                    let columnIndex = 0;
+                    Array.from(row.cells || []).forEach(cell => {
+                        if (cell.hasAttribute('data-row-cb-cell') || cell.hasAttribute('data-row-photo-cell')) return;
+                        const span = Math.max(1, Number(cell.colSpan) || 1);
+                        const coveredColumns = columns.slice(columnIndex, columnIndex + span);
+                        cell.style.display = coveredColumns.length > 0 && coveredColumns.every(column => hiddenKeys.has(column.key)) ? 'none' : '';
+                        columnIndex += span;
+                    });
+                });
+            });
+        }
+
+        function getVisibleTablesForActionBar(actionBar) {
+            const section = actionBar?.closest('section.tab-content');
+            if (!section) return [];
+            return Array.from(section.querySelectorAll('table')).filter(table => !table.closest('[data-tab-filter-panel]'));
+        }
+
+        function openCustomTableView(actionBar) {
+            const tables = getVisibleTablesForActionBar(actionBar);
+            if (!tables.length) {
+                showToast('စိတ်ကြိုက်မြင်ကွင်းပြင်ဆင်ရန် ဇယားမရှိပါ', 'info');
+                return;
+            }
+            document.getElementById('custom-table-view-modal')?.remove();
+
+            const overlay = document.createElement('div');
+            overlay.id = 'custom-table-view-modal';
+            overlay.className = 'fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-3 sm:p-4';
+            overlay.setAttribute('role', 'dialog');
+            overlay.setAttribute('aria-modal', 'true');
+            overlay.setAttribute('aria-labelledby', 'custom-table-view-title');
+            overlay.addEventListener('click', event => {
+                if (event.target === overlay) overlay.remove();
+            });
+
+            const dialog = document.createElement('div');
+            dialog.className = 'bg-white dark:bg-slate-800 rounded-xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden max-h-[85vh] flex flex-col';
+            const header = document.createElement('div');
+            header.className = 'px-4 py-3 flex items-center justify-between border-b border-slate-200 dark:border-slate-700';
+            const title = document.createElement('h2');
+            title.id = 'custom-table-view-title';
+            title.className = 'font-bold text-sm text-slate-900 dark:text-white';
+            title.textContent = 'Custom View';
+            const closeButton = document.createElement('button');
+            closeButton.type = 'button';
+            closeButton.className = 'px-2 py-1 text-slate-600 dark:text-slate-300 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700';
+            closeButton.textContent = '✕';
+            closeButton.setAttribute('aria-label', 'Close');
+            closeButton.addEventListener('click', () => overlay.remove());
+            header.append(title, closeButton);
+
+            const body = document.createElement('div');
+            body.className = 'p-4 overflow-y-auto space-y-3';
+            let selectedTable = tables[0];
+            if (tables.length > 1) {
+                const tableLabel = document.createElement('label');
+                tableLabel.className = 'block text-xs font-semibold text-slate-600 dark:text-slate-300';
+                tableLabel.textContent = 'ဇယားရွေးချယ်ရန်';
+                const tableSelect = document.createElement('select');
+                tableSelect.className = 'mt-1 w-full px-2.5 py-2 text-xs bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg';
+                tables.forEach((table, index) => {
+                    const option = document.createElement('option');
+                    option.value = String(index);
+                    option.textContent = table.caption?.textContent?.trim() || table.getAttribute('aria-label') || table.id || `ဇယား ${toMyanmarNumerals(index + 1)}`;
+                    tableSelect.appendChild(option);
+                });
+                tableSelect.addEventListener('change', () => {
+                    selectedTable = tables[Number(tableSelect.value)] || tables[0];
+                    renderColumns();
+                });
+                tableLabel.appendChild(tableSelect);
+                body.appendChild(tableLabel);
+            }
+
+            const columnsContainer = document.createElement('div');
+            columnsContainer.className = 'space-y-1';
+            body.appendChild(columnsContainer);
+            const renderColumns = () => {
+                columnsContainer.replaceChildren();
+                const columns = getCustomViewHeaderColumns(selectedTable).filter(column => column.label);
+                if (!columns.length) {
+                    const empty = document.createElement('p');
+                    empty.className = 'text-xs text-slate-500 dark:text-slate-400';
+                    empty.textContent = 'ပြသနိုင်သော ကော်လံခေါင်းစဉ်မရှိပါ';
+                    columnsContainer.appendChild(empty);
+                    return;
+                }
+                const preferences = readCustomTableViewPreferences();
+                const hiddenKeys = new Set(Array.isArray(preferences[getCustomViewTableKey(selectedTable)]) ? preferences[getCustomViewTableKey(selectedTable)] : []);
+                columns.forEach(({ key, label }) => {
+                    const row = document.createElement('label');
+                    row.className = 'flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/60 text-xs text-slate-700 dark:text-slate-200';
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.className = 'rounded border-slate-300 text-[#1D676A] focus:ring-[#1D676A]';
+                    checkbox.checked = !hiddenKeys.has(key);
+                    checkbox.addEventListener('change', () => {
+                        const nextPreferences = readCustomTableViewPreferences();
+                        const nextHiddenKeys = new Set(Array.isArray(nextPreferences[getCustomViewTableKey(selectedTable)]) ? nextPreferences[getCustomViewTableKey(selectedTable)] : []);
+                        if (checkbox.checked) nextHiddenKeys.delete(key);
+                        else nextHiddenKeys.add(key);
+                        nextPreferences[getCustomViewTableKey(selectedTable)] = Array.from(nextHiddenKeys);
+                        try {
+                            localStorage.setItem(CUSTOM_TABLE_VIEW_STORAGE_KEY, JSON.stringify(nextPreferences));
+                        } catch (error) {
+                            console.error('Unable to save table view preferences.', error);
+                            showToast('ဇယားမြင်ကွင်းကို သိမ်းဆည်း၍မရပါ', 'error');
+                            checkbox.checked = !checkbox.checked;
+                            return;
+                        }
+                        applyCustomTableView(selectedTable);
+                    });
+                    const text = document.createElement('span');
+                    text.textContent = label;
+                    row.append(checkbox, text);
+                    columnsContainer.appendChild(row);
+                });
+            };
+            renderColumns();
+            dialog.append(header, body);
+            overlay.appendChild(dialog);
+            document.body.appendChild(overlay);
+            closeButton.focus();
+        }
+
         function onTablePageSizePresetChange(key, val, customInputId) {
             if (val === 'CUSTOM') {
                 const customInput = document.getElementById(customInputId);
@@ -7210,7 +7469,7 @@ var db = admin.firestore();</pre>
                             <select id="${rowsSelectId}" data-auto-fit-select="true" onchange="onTablePageSizePresetChange('${key}', this.value, '${rowsInputId}')" aria-label="Rows per page" class="px-2 py-1 text-center text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-slate-900 dark:text-white outline-none focus:border-blue-500">
                                 ${TABLE_PAGE_SIZE_PRESETS.map(size => `<option value="${size}" ${rowsPresetValue === String(size) ? 'selected' : ''}>${toMyanmarNumerals(size)}</option>`).join('')}
                                 <option value="ALL" ${rowsPresetValue === 'ALL' ? 'selected' : ''}>ALL</option>
-                                <option value="CUSTOM" ${rowsPresetValue === 'CUSTOM' ? 'selected' : ''}>Custom (စိတ်ကြိုက်ရေးသွင်းနိုင်သော)</option>
+                                <option value="CUSTOM" ${rowsPresetValue === 'CUSTOM' ? 'selected' : ''}>Custom</option>
                             </select>
                             <input id="${rowsInputId}" type="text" inputmode="numeric" value="${customRowsValue}" placeholder="အရေအတွက်" onchange="onCustomTablePageSizeChange('${key}', this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}" aria-label="Custom rows per page" class="${rowsPresetValue === 'CUSTOM' ? '' : 'hidden'} w-16 px-2 py-1 text-center text-xs font-bold bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-md text-slate-900 dark:text-white outline-none focus:border-blue-500">
                         </div>
@@ -7348,7 +7607,7 @@ var db = admin.firestore();</pre>
                 if (Array.isArray(parsed.activityLog)) {
                     activityLog = parsed.activityLog.filter(entry =>
                         entry && typeof entry === 'object' && typeof entry.message === 'string'
-                    ).slice(0, 200);
+                    );
                 }
                 let persistRankMigration = false;
 
@@ -7537,6 +7796,7 @@ var db = admin.firestore();</pre>
                     saveSystemState(true);
                 }
             }
+            if (pruneActivityLog()) saveSystemState(true);
         }
 
         function toggleInlineClearBtn(inputId, btnId) {
@@ -7944,18 +8204,15 @@ var db = admin.firestore();</pre>
         const SIDEBAR_NAV_GROUPS = {
             namelists: {
                 btnId: 'nav-namelists',
-                tabs: ['officer', 'soldier', 'staff', 'civilian', 'dependents'],
-                toggle: forceState => toggleNameListSubmenu(forceState)
+                tabs: ['officer', 'soldier', 'staff', 'civilian', 'dependents']
             },
             buildings: {
                 btnId: 'nav-buildings',
-                tabs: ['quarters', 'workshop-buildings'],
-                toggle: forceState => toggleBuildingsSubmenu(forceState)
+                tabs: ['quarters', 'workshop-buildings']
             },
             duty: {
                 btnId: 'nav-duty',
-                tabs: ['duty', 'duty-inside', 'duty-outside'],
-                toggle: forceState => toggleDutySubmenu(forceState)
+                tabs: ['duty', 'duty-inside', 'duty-outside']
             }
         };
 
@@ -7963,12 +8220,142 @@ var db = admin.firestore();</pre>
             return typeof window !== 'undefined' && window.innerWidth >= 768;
         }
 
+        let sidebarWidthObserver = null;
+        function syncSidebarSpacerWidth() {
+            const sidebar = document.getElementById('slide-menu');
+            const spacer = document.getElementById('sidebar-rail-spacer');
+            if (!sidebar || !spacer) return;
+            if (!isDesktopSidebarRailMode()) {
+                spacer.style.removeProperty('width');
+                return;
+            }
+            spacer.style.width = `${Math.ceil(sidebar.getBoundingClientRect().width)}px`;
+        }
+
+        function initSidebarAutoFit() {
+            const sidebar = document.getElementById('slide-menu');
+            if (!sidebar) return;
+            syncSidebarSpacerWidth();
+            if (typeof ResizeObserver !== 'undefined') {
+                sidebarWidthObserver = new ResizeObserver(syncSidebarSpacerWidth);
+                sidebarWidthObserver.observe(sidebar);
+            }
+            window.addEventListener('resize', syncSidebarSpacerWidth);
+            document.fonts?.ready?.then(syncSidebarSpacerWidth);
+        }
+
+        function decorateViewSwitcherIcons() {
+            const iconPaths = {
+                officer: 'M12 2.75l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.32l-5.7 3 1.09-6.36-4.62-4.5 6.38-.93L12 2.75z',
+                soldier: 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0H5z',
+                staff: 'M3.5 8.5h17v12h-17zM8 8.5V5h8v3.5m-12 5h16m-10 0v2h4v-2',
+                civilian: 'M8 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm8 0a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM1.5 20a6.5 6.5 0 0113 0m-2 0a6.5 6.5 0 0110 0',
+                dependents: 'M3 11.5L12 4l9 7.5M5.5 10v10h13V10M9.5 20v-6h5v6',
+                weapon: 'M3 8h13l2 2h3v3h-5l-2-2H3zm4 5v4m3-4v4m5-6l2-2',
+                ammunition: 'M12 3l4 5v7a4 4 0 01-8 0V8l4-5zm-4 9h8',
+                supervision: 'M4 4h16v16H4zm4 4h8m-8 4h8m-8 4h5',
+                restricted: 'M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3zm-3 9h6',
+                accessories: 'M8 7V5a4 4 0 018 0v2m-9 0h10l1 13H6L7 7zm2 4h6'
+            };
+            const getIconKey = button => button.dataset.nameListTab
+                || ({ 'လက်နက်': 'weapon', 'ခဲယမ်း': 'ammunition', 'ကြီးကြပ်': 'supervision', 'ကန့်သတ်': 'restricted', 'ဆက်စပ်ပစ္စည်း': 'accessories' }[button.dataset.armoryCategoryView]);
+
+            document.querySelectorAll('[data-name-list-tab], [data-armory-category-view]').forEach(button => {
+                if (button.querySelector(':scope > svg[data-view-switcher-icon]')) return;
+                const pathData = iconPaths[getIconKey(button)];
+                if (!pathData) return;
+                const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                icon.setAttribute('viewBox', '0 0 24 24');
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor');
+                icon.setAttribute('stroke-width', '1.8');
+                icon.setAttribute('stroke-linecap', 'round');
+                icon.setAttribute('stroke-linejoin', 'round');
+                icon.setAttribute('aria-hidden', 'true');
+                icon.setAttribute('data-view-switcher-icon', '');
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                icon.appendChild(path);
+                button.insertBefore(icon, button.firstChild);
+            });
+        }
+
+        function moveDutyScreenSwitchersToTop() {
+            ['duty-tab', 'duty-inside-tab', 'duty-outside-tab'].forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                const switcher = section?.querySelector('.duty-screen-switcher');
+                if (!section || !switcher || section.firstElementChild === switcher) return;
+                switcher.classList.add('mb-1');
+                section.insertBefore(switcher, section.firstElementChild);
+            });
+        }
+
+        let summaryNumberObserver = null;
+        function styleSummaryCountNumbers() {
+            document.querySelectorAll('main .compact-stat-value, main .stat-card-value').forEach(value => {
+                const walker = document.createTreeWalker(value, NodeFilter.SHOW_TEXT);
+                const textNodes = [];
+                while (walker.nextNode()) {
+                    if (!walker.currentNode.parentElement?.closest('.summary-count-number, .summary-percentage')) {
+                        textNodes.push(walker.currentNode);
+                    }
+                }
+                textNodes.forEach(textNode => {
+                    const text = textNode.nodeValue || '';
+                    const matches = [...text.matchAll(/[0-9\u1040-\u1049][0-9\u1040-\u1049,.]*/g)];
+                    if (!matches.length) return;
+                    const fragment = document.createDocumentFragment();
+                    let offset = 0;
+                    matches.forEach(match => {
+                        const start = match.index;
+                        const end = start + match[0].length;
+                        fragment.appendChild(document.createTextNode(text.slice(offset, start)));
+                        const isPercentage = /^\s*%/.test(text.slice(end));
+                        if (isPercentage) {
+                            const percentage = document.createElement('span');
+                            percentage.className = 'summary-percentage';
+                            percentage.textContent = match[0];
+                            fragment.appendChild(percentage);
+                        } else {
+                            const number = document.createElement('span');
+                            number.className = 'summary-count-number';
+                            number.textContent = match[0];
+                            fragment.appendChild(number);
+                        }
+                        offset = end;
+                    });
+                    fragment.appendChild(document.createTextNode(text.slice(offset)));
+                    textNode.parentNode?.replaceChild(fragment, textNode);
+                });
+            });
+        }
+
+        function initSummaryNumberStyling() {
+            styleSummaryCountNumbers();
+            const main = document.querySelector('main');
+            if (!main || typeof MutationObserver === 'undefined') return;
+            const summarySelector = '.compact-stat-value, .stat-card-value';
+            const containsSummaryValue = node => {
+                if (!node || node.nodeType !== Node.ELEMENT_NODE) return false;
+                return node.matches(summarySelector) || Boolean(node.querySelector(summarySelector));
+            };
+            summaryNumberObserver = new MutationObserver(mutations => {
+                const hasSummaryChanges = mutations.some(mutation => {
+                    const target = mutation.target.nodeType === Node.ELEMENT_NODE
+                        ? mutation.target
+                        : mutation.target.parentElement;
+                    return Boolean(target?.closest(summarySelector))
+                        || Array.from(mutation.addedNodes).some(containsSummaryValue);
+                });
+                if (hasSummaryChanges) styleSummaryCountNumbers();
+            });
+            summaryNumberObserver.observe(main, { childList: true, characterData: true, subtree: true });
+        }
+
         function isSlideMenuExpanded(slideMenuEl) {
             const el = slideMenuEl || document.getElementById('slide-menu');
             if (!el) return false;
-            if (isDesktopSidebarRailMode()) {
-                return el.classList.contains('menu-pinned-open');
-            }
+            if (isDesktopSidebarRailMode()) return true;
             return !el.classList.contains('-translate-x-full');
         }
 
@@ -7979,21 +8366,9 @@ var db = admin.firestore();</pre>
             if (!slideMenu || !backdrop) return;
 
             if (isDesktopSidebarRailMode()) {
-                const isExpanded = isSlideMenuExpanded(slideMenu);
-                const shouldOpen = typeof forceState === 'boolean' ? forceState : !isExpanded;
                 slideMenu.classList.remove('invisible', '-translate-x-full');
                 backdrop.classList.remove('opacity-100', 'pointer-events-auto');
                 backdrop.classList.add('opacity-0', 'pointer-events-none', 'invisible');
-                if (shouldOpen) {
-                    slideMenu.classList.add('menu-pinned-open');
-                } else {
-                    slideMenu.classList.remove('menu-pinned-open');
-                    Object.values(SIDEBAR_NAV_GROUPS).forEach(group => {
-                        if (!group.tabs.includes(activeTabKey)) {
-                            group.toggle(false);
-                        }
-                    });
-                }
                 return;
             }
 
@@ -8026,13 +8401,6 @@ var db = admin.firestore();</pre>
             if (!slideMenu || slideMenu.dataset.clickMenuBound === 'true') return;
             slideMenu.dataset.clickMenuBound = 'true';
 
-            slideMenu.addEventListener('click', event => {
-                if (!isDesktopSidebarRailMode() || isSlideMenuExpanded(slideMenu)) return;
-                toggleSlideMenu(true);
-                event.preventDefault();
-                event.stopImmediatePropagation();
-            }, true);
-
             const slideMenuScroll = document.getElementById('slide-menu-scroll');
             if (slideMenuScroll) {
                 let scrollHideTimer = null;
@@ -8056,19 +8424,33 @@ var db = admin.firestore();</pre>
                     }
                 }, { passive: true });
             }
-
-            document.addEventListener('click', event => {
-                if (!isDesktopSidebarRailMode()) return;
-                if (!slideMenu.classList.contains('menu-pinned-open')) return;
-                const toggleBtn = document.getElementById('menu-toggle-btn');
-                const bottomToggleBtn = document.getElementById('bottom-nav-menu-btn');
-                if (slideMenu.contains(event.target) || (toggleBtn && toggleBtn.contains(event.target)) || (bottomToggleBtn && bottomToggleBtn.contains(event.target))) return;
-                toggleSlideMenu(false);
-            });
+        }
+        function initAutoHideTableScrollbars() {
+            if (document.documentElement.dataset.tableScrollbarBound === 'true') return;
+            document.documentElement.dataset.tableScrollbarBound = 'true';
+            const selector = '#duty-inside-view .duty-roster-table-wrap, #duty-outside-view .duty-roster-table-wrap, #absent-tab #absent-strength-card > .overflow-x-auto';
+            const hideTimers = new WeakMap();
+            const showWhileUsing = event => {
+                const target = event.target instanceof Element ? event.target.closest(selector) : null;
+                if (!target || (target.scrollWidth <= target.clientWidth && target.scrollHeight <= target.clientHeight)) return;
+                target.classList.add('is-scrolling');
+                clearTimeout(hideTimers.get(target));
+                hideTimers.set(target, setTimeout(() => {
+                    target.classList.remove('is-scrolling');
+                    hideTimers.delete(target);
+                }, 900));
+            };
+            document.addEventListener('scroll', showWhileUsing, true);
+            document.addEventListener('wheel', showWhileUsing, { capture: true, passive: true });
+            document.addEventListener('touchmove', showWhileUsing, { capture: true, passive: true });
+            document.addEventListener('pointerdown', showWhileUsing, true);
         }
         initSidebarClickMenu();
+        initAutoHideTableScrollbars();
+        initSidebarAutoFit();
 
         let activeTabKey = 'dashboard';
+        let isNameListNavigationView = false;
         let tabHistoryStack = ['dashboard'];
 
         function navigateBackTab() {
@@ -8118,30 +8500,6 @@ var db = admin.firestore();</pre>
             return `<svg class="${cls}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
         }
 
-        function toggleSidebarSubmenu(submenuId, btnId, chevronId, forceState) {
-            const submenu = document.getElementById(submenuId);
-            const btn = document.getElementById(btnId);
-            const chevron = document.getElementById(chevronId);
-            if (!submenu) return;
-            const isHidden = submenu.classList.contains('hidden');
-            const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
-            submenu.classList.toggle('hidden', !shouldOpen);
-            if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-            if (chevron) chevron.classList.toggle('rotate-180', shouldOpen);
-        }
-
-        function toggleNameListSubmenu(forceState) {
-            toggleSidebarSubmenu('nav-namelists-submenu', 'nav-namelists', 'nav-namelists-chevron', forceState);
-        }
-
-        function toggleDutySubmenu(forceState) {
-            toggleSidebarSubmenu('nav-duty-submenu', 'nav-duty', 'nav-duty-chevron', forceState);
-        }
-
-        function toggleBuildingsSubmenu(forceState) {
-            toggleSidebarSubmenu('nav-buildings-submenu', 'nav-buildings', 'nav-buildings-chevron', forceState);
-        }
-
         let tabRenderFrameId = null;
         let tabRenderTimerId = null;
         let dashboardSummariesDirty = false;
@@ -8161,14 +8519,49 @@ var db = admin.firestore();</pre>
             });
         }
 
+        function updateNameListNavigationVisibility() {
+            const isAdmin = typeof isCurrentUserAdmin === 'function' && isCurrentUserAdmin();
+            ['nav-civilian-master'].forEach(id => {
+                document.getElementById(id)?.classList.toggle('hidden', !isAdmin);
+            });
+            document.querySelectorAll('.name-list-admin-option').forEach(button => {
+                button.classList.toggle('hidden', !isAdmin);
+            });
+            document.querySelectorAll('.name-list-view-switcher').forEach(switcher => {
+                switcher.classList.toggle('hidden', !isNameListNavigationView);
+            });
+        }
+
+        function updateNameListSwitcherButtons(tabName) {
+            document.querySelectorAll('[data-name-list-tab]').forEach(button => {
+                const selected = button.getAttribute('data-name-list-tab') === tabName;
+                button.classList.toggle('is-selected', selected);
+                button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            });
+        }
+
+        function switchNameListView(tabName) {
+            const allowedTabs = ['officer', 'soldier', 'staff', 'civilian', 'dependents'];
+            const requestedTab = allowedTabs.includes(tabName) ? tabName : 'officer';
+            const isAdmin = typeof isCurrentUserAdmin === 'function' && isCurrentUserAdmin();
+            switchTab(!isAdmin && requestedTab !== 'dependents' ? 'dependents' : requestedTab, { nameListView: true });
+        }
+
+        function openNameListsScreen() {
+            const isAdmin = typeof isCurrentUserAdmin === 'function' && isCurrentUserAdmin();
+            switchNameListView(isAdmin ? 'officer' : 'dependents');
+        }
+
         function switchTab(tabName, options = {}) {
             if (!options || !options.preserveSearchHighlight) {
                 globalHighlightedTarget = null;
             }
+            updateNameListNavigationVisibility();
             if ((['users', 'firestore-sync', 'gsheets-sync'].includes(tabName) || (typeof tabName === 'string' && tabName.startsWith('custom-table:'))) && (typeof isCurrentUserAdmin !== 'function' || !isCurrentUserAdmin())) {
                 tabName = 'dashboard';
             }
-            if (['civilian-master', 'personnel'].includes(tabName) && currentSessionUser?.role === 'User3') {
+            if (['officer', 'soldier', 'staff', 'civilian', 'civilian-master', 'personnel'].includes(tabName)
+                && (typeof isCurrentUserAdmin !== 'function' || !isCurrentUserAdmin())) {
                 tabName = 'dashboard';
             }
             if (!options?.isBackNavigation) {
@@ -8183,8 +8576,12 @@ var db = admin.firestore();</pre>
             const shouldDeferRender = Boolean(options?.deferRender || wasMobileDrawerOpen);
 
             activeTabKey = tabName;
+            isNameListNavigationView = Boolean(options?.nameListView || ['officer', 'soldier', 'staff', 'civilian'].includes(tabName));
+            updateNameListSwitcherButtons(tabName);
+            updateNameListNavigationVisibility();
+            updateTabFilterBadges();
             if (typeof closeMultiSelectPopover === 'function') closeMultiSelectPopover();
-            if (wasMenuOpen) {
+            if (wasMenuOpen && !isDesktopSidebarRailMode()) {
                 toggleSlideMenu(false);
             }
             if (typeof closeHeaderGoogleSheetsPopup === 'function') closeHeaderGoogleSheetsPopup();
@@ -8260,10 +8657,10 @@ var db = admin.firestore();</pre>
 
             const tabSectionMap = {
                 dashboard: { sectionId: 'dashboard-tab', title: 'Dashboard Summary', category: 'ALL', positionFilter: '' },
-                officer: { sectionId: 'civilian-master-tab', title: 'အရာရှိအမည်စာရင်း', category: 'အရာရှိ', positionFilter: 'အရာရှိ' },
-                soldier: { sectionId: 'civilian-master-tab', title: 'စစ်သည်အမည်စာရင်း', category: 'စစ်သည်', positionFilter: 'စစ်သည်' },
-                staff: { sectionId: 'civilian-master-tab', title: 'အမြဲတမ်းဝန်ထမ်းစာရင်း', category: 'အမြဲတမ်းဝန်ထမ်း', positionFilter: 'အမြဲတမ်းဝန်ထမ်း' },
-                civilian: { sectionId: 'civilian-master-tab', title: 'အရပ်သားဝန်ထမ်းစာရင်း', category: 'အရပ်သားဝန်ထမ်း', positionFilter: 'အရပ်သားဝန်ထမ်း' },
+                officer: { sectionId: 'civilian-master-tab', title: 'အရာရှိ', category: 'အရာရှိ', positionFilter: 'အရာရှိ' },
+                soldier: { sectionId: 'civilian-master-tab', title: 'စစ်သည်', category: 'စစ်သည်', positionFilter: 'စစ်သည်' },
+                staff: { sectionId: 'civilian-master-tab', title: 'အမြဲတမ်းဝန်ထမ်း', category: 'အမြဲတမ်းဝန်ထမ်း', positionFilter: 'အမြဲတမ်းဝန်ထမ်း' },
+                civilian: { sectionId: 'civilian-master-tab', title: 'အရပ်သားဝန်ထမ်း', category: 'အရပ်သားဝန်ထမ်း', positionFilter: 'အရပ်သားဝန်ထမ်း' },
                 dependents: { sectionId: 'dependents-tab', title: 'ရဲမေ-မှီခိုသူ (ဇနီး-သား/သမီးများစာရင်း)', category: 'ALL', positionFilter: '' },
                 quarters: { sectionId: 'quarters-tab', title: 'လိုင်းခန်းအဆောက်အဦစာရင်း', category: 'ALL', positionFilter: '' },
                 'civilian-master': { sectionId: 'civilian-master-tab', title: 'Name List Master', category: 'ALL', positionFilter: '' },
@@ -8295,8 +8692,10 @@ var db = admin.firestore();</pre>
             if (activeSection) activeSection.classList.remove('hidden');
 
             // Update header icon & title
-            const effectiveHeaderTitle = localizeDisplayText(getTabHeaderTitleForKey(tabName, targetInfo.title));
-            if (headerIconEl) headerIconEl.innerHTML = getTabHeaderIconSvg(tabName, 'w-5 h-5');
+            const effectiveHeaderTitle = isNameListNavigationView
+                ? localizeDisplayText(getMenuTitle('namelists', 'အမည်စာရင်းများ'))
+                : localizeDisplayText(getTabHeaderTitleForKey(tabName, targetInfo.title));
+            if (headerIconEl) headerIconEl.innerHTML = getTabHeaderIconSvg(isNameListNavigationView ? 'civilian-master' : tabName, 'w-5 h-5');
             if (headerTitleEl) headerTitleEl.textContent = effectiveHeaderTitle;
 
             // Update civilian-master card title
@@ -8349,11 +8748,13 @@ var db = admin.firestore();</pre>
             const navIdMap = {
                 'firestore-sync': 'settings',
                 'gsheets-sync': 'settings',
-                duty: 'duty-total',
-                'duty-inside': 'duty-inside',
-                'duty-outside': 'duty-outside'
+                duty: 'duty',
+                'duty-inside': 'duty',
+                'duty-outside': 'duty'
             };
-            const navTargetKey = navIdMap[tabName] || tabName;
+            const navTargetKey = ['officer', 'soldier', 'staff', 'civilian', 'dependents'].includes(tabName)
+                ? 'namelists'
+                : (navIdMap[tabName] || tabName);
             const activeNavBtn = document.getElementById(`nav-${navTargetKey}`);
             if (activeNavBtn) {
                 activeNavBtn.classList.remove('text-slate-700', 'dark:text-slate-300', 'hover:bg-slate-300', 'dark:hover:bg-slate-700');
@@ -8366,7 +8767,7 @@ var db = admin.firestore();</pre>
                 if (parentBtn && isActiveGroup) {
                     parentBtn.setAttribute('data-nav-parent-active', 'true');
                 }
-                if (isActiveGroup) {
+                if (isActiveGroup && typeof group.toggle === 'function') {
                     group.toggle(true);
                 }
             });
@@ -8650,13 +9051,13 @@ var db = admin.firestore();</pre>
         const DI_MM_TO_EN_EXACT = {
             // Navigation & Screen Titles
             'အမည်စာရင်းများ': 'Name Lists',
-            'အရာရှိအမည်စာရင်း': 'Officer List',
-            'စစ်သည်အမည်စာရင်း': 'Soldier List',
-            'အမြဲတမ်းဝန်ထမ်းစာရင်း': 'Permanent Staff List',
-            'အရပ်သားဝန်ထမ်းစာရင်း': 'Civilian Staff List',
+            'အရာရှိ': 'Officer',
+            'စစ်သည်': 'Soldier',
+            'အမြဲတမ်းဝန်ထမ်း': 'Permanent Staff',
+            'အရပ်သားဝန်ထမ်း': 'Civilian Staff',
             'ဝန်ထမ်းအမည်စာရင်း': 'Personnel Name List',
             'ဝန်ထမ်းအမည်စာရင်း (Name List)': 'Personnel Name List',
-            'ရဲမေ-မှီခိုသူများစာရင်း': 'Dependents List',
+            'ရဲမေ-မှီခို': 'Dependents',
             'ရဲမေ-မှီခိုသူ (ဇနီး-သား/သမီးများစာရင်း)': 'Dependents (Spouse & Children)',
             'အဆောက်အဦများစာရင်း': 'Buildings List',
             'လိုင်းခန်းအဆောက်အဦစာရင်း': 'Quarters Allocation',
@@ -10994,6 +11395,17 @@ var db = admin.firestore();</pre>
             return [displayId, rank, name].filter(Boolean).join(' ');
         }
 
+        function getPersonnelProfileScreenTitle() {
+            const titles = {
+                'civilian-master': 'Name List Master ကိုယ်ရေးအချက်အလက်',
+                officer: 'အရာရှိကိုယ်ရေးအချက်အလက်',
+                soldier: 'စစ်သည်ကိုယ်ရေးအချက်အလက်',
+                staff: 'အမြဲတမ်းဝန်ထမ်းကိုယ်ရေးအချက်အလက်',
+                civilian: 'အရပ်သားဝန်ထမ်းကိုယ်ရေးအချက်အလက်'
+            };
+            return titles[activeTabKey] || 'ဝန်ထမ်းကိုယ်ရေးအချက်အလက်';
+        }
+
         function openPersonnelDetail(index) {
             const p = personnelData[index];
             if (!p) return;
@@ -11010,6 +11422,11 @@ var db = admin.firestore();</pre>
                 headerTitleEl.textContent = getPersonnelDetailModalTitle(p) || '-';
             }
 
+            const profileScreenTitle = document.getElementById('detail-photo-screen-title');
+            if (profileScreenTitle) {
+                profileScreenTitle.textContent = getPersonnelProfileScreenTitle();
+                profileScreenTitle.setAttribute('data-no-i18n', 'true');
+            }
             renderDetailProfilePhoto(document.getElementById('detail-photo-container'), p.photo, p.name);
 
             const setText = (id, val) => {
@@ -13416,6 +13833,7 @@ var db = admin.firestore();</pre>
         }
 
         function updateTabFilterBadges() {
+            document.querySelectorAll('[data-active-filter-summary]').forEach(summary => summary.remove());
             document.querySelectorAll('[data-table-filter-btn]').forEach(btn => {
                 const key = btn.getAttribute('data-table-filter-btn');
                 const count = getTabFilterActiveCount(key);
@@ -14110,7 +14528,10 @@ var db = admin.firestore();</pre>
                         syncTableRowCheckboxes(tbl);
                         syncTableRowThumbnails(tbl);
                     });
-                    section.querySelectorAll('table').forEach(tbl => syncTableColumnSorting(tbl));
+                    section.querySelectorAll('table').forEach(tbl => {
+                        syncTableColumnSorting(tbl);
+                        applyCustomTableView(tbl);
+                    });
                 });
                 document.querySelectorAll('[data-tab-filter-panel]').forEach(panel => {
                     const key = panel.getAttribute('data-tab-filter-panel');
@@ -14144,6 +14565,7 @@ var db = admin.firestore();</pre>
                     if (!tableEnhancementRafId && typeof requestAnimationFrame === 'function') {
                         tableEnhancementRafId = requestAnimationFrame(() => {
                             tableEnhancementRafId = null;
+                            ensureScreenCustomViewButtons();
                             syncAllScreenTablesAndFilters();
                         });
                     }
@@ -14588,6 +15010,37 @@ var db = admin.firestore();</pre>
             printHtmlDocument(title, printStyles, bodyHtml);
         }
 
+        function ensureScreenCustomViewButtons() {
+            const customViewIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5v13.5H3.75zM8.25 5.25v13.5m7.5-13.5v13.5M3.75 10.5h16.5m-16.5 4.5h16.5"/></svg>';
+            document.querySelectorAll('section.tab-content').forEach(section => {
+                if (!section.querySelector('table')) return;
+                let bar = section.querySelector('[data-custom-view-actionbar], [id$="-table-actions"], #absent-top-actions');
+                if (!bar) {
+                    bar = document.createElement('div');
+                    bar.setAttribute('data-custom-view-actionbar', 'true');
+                    bar.className = 'flex flex-wrap items-center justify-end gap-2';
+                    section.insertBefore(bar, section.querySelector('table')?.closest('.overflow-x-auto, .overflow-auto, .overflow-hidden') || section.querySelector('table'));
+                }
+                bar.setAttribute('data-custom-view-actionbar', 'true');
+                let button = bar.querySelector('[data-custom-view-button]');
+                if (!button) {
+                    button = document.createElement('button');
+                    button.type = 'button';
+                    button.dataset.customViewButton = 'true';
+                    button.className = 'main-table-action-button btn-action-light px-3 py-1.5 rounded-lg font-bold text-xs shadow-sm transition whitespace-nowrap';
+                    button.innerHTML = `${customViewIcon}<span>Custom View</span>`;
+                    button.querySelector('svg')?.classList.add('main-table-action-icon');
+                    button.setAttribute('aria-label', 'Custom View');
+                    button.addEventListener('click', () => openCustomTableView(bar));
+                }
+                const addButton = bar.querySelector('[data-main-table-action="add"]');
+                const importButton = bar.querySelector('[data-main-table-action="import"]');
+                if (addButton && addButton.nextElementSibling !== button) addButton.after(button);
+                else if (!addButton && importButton && importButton.previousElementSibling !== button) importButton.before(button);
+                else if (!addButton && !importButton && button.parentElement !== bar) bar.appendChild(button);
+            });
+        }
+
         function initializeMainTableActionBars() {
             const actionBarIds = [
                 'personnel-table-actions',
@@ -14647,6 +15100,7 @@ var db = admin.firestore();</pre>
 
                 actions.forEach(({ button }) => bar.appendChild(button));
             });
+            ensureScreenCustomViewButtons();
         }
 
         function ensureExcelLibrary() {
@@ -15545,6 +15999,7 @@ var db = admin.firestore();</pre>
 
         function saveSystemState(skipCloudSync = false) {
             try {
+                pruneActivityLog();
                 let previousState = null;
                 const previousRaw = localStorage.getItem(STORAGE_KEY);
                 if (previousRaw) {
@@ -15613,9 +16068,10 @@ var db = admin.firestore();</pre>
                     ? []
                     : createDataChangeActivityEntries(previousState, payload);
                 if (newActivityEntries.length) {
-                    activityLog = [...newActivityEntries.reverse(), ...activityLog].slice(0, 200);
-                    payload.activityLog = activityLog;
+                    activityLog = [...newActivityEntries.reverse(), ...activityLog];
                 }
+                pruneActivityLog();
+                payload.activityLog = activityLog;
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
                 invalidatePersonnelLookupIndex();
                 if (newActivityEntries.length && activeTabKey === 'dashboard') {
@@ -15651,6 +16107,7 @@ var db = admin.firestore();</pre>
             }
 
             isApplyingRemoteSnapshot = true;
+            let shouldSyncPrunedActivityLog = false;
             try {
                 if (Array.isArray(remoteData.staffTypeList) && remoteData.staffTypeList.length) staffTypeList = remoteData.staffTypeList;
                 if (Array.isArray(remoteData.statusList) && remoteData.statusList.length) statusList = remoteData.statusList;
@@ -15802,7 +16259,8 @@ var db = admin.firestore();</pre>
                 if (Array.isArray(remoteData.activityLog)) {
                     activityLog = remoteData.activityLog.filter(entry =>
                         entry && typeof entry === 'object' && typeof entry.message === 'string'
-                    ).slice(0, 200);
+                    );
+                    shouldSyncPrunedActivityLog = pruneActivityLog();
                 }
                 if (remoteData.googleSheetsConfig && typeof remoteData.googleSheetsConfig === 'object') {
                     const remoteGs = normalizeGoogleSheetsConfig(remoteData.googleSheetsConfig);
@@ -15845,6 +16303,7 @@ var db = admin.firestore();</pre>
             } finally {
                 isApplyingRemoteSnapshot = false;
             }
+            if (shouldSyncPrunedActivityLog) syncToFirebaseFirestore('activity_retention', false);
         }
 
         function sanitizeFirestoreValue(val, inArray = false) {
@@ -16060,7 +16519,8 @@ var db = admin.firestore();</pre>
                     customTablesData,
                     pendingDeletedGoogleSheets,
                     pendingRenamedGoogleSheets,
-                    googleSheetsConfig: GOOGLE_SHEETS_CONFIG
+                    googleSheetsConfig: GOOGLE_SHEETS_CONFIG,
+                    activityLog
                 };
 
                 const cleanPayload = await offloadLargeAttachmentsForFirestore(sanitizeFirestoreValue(rawPayload));
@@ -16741,6 +17201,7 @@ function doGet(e) {
             { key: 'status', label: 'လက်ရှိအခြေအနေ', field: 'status', display: true, aliases: ['Status'] },
             { key: 'absentReason', label: 'ပျက်ကွက်အကြောင်းရင်း', field: 'absentReason', display: true, aliases: ['ပျက်ကွက်အကြောင်းအရင်း', 'Absent Reason'] },
             { key: 'unitPlacement', label: 'တပ်တွင်း/ပြင်', field: 'unitPlacement', display: true, aliases: ['တည်နေရာ', 'Location'] },
+            { key: 'phone', label: 'ဖုန်းနံပါတ်', field: 'phone', display: true, aliases: ['ဖုန်း', 'Phone'] },
             { key: 'remarks', label: 'မှတ်ချက်', field: 'remarks', display: true, aliases: ['Remarks'] },
             { key: 'photo', label: 'Profile Photo', field: 'photo', aliases: ['ProfilePhoto', 'Photo'] }
         ];
@@ -16819,10 +17280,18 @@ function doGet(e) {
 
         function getNameListMasterDisplayValue(person, column) {
             const value = getNameListMasterRawValue(person, column);
+            if (column.key === 'rank') return getRankAbbr(value);
+            if (column.key === 'department') return getDeptAbbr(value);
             if (column.key === 'enlistmentDate' || column.key === 'unitArrivalDate' || column.key === 'dob') {
                 return formatDisplayDate(normalizePersonnelDateValue(value));
             }
             return value;
+        }
+
+        function getNameListMasterDetailValue(person, column) {
+            if (column.key === 'rank') return getRankFull(person.rankFull || person.rankAbbr);
+            if (column.key === 'department') return getDeptFull(person.deptFull || person.deptAbbr);
+            return getNameListMasterDisplayValue(person, column);
         }
 
         function getNameListMasterRowValue(row, key) {
@@ -16899,7 +17368,7 @@ function doGet(e) {
             person.address = getValue('address');
             person.race = getValue('race');
             person.religion = getValue('religion');
-            person.phone = getLegacyValue('ဖုန်းနံပါတ်', 'ဖုန်း', 'Phone');
+            person.phone = getValue('phone') || getLegacyValue('ဖုန်းနံပါတ်', 'ဖုန်း', 'Phone');
             person.remarks = getValue('remarks');
             person.location = getValue('unitPlacement');
             person.occupation = getLegacyValue('အလုပ်ကိုင်', 'အလုပ်အကိုင်', 'Occupation');
@@ -19454,6 +19923,7 @@ function doGet(e) {
             if (!isUserApprovedForAccess(userObj)) {
                 localStorage.removeItem(ACTIVE_AUTH_SESSION_KEY);
                 currentSessionUser = null;
+                updateNameListNavigationVisibility();
                 const msg = getUnapprovedStatusMessage(userObj);
                 setAuthGatewayError(msg);
                 const authScreen = document.getElementById('auth-gateway-screen');
@@ -19469,6 +19939,7 @@ function doGet(e) {
             const matchedUid = firebaseUid || (sessionEmail && sessionEmail === firebaseEmail ? firebaseUser?.uid : '');
             currentFirebaseUid = firebaseUser?.uid || firebaseUid || '';
             currentSessionUser = { ...userObj };
+            updateNameListNavigationVisibility();
             if (matchedUid) currentSessionUser.firebaseUid = matchedUid;
             else delete currentSessionUser.firebaseUid;
             localStorage.setItem(ACTIVE_AUTH_SESSION_KEY, JSON.stringify(currentSessionUser));
@@ -19526,7 +19997,7 @@ function doGet(e) {
             document.body.classList.toggle('role-admin', isAdmin);
             document.body.classList.toggle('role-user2', userObj.role === 'User2');
             if (viewOnlyBanner) viewOnlyBanner.classList.add('hidden');
-            if (navCivilianMasterBtn) navCivilianMasterBtn.classList.toggle('hidden', isViewOnly);
+            if (navCivilianMasterBtn) navCivilianMasterBtn.classList.toggle('hidden', !isAdmin);
 
             // Only Admin can manage user roles & accounts, sync settings, and Add New Page
             [settingsFirestoreBtn, settingsGsheetsBtn, settingsUsersBtn, settingsAddCustomTableBtn].forEach(el => {
@@ -20408,6 +20879,7 @@ function doGet(e) {
                 firebaseAuth.signOut().catch(() => {});
             }
             currentSessionUser = null;
+            updateNameListNavigationVisibility();
             currentFirebaseUid = '';
             localStorage.removeItem(ACTIVE_AUTH_SESSION_KEY);
             if (googleSheetsAutoPullTimer) {
@@ -23956,10 +24428,56 @@ function doGet(e) {
             container.innerHTML = html;
         }
 
+        const ACTIVITY_LOG_RETENTION_MS = 3 * 24 * 60 * 60 * 1000;
+
+        function getActivityEntryTimestamp(entry) {
+            if (!entry || typeof entry !== 'object') return NaN;
+            return typeof entry.timestamp === 'number' ? entry.timestamp : Date.parse(entry.timestamp);
+        }
+
+        function scheduleActivityLogPruning(now = Date.now()) {
+            if (activityLogRetentionTimer) {
+                clearTimeout(activityLogRetentionTimer);
+                activityLogRetentionTimer = null;
+            }
+            const expirationTimes = activityLog
+                .map(getActivityEntryTimestamp)
+                .filter(Number.isFinite)
+                .map(timestamp => timestamp + ACTIVITY_LOG_RETENTION_MS);
+            if (!expirationTimes.length) return;
+
+            const nextExpiration = Math.min(...expirationTimes);
+            const delay = Math.max(1, nextExpiration - now + 1);
+            activityLogRetentionTimer = setTimeout(() => {
+                activityLogRetentionTimer = null;
+                if (pruneActivityLog()) {
+                    saveSystemState();
+                    renderDashboardRecentActivity();
+                    renderActivityHistory();
+                }
+            }, delay);
+        }
+
+        function pruneActivityLog(now = Date.now()) {
+            const previousLength = Array.isArray(activityLog) ? activityLog.length : 0;
+            const cutoff = now - ACTIVITY_LOG_RETENTION_MS;
+            activityLog = (Array.isArray(activityLog) ? activityLog : [])
+                .filter(entry => {
+                    if (!entry || typeof entry !== 'object' || typeof entry.message !== 'string') return false;
+                    const timestamp = getActivityEntryTimestamp(entry);
+                    return Number.isFinite(timestamp) && timestamp >= cutoff;
+                })
+                .sort((a, b) => getActivityEntryTimestamp(b) - getActivityEntryTimestamp(a))
+                .slice(0, 200);
+            scheduleActivityLogPruning(now);
+            return activityLog.length !== previousLength;
+        }
+
         function getOrderedActivityLog() {
-            return (Array.isArray(activityLog) ? activityLog : [])
-                .filter(entry => entry && typeof entry === 'object' && typeof entry.message === 'string')
-                .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+            if (pruneActivityLog()) saveSystemState();
+            return activityLog
+                .slice()
+                .sort((a, b) => getActivityEntryTimestamp(b) - getActivityEntryTimestamp(a));
         }
 
         function renderActivityEntry(entry) {
@@ -26100,6 +26618,84 @@ function doGet(e) {
             }
         }
 
+        const PERSONNEL_MASTER_STATIC_FIELD_KEYS = new Set([
+            'id', 'rank', 'name', 'dob', 'nrc', 'race', 'religion', 'maritalStatus',
+            'address', 'department', 'position', 'gender', 'staffType', 'status',
+            'absentReason', 'phone', 'remarks'
+        ]);
+
+        function renderPersonnelNameListMasterFields(index, person) {
+            const container = document.getElementById('personnel-name-list-master-fields');
+            if (!container) return;
+
+            container.replaceChildren();
+            container.classList.remove('hidden');
+
+            const appendField = (column, value, readOnly = false) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = ['childrenNames', 'parentsName', 'heirNameAndAddress', 'servedUnits', 'currentEducationClass'].includes(column.key)
+                    ? 'min-w-0 sm:col-span-2 md:col-span-3'
+                    : 'min-w-0';
+                const label = document.createElement('label');
+                label.className = 'block text-slate-600 dark:text-slate-300 font-semibold mb-1';
+                label.textContent = column.label;
+                const multiline = !readOnly && ['childrenNames', 'parentsName', 'heirNameAndAddress', 'servedUnits', 'currentEducationClass'].includes(column.key);
+                const control = document.createElement(multiline ? 'textarea' : 'input');
+                control.id = `p-form-master-${column.key}`;
+                if (!readOnly) control.dataset.personnelMasterField = column.field || column.key;
+                control.className = 'w-full bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg px-2.5 py-2 outline-none focus:border-blue-500';
+                if (multiline) {
+                    control.rows = 2;
+                    control.value = String(value ?? '');
+                } else {
+                    control.type = column.type === 'date' ? 'date' : 'text';
+                    control.value = column.type === 'date' ? normalizePersonnelDateValue(value) : String(value ?? '');
+                    control.readOnly = readOnly;
+                }
+                wrapper.append(label, control);
+                container.appendChild(wrapper);
+            };
+
+            NAME_LIST_MASTER_COLUMNS.forEach(column => {
+                if (PERSONNEL_MASTER_STATIC_FIELD_KEYS.has(column.key) || column.key === 'photo') return;
+                if (column.key === 'serial') {
+                    appendField(column, index >= 0 ? toMyanmarNumerals(index + 1) : '', true);
+                    return;
+                }
+                if (column.computed) {
+                    const source = {
+                        ...(person || {}),
+                        dob: document.getElementById('p-form-dob')?.value || '',
+                        enlistmentDate: document.getElementById('p-form-master-enlistmentDate')?.value || ''
+                    };
+                    appendField(column, getNameListMasterRawValue(source, column), true);
+                    return;
+                }
+                const value = column.key === 'parentsName' && !person?.parentsName
+                    ? [person?.fatherName, person?.motherName].filter(Boolean).join(' / ')
+                    : (column.field ? person?.[column.field] : '');
+                appendField(column, value);
+            });
+
+            const updateComputed = () => {
+                const source = {
+                    ...(person || {}),
+                    dob: document.getElementById('p-form-dob')?.value || '',
+                    enlistmentDate: document.getElementById('p-form-master-enlistmentDate')?.value || ''
+                };
+                ['serviceYears', 'age'].forEach(key => {
+                    const column = NAME_LIST_MASTER_COLUMNS.find(item => item.key === key);
+                    const input = document.getElementById(`p-form-master-${key}`);
+                    if (column && input) input.value = getNameListMasterRawValue(source, column);
+                });
+            };
+            const dobInput = document.getElementById('p-form-dob');
+            const enlistmentInput = document.getElementById('p-form-master-enlistmentDate');
+            if (dobInput) dobInput.oninput = updateComputed;
+            if (enlistmentInput) enlistmentInput.oninput = updateComputed;
+            updateComputed();
+        }
+
         function openPersonnelForm(index = -1) {
             populateStaffTypeSelect();
             populateDeptSelect('p-form-dept');
@@ -26195,6 +26791,7 @@ function doGet(e) {
                 handleStatusChange();
             }
 
+            renderPersonnelNameListMasterFields(index, index >= 0 ? personnelData[index] : null);
             renderModuleCustomFormInputs('personnel', 'personnel-custom-fields-container', index >= 0 ? (personnelData[index]?.customFields || {}) : {});
             document.getElementById('personnel-form-modal').classList.remove('hidden');
         }
@@ -26699,15 +27296,28 @@ function doGet(e) {
         let civilianMasterDetailRecord = null;
         let civilianMasterEditReturnIndex = null;
 
+        function getDetailProfilePhotoUrl(photo) {
+            let photoSrc = String(photo || '').trim();
+            const hyperlink = photoSrc.match(/^=HYPERLINK\(\s*"((?:""|[^"])*)"/i);
+            if (hyperlink) photoSrc = hyperlink[1].replace(/""/g, '"');
+
+            const driveUrl = photoSrc.match(/^https?:\/\/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*?id=|thumbnail\?[^#]*?id=)([\w-]+)/i);
+            if (driveUrl) {
+                return `https://drive.google.com/uc?export=view&id=${encodeURIComponent(driveUrl[1])}`;
+            }
+            return photoSrc;
+        }
+
         function renderDetailProfilePhoto(container, photo, name) {
             if (!container) return;
             container.replaceChildren();
-            const photoSrc = String(photo || '').trim();
+            const photoSrc = getDetailProfilePhotoUrl(photo);
             if (photoSrc) {
                 const image = document.createElement('img');
                 image.src = photoSrc;
                 image.alt = name || 'Profile photo';
                 image.className = 'w-full h-full object-cover';
+                image.onerror = () => renderDetailProfilePhoto(container, '', name);
                 container.appendChild(image);
                 return;
             }
@@ -26720,13 +27330,17 @@ function doGet(e) {
             container.appendChild(fallback);
         }
 
-        function buildDetailProfilePhoto(photo, name) {
+        function buildDetailProfilePhoto(photo, name, screenTitle) {
             const wrap = document.createElement('div');
             wrap.className = 'detail-profile-header w-full';
+            const heading = document.createElement('span');
+            heading.className = 'detail-profile-screen-title text-xs text-slate-800 dark:text-slate-100';
+            heading.textContent = screenTitle || getPersonnelProfileScreenTitle();
+            heading.setAttribute('data-no-i18n', 'true');
             const container = document.createElement('div');
             container.className = 'passport-photo-box rounded-[5px] border border-slate-300 dark:border-slate-500 overflow-hidden bg-white dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-200 shadow-xs';
             renderDetailProfilePhoto(container, photo, name);
-            wrap.appendChild(container);
+            wrap.append(heading, container);
             return wrap;
         }
 
@@ -26762,14 +27376,23 @@ function doGet(e) {
 
             civilianMasterDetailRecord = person;
             title.textContent = getPersonnelDetailModalTitle(person) || 'ဝန်ထမ်း';
+            const filteredRecords = getCivilianMasterRecords();
+            const filteredIndex = filteredRecords.indexOf(person);
+            const serial = filteredIndex >= 0 ? filteredIndex + 1 : personnelData.indexOf(person) + 1;
             const detailEntries = NAME_LIST_MASTER_COLUMNS
-                .filter(column => column.key !== 'serial' && column.key !== 'photo')
+                .filter(column => column.key !== 'photo')
                 .map(column => ({
                     label: column.label,
-                    value: getNameListMasterDisplayValue(person, column)
+                    value: column.key === 'serial'
+                        ? toMyanmarNumerals(Math.max(0, serial))
+                        : getNameListMasterDetailValue(person, column)
                 }));
+            detailEntries.push({
+                label: 'Profile Photo',
+                value: person.photo ? 'ဓာတ်ပုံပါရှိသည်' : '-'
+            });
             fields.replaceChildren(
-                buildDetailProfilePhoto(person.photo, person.name),
+                buildDetailProfilePhoto(person.photo, person.name, getPersonnelProfileScreenTitle()),
                 buildUniformDetailCard(detailEntries, true)
             );
 
@@ -26837,6 +27460,10 @@ function doGet(e) {
 
             const rawStatus = document.getElementById('p-form-status').value;
             const statusVal = rawStatus === 'CUSTOM' ? document.getElementById('p-form-status-custom').value.trim() : rawStatus;
+            const masterFieldValues = Object.fromEntries(
+                [...document.querySelectorAll('#personnel-name-list-master-fields [data-personnel-master-field]')]
+                    .map(control => [control.dataset.personnelMasterField, control.value.trim()])
+            );
 
             const pData = {
                 id: document.getElementById('p-form-id').value.trim(),
@@ -26863,6 +27490,7 @@ function doGet(e) {
                 phone: document.getElementById('p-form-phone')?.value.trim() || '',
                 address: document.getElementById('p-form-address')?.value.trim() || '',
                 remarks: document.getElementById('p-form-remarks')?.value.trim() || '',
+                ...masterFieldValues,
                 photo: document.getElementById('p-form-photo-base64')?.value || '',
                 customFields: readModuleCustomFormInputs('personnel', 'personnel-custom-fields-container', (index >= 0 && personnelData[index]?.customFields) ? personnelData[index].customFields : {})
             };
@@ -26958,6 +27586,7 @@ function doGet(e) {
             if (filterCatSel) {
                 rebuildFilterSelectOptions(filterCatSel, 'အမျိုးအစားအားလုံး', 'ALL', armoryCategoryList);
             }
+            updateArmoryCategoryViewButtons();
             if (deptSel) {
                 const curVal = deptSel.value || '';
                 deptSel.innerHTML = `
@@ -26998,6 +27627,25 @@ function doGet(e) {
             initInlineArmoryControls();
             resetTablePage('armory');
             renderArmory();
+        }
+
+        function setArmoryCategoryView(category) {
+            const filterCatSel = document.getElementById('armory-filter-cat');
+            if (!filterCatSel || !armoryCategoryList.includes(category)) return;
+            filterCatSel._msSelected = new Set([category]);
+            syncMultiSelectTrigger(filterCatSel);
+            onArmoryFilterChange();
+        }
+
+        function updateArmoryCategoryViewButtons() {
+            const selectedCategories = getMultiFilterValues('armory-filter-cat');
+            document.querySelectorAll('[data-armory-category-view]').forEach(button => {
+                const category = button.dataset.armoryCategoryView;
+                const isActive = selectedCategories.size === 1 && selectedCategories.has(category);
+                button.classList.toggle('is-active', isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+                button.disabled = !armoryCategoryList.includes(category);
+            });
         }
 
         function populateArmoryNameFilter() {
@@ -27982,6 +28630,9 @@ function doGet(e) {
         }
 
         function getTabHeaderTitleForKey(tabKey, defaultTitle = '') {
+            if (tabKey === 'quarters' || tabKey === 'workshop-buildings') {
+                return getMenuTitle('buildings', 'အဆောက်အဦစာရင်း');
+            }
             if (tabKey === 'duty') {
                 const customTotal = menuTitleOverrides['duty-total']?.trim();
                 const customDuty = menuTitleOverrides['duty']?.trim();
@@ -28002,15 +28653,16 @@ function doGet(e) {
                 const span = document.querySelector(`[data-menu-title-key="${item.key}"]`);
                 if (span) span.textContent = title;
             });
+            updateNameListNavigationVisibility();
             const headerTitleEl = document.getElementById('page-header-title');
             if (headerTitleEl && typeof activeTabKey === 'string' && activeTabKey && !activeTabKey.startsWith('custom-table:')) {
                 const defaultTabTitles = {
                     dashboard: 'Dashboard Summary',
-                    officer: 'အရာရှိအမည်စာရင်း',
-                    soldier: 'စစ်သည်အမည်စာရင်း',
-                    staff: 'အမြဲတမ်းဝန်ထမ်းစာရင်း',
-                    civilian: 'အရပ်သားဝန်ထမ်းစာရင်း',
-                    dependents: 'ရဲမေ-မှီခိုသူ (ဇနီး-သား/သမီးများစာရင်း)',
+                    officer: 'အရာရှိ',
+                    soldier: 'စစ်သည်',
+                    staff: 'အမြဲတမ်းဝန်ထမ်း',
+                    civilian: 'အရပ်သားဝန်ထမ်း',
+                    dependents: 'ရဲမေ-မှီခို',
                     quarters: 'လိုင်းခန်းအဆောက်အဦစာရင်း',
                     'civilian-master': 'Name List Master',
                     personnel: 'Name List Master',
@@ -28031,7 +28683,9 @@ function doGet(e) {
                     settings: 'Setting'
                 };
                 if (defaultTabTitles[activeTabKey]) {
-                    const effective = localizeDisplayText(getTabHeaderTitleForKey(activeTabKey, defaultTabTitles[activeTabKey]));
+                    const effective = isNameListNavigationView
+                        ? localizeDisplayText(getMenuTitle('namelists', 'အမည်စာရင်းများ'))
+                        : localizeDisplayText(getTabHeaderTitleForKey(activeTabKey, defaultTabTitles[activeTabKey]));
                     headerTitleEl.textContent = effective;
                     const cmTitleEl = document.getElementById('civilian-master-title');
                     if (cmTitleEl && ['officer', 'soldier', 'staff', 'civilian', 'civilian-master', 'personnel'].includes(activeTabKey)) {
@@ -30233,6 +30887,9 @@ function doGet(e) {
             }
             loadSystemState();
             applyMenuTitleOverrides();
+            decorateViewSwitcherIcons();
+            moveDutyScreenSwitchersToTop();
+            initSummaryNumberStyling();
             renderSidebarCustomTables();
             initFirebaseFirestore();
             initGoogleSheetsSync();
@@ -32198,17 +32855,10 @@ function doGet(e) {
             let bodyHtml = '';
 
             sections.forEach(sec => {
-                const canInsertDirect = !sec.subGroups.some(sg => sg.title);
-                const addSecBtn = canInsertDirect
-                    ? `<button type="button" onclick="addNewQuarterRow('${escapeHtml(sec.roleGroup)}', '${escapeHtml(sec.subGroup)}')" class="role-write-action ml-2 px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+Add</button>`
-                    : '';
                 bodyHtml += `
                     <tr class="bg-slate-200/80 dark:bg-slate-700/80">
                         <td colspan="${totalColSpan}" class="px-2.5 py-2 text-xs text-slate-900 dark:text-white" style="font-weight:700 !important;">
-                            <div class="flex items-center justify-between gap-2">
-                                <span>${escapeHtml(sec.title)}</span>
-                                ${addSecBtn}
-                            </div>
+                            <span>${escapeHtml(sec.title)}</span>
                         </td>
                     </tr>
                 `;
@@ -32218,10 +32868,7 @@ function doGet(e) {
                         bodyHtml += `
                             <tr class="bg-slate-100/90 dark:bg-slate-700/50">
                                 <td colspan="${totalColSpan}" class="pl-6 pr-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100" style="font-weight:700 !important;">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span>${escapeHtml(subGrp.title)}</span>
-                                        <button type="button" onclick="addNewQuarterRow('${escapeHtml(subGrp.roleGroup)}', '${escapeHtml(subGrp.subGroup)}')" class="role-write-action px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+Add</button>
-                                    </div>
+                                    <span>${escapeHtml(subGrp.title)}</span>
                                 </td>
                             </tr>
                         `;
@@ -32820,10 +33467,7 @@ function doGet(e) {
                 bodyHtml += `
                     <tr class="bg-slate-100/90 dark:bg-slate-700/70">
                         <td colspan="${totalColSpan}" class="p-2.5 text-xs text-slate-900 dark:text-white font-bold">
-                            <div class="flex items-center justify-between gap-2">
-                                <span>${safeGrp}</span>
-                                <button type="button" onclick="addNewWorkshopBuildingRow('${safeGrp}')" class="role-write-action px-1.5 py-0.5 text-[11px] font-bold bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-600 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-slate-500 rounded transition">+Add</button>
-                            </div>
+                            <span>${safeGrp}</span>
                         </td>
                     </tr>
                 `;
@@ -33336,3 +33980,323 @@ function doGet(e) {
             const oh = calcVehicleOnHand(item);
             const bal = calcVehicleBalance(item);
             openGenericSlideDetail({
+                code: '',
+                category: `${item.vehicleGroup || 'အခြားယာဉ်'} • ${item.unit || 'စီး'}`,
+                title: item.vehicleName || '-',
+                subtitle: `ဖွဲ့စည်း: ${formatRecordCellNum(item, 'authorized', item.authorized, '0')} | ရရှိ: ${formatRecordCellNum(item, 'onHand', oh, '0')} | ရရန်ကျန်: ${formatRecordCellNum(item, 'balance', bal, '0')}`,
+                icon: '🚛',
+                fields: [
+                    { label: 'ယာဉ်အမျိုးအမည်', value: item.vehicleName || '-', full: true },
+                    { label: 'ယာဉ်အုပ်စု', value: item.vehicleGroup || '-' },
+                    { label: 'ရေတွက်ပုံ', value: item.unit || '-' },
+                    { label: 'ဖွဲ့စည်း', value: formatRecordCellNum(item, 'authorized', item.authorized, '0') },
+                    { label: 'ရရှိ', value: formatRecordCellNum(item, 'onHand', oh, '0') },
+                    { label: 'အဆင့်(၁) / အဆင့်(၂)', value: `${formatRecordCellNum(item, 'grade1', item.grade1, '0')} / ${formatRecordCellNum(item, 'grade2', item.grade2, '0')}` },
+                    { label: 'အဆင့်(၃) / အဆင့်(၄)', value: `${formatRecordCellNum(item, 'grade3', item.grade3, '0')} / ${formatRecordCellNum(item, 'grade4', item.grade4, '0')}` },
+                    { label: 'ရရန်ကျန်', value: formatRecordCellNum(item, 'balance', bal, '0') }
+                ],
+                remarks: item.remark,
+                onEdit: () => openVehicleModal(item.id),
+                alignNonNameFields: true
+            });
+        }
+
+        function editVehicleRow(id) {
+            openVehicleModal(id);
+        }
+
+        function deleteVehicleRow(id) {
+            if (!guardWritePermission()) return;
+            const idx = (vehiclesData || []).findIndex(r => r.id === id);
+            if (idx < 0) return;
+            const item = vehiclesData[idx];
+            openConfirmModal(`"${item.vehicleName || 'ယာဉ်'}" စာရင်းကို ဖျက်မည်။ သေချာပါသလား?`, () => {
+                vehiclesData.splice(idx, 1);
+                if (document.getElementById('veh-modal-id')?.value === id) closeVehicleModal();
+                saveSystemState();
+                initVehiclesControls();
+                renderVehicles();
+                showToast('ယာဉ်အခြေပြဇယား စာရင်းအား ဖျက်လိုက်ပြီးပါပြီ', 'error');
+            });
+        }
+
+        function addNewVehicleRow(presetGroup = '') {
+            openVehicleModal('', presetGroup);
+        }
+
+        function renderVehicles() {
+            ensureVehiclesStructure();
+            const thead = document.getElementById('vehicles-thead');
+            const tbody = document.getElementById('vehicles-tbody');
+            const tfoot = document.getElementById('vehicles-tfoot');
+            const mobileContainer = document.getElementById('vehicles-mobile-cards');
+            if (!tbody || !tfoot) return;
+
+            const vehCols = getEffectiveModuleColumns('vehicles');
+            const totalColSpan = 1 + vehCols.visibleBuiltins.length + vehCols.customColumns.length + 1;
+
+            if (thead) {
+                const builtinThs = vehCols.visibleBuiltins.map(col => {
+                    if (col.key === 'vehicleName') {
+                        return `<th id="veh-th-name" class="p-2.5 sticky left-12 bg-slate-100 dark:bg-slate-700 z-20">${escapeHtml(col.displayLabel)}</th>`;
+                    }
+                    const alignCls = col.align === 'right' ? 'text-right' : (col.align === 'center' ? 'text-center' : '');
+                    return `<th class="p-2.5 ${alignCls}">${escapeHtml(col.displayLabel)}</th>`;
+                }).join('');
+                const customThs = vehCols.customColumns.map(col => (
+                    `<th class="p-2.5 text-blue-700 dark:text-blue-300">${escapeHtml(col.label)}</th>`
+                )).join('');
+                thead.innerHTML = `<tr><th id="veh-th-sr" class="p-2.5 text-center sticky left-0 bg-slate-100 dark:bg-slate-700 z-20">${escapeHtml(localizeDisplayText('စဉ်'))}</th>${builtinThs}${customThs}<th class="role-write-action p-2.5 text-center"></th></tr>`;
+            }
+
+            const filtered = getFilteredVehicles();
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="${totalColSpan}" class="text-center py-8 text-slate-400">ယာဉ်အခြေပြဇယား မရှိသေးပါ</td></tr>`;
+                tfoot.innerHTML = '';
+                if (mobileContainer) {
+                    mobileContainer.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-800 rounded-xl p-6 text-center text-slate-400 border border-slate-200 dark:border-slate-700">ယာဉ်အခြေပြဇယား မရှိသေးပါ</div>`;
+                }
+                updateVehiclesSummaryBoxes(filtered);
+                renderPaginationControls('vehicles-pagination-bar', 'vehicles', 1, 0, 'မျိုး', 0);
+                return;
+            }
+
+            const { paginated: paginatedVeh, currentPage: vehCurrentPage, startIdx: vehStartIdx, pageSize: vehPageSize } = paginateTableItems(filtered, 'vehicles', 0);
+            const groups = getGroupedVehicles(paginatedVeh);
+            let serial = vehStartIdx;
+            let bodyHtml = '';
+            let mobileHtml = '';
+
+            groups.forEach(grp => {
+                const safeGrp = escapeHtml(grp.title);
+                bodyHtml += `
+                    <tr class="bg-slate-100/90 dark:bg-slate-700/70">
+                        <td colspan="${totalColSpan}" class="p-2.5 text-xs text-slate-900 dark:text-white font-bold">${safeGrp}</td>
+                    </tr>
+                `;
+
+                grp.items.forEach(item => {
+                    serial += 1;
+                    const safeId = escapeHtml(item.id);
+                    const isHl = typeof isSearchHighlightedRecord === 'function' && isSearchHighlightedRecord('vehicles', item);
+                    const rowHighlightClass = isHl ? 'search-row-highlight' : 'hover:bg-blue-50/70 dark:hover:bg-slate-700/60';
+                    const stickyBgClass = isHl ? 'bg-amber-100 dark:bg-amber-900/40' : 'bg-white dark:bg-slate-800';
+                    const ohVal = calcVehicleOnHand(item);
+                    const balVal = calcVehicleBalance(item);
+
+                    const builtinTds = vehCols.visibleBuiltins.map(col => {
+                        if (col.key === 'vehicleName') {
+                            return `<td class="p-2.5 font-bold text-slate-900 dark:text-white sticky left-12 ${stickyBgClass} z-10 veh-name-cell" data-no-i18n="true">${escapeHtml(item.vehicleName || '-')}</td>`;
+                        }
+                        if (col.key === 'unit') {
+                            return `<td class="p-2.5 text-center font-semibold text-slate-600 dark:text-slate-300" data-no-i18n="true">${escapeHtml(String(item.unit || '').trim() || '-')}</td>`;
+                        }
+                        if (col.key === 'remark') {
+                            return `<td class="p-2.5 text-slate-600 dark:text-slate-400" data-no-i18n="true">${escapeHtml(formatTableTextNum(item.remark, '-'))}</td>`;
+                        }
+                        if (col.key === 'authorized') {
+                            return `<td class="p-2.5 text-right font-semibold text-blue-700 dark:text-blue-300" data-no-i18n="true">${formatRecordCellNum(item, 'authorized', Number(item.authorized) || 0, '_')}</td>`;
+                        }
+                        if (col.key === 'onHand') {
+                            return `<td class="p-2.5 text-right font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-900/10" data-no-i18n="true">${formatRecordCellNum(item, 'onHand', ohVal, '_')}</td>`;
+                        }
+                        if (col.key === 'balance') {
+                            return `<td class="p-2.5 text-right font-bold text-rose-700 dark:text-rose-300 bg-rose-50/40 dark:bg-rose-900/10" data-no-i18n="true">${formatRecordCellNum(item, 'balance', balVal, '_')}</td>`;
+                        }
+                        return `<td class="p-2.5 text-right" data-no-i18n="true">${formatRecordCellNum(item, col.key, Number(item[col.key]) || 0, '_')}</td>`;
+                    }).join('');
+
+                    const customTds = vehCols.customColumns.map(col => {
+                        const cVal = (item.customFields && item.customFields[col.key] !== undefined) ? String(item.customFields[col.key]).trim() : '';
+                        return `<td class="p-2.5" data-no-i18n="true">${escapeHtml(formatTableTextNum(cVal, '-'))}</td>`;
+                    }).join('');
+
+                    bodyHtml += `
+                        <tr onclick="openVehicleDetailDrawer('${safeId}')" ${isHl ? 'data-search-highlighted="true"' : ''} class="${rowHighlightClass} transition text-slate-800 dark:text-slate-200 cursor-pointer">
+                            <td class="p-2.5 text-center font-bold sticky left-0 ${stickyBgClass} z-10">${toMyanmarNumerals(serial)}</td>
+                            ${builtinTds}
+                            ${customTds}
+                            <td class="role-write-action p-2.5 text-center space-x-1" onclick="event.stopPropagation()">
+                                <button type="button" onclick="openVehicleModal('${safeId}')" class="role-write-action p-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg font-bold transition" title="ပြင်ဆင်မည်">✏️</button>
+                                <button type="button" onclick="deleteVehicleRow('${safeId}')" class="role-write-action p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-700 rounded-lg transition" title="ဖျက်မည်">🗑️</button>
+                            </td>
+                        </tr>
+                    `;
+
+                    mobileHtml += `
+                        <div onclick="openVehicleDetailDrawer('${safeId}')" ${isHl ? 'data-search-highlighted="true"' : ''} class="bg-white dark:bg-slate-800 p-3.5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-2.5 cursor-pointer${isHl ? ' search-row-highlight' : ''}">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">${toMyanmarNumerals(serial)} &bull; ${escapeHtml(grp.title)}</span>
+                                    <div class="font-bold text-slate-900 dark:text-white text-sm mt-1"><span data-no-i18n="true">${escapeHtml(item.vehicleName || '-')}</span> <span class="text-slate-400 font-normal text-xs" data-no-i18n="true">(${escapeHtml(item.unit || 'စီး')})</span></div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-1.5 text-[11px] bg-slate-50 dark:bg-slate-700/50 p-2 rounded-lg text-center">
+                                <div><span class="block text-slate-400 text-[10px]">ဖွဲ့စည်း</span><strong class="text-blue-700 dark:text-blue-300" data-no-i18n="true">${formatRecordCellNum(item, 'authorized', item.authorized, '0')}</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">ရရှိ</span><strong class="text-emerald-700 dark:text-emerald-300" data-no-i18n="true">${formatRecordCellNum(item, 'onHand', ohVal, '0')}</strong></div>
+                                <div><span class="block text-slate-400 text-[10px]">ရရန်ကျန်</span><strong class="text-rose-700 dark:text-rose-300" data-no-i18n="true">${formatRecordCellNum(item, 'balance', balVal, '0')}</strong></div>
+                            </div>
+                            <div class="grid grid-cols-4 gap-1 text-[10px] text-center text-slate-500 dark:text-slate-400">
+                                <div>(၁): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade1', item.grade1, '0')}</strong></div>
+                                <div>(၂): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade2', item.grade2, '0')}</strong></div>
+                                <div>(၃): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade3', item.grade3, '0')}</strong></div>
+                                <div>(၄): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade4', item.grade4, '0')}</strong></div>
+                            </div>
+                            ${item.remark ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မှတ်ချက်: <span data-no-i18n="true">${escapeHtml(item.remark)}</span></div>` : ''}
+                            <div class="role-write-action flex justify-end gap-1.5 pt-1 border-t dark:border-slate-700" onclick="event.stopPropagation()">
+                                <button type="button" onclick="openVehicleModal('${safeId}')" class="p-1.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg font-bold transition" title="ပြင်ဆင်မည်" aria-label="ပြင်ဆင်မည်">✏️</button>
+                                <button type="button" onclick="deleteVehicleRow('${safeId}')" class="p-1.5 bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded-lg font-bold transition" title="ဖျက်မည်" aria-label="ဖျက်မည်">🗑️</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const grpTotals = calcVehiclesTotals(grp.items);
+                const grpCells = buildVehiclesTotalCellsHtml(vehCols, grpTotals, { groupName: grp.title, script: getCollectionPreferredScript(grp.items) });
+                bodyHtml += `<tr class="bg-slate-100/90 dark:bg-slate-700/60 border-t border-b border-slate-200 dark:border-slate-600"><td class="p-2.5"></td>${grpCells.builtinTds}${grpCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
+            });
+
+            tbody.innerHTML = bodyHtml;
+            if (mobileContainer) mobileContainer.innerHTML = mobileHtml;
+
+            if (typeof requestAnimationFrame === 'function') {
+                requestAnimationFrame(() => {
+                    const srTh = document.getElementById('veh-th-sr');
+                    const nameTh = document.getElementById('veh-th-name');
+                    if (srTh && nameTh) {
+                        const cbTh = srTh.parentElement?.querySelector('th[data-row-cb-header="true"]');
+                        const photoTh = srTh.parentElement?.querySelector('th[data-row-photo-header="true"]');
+                        const leftOffset = (cbTh ? cbTh.offsetWidth : 0) + (photoTh ? photoTh.offsetWidth : 0) + srTh.offsetWidth;
+                        nameTh.style.left = `${leftOffset}px`;
+                        document.querySelectorAll('.veh-name-cell').forEach(cell => {
+                            cell.style.left = `${leftOffset}px`;
+                        });
+                    }
+                });
+            }
+
+            const grandTotals = calcVehiclesTotals(filtered);
+            const tfootCells = buildVehiclesTotalCellsHtml(vehCols, grandTotals, { isFoot: true, script: getCollectionPreferredScript(filtered) });
+            tfoot.innerHTML = `<tr><td class="p-2.5"></td>${tfootCells.builtinTds}${tfootCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
+            updateVehiclesSummaryBoxes(filtered);
+            renderPaginationControls('vehicles-pagination-bar', 'vehicles', vehCurrentPage, filtered.length, 'မျိုး', vehPageSize);
+        }
+
+        function exportVehiclesExcel() {
+            if (!ensureExcelLibrary()) return;
+            const filtered = getFilteredVehicles();
+            const vehCols = getEffectiveModuleColumns('vehicles');
+            const groups = getGroupedVehicles(filtered);
+            const exportRows = [];
+            let serial = 0;
+            groups.forEach(grp => {
+                grp.items.forEach(item => {
+                    serial += 1;
+                    const rowObj = { 'စဉ်': serial, 'အုပ်စု': grp.title };
+                    const map = {
+                        vehicleName: item.vehicleName || '', unit: item.unit || '',
+                        authorized: Number(item.authorized) || 0, onHand: calcVehicleOnHand(item),
+                        grade1: Number(item.grade1) || 0, grade2: Number(item.grade2) || 0,
+                        grade3: Number(item.grade3) || 0, grade4: Number(item.grade4) || 0,
+                        balance: calcVehicleBalance(item), remark: item.remark || ''
+                    };
+                    vehCols.visibleBuiltins.forEach(col => { rowObj[col.displayLabel] = map[col.key] ?? ''; });
+                    vehCols.customColumns.forEach(col => { rowObj[col.label] = (item.customFields && item.customFields[col.key]) || ''; });
+                    exportRows.push(rowObj);
+                });
+            });
+            const ws = XLSX.utils.json_to_sheet(exportRows.length ? exportRows : [{ 'မှတ်ချက်': 'စာရင်း မရှိပါ' }]);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Vehicles_State');
+            saveWorkbookToLocal(wb, `Vehicles_State_${new Date().toISOString().split('T')[0]}.xlsx`, 'ယာဉ်အခြေပြဇယား Local Excel ဖိုင် သိမ်းဆည်းပြီးပါပြီ');
+        }
+
+        function printVehiclesScreen() {
+            const filtered = getFilteredVehicles();
+            const vehCols = getEffectiveModuleColumns('vehicles');
+            const totals = calcVehiclesTotals(filtered);
+            const screenTitle = getMenuTitle('vehicles', 'ယာဉ်အခြေပြဇယား');
+            const headers = ['စဉ်', ...vehCols.visibleBuiltins.map(c => c.displayLabel), ...vehCols.customColumns.map(c => c.label)];
+            const groups = getGroupedVehicles(filtered);
+            let serial = 0;
+            let rowsHtml = '';
+            if (!filtered.length) {
+                rowsHtml = `<tr><td colspan="${headers.length}" style="text-align:center;color:#64748b;">စာရင်း မရှိပါ</td></tr>`;
+            } else {
+                groups.forEach(grp => {
+                    rowsHtml += `<tr><td colspan="${headers.length}" style="background:#e2e8f0;font-weight:700;">${escapeHtml(grp.title)}</td></tr>`;
+                    grp.items.forEach(item => {
+                        serial += 1;
+                        const map = {
+                            vehicleName: item.vehicleName || '', unit: item.unit || '',
+                            authorized: formatRecordCellNum(item, 'authorized', item.authorized, '_'), onHand: formatRecordCellNum(item, 'onHand', calcVehicleOnHand(item), '_'),
+                            grade1: formatRecordCellNum(item, 'grade1', item.grade1, '_'), grade2: formatRecordCellNum(item, 'grade2', item.grade2, '_'),
+                            grade3: formatRecordCellNum(item, 'grade3', item.grade3, '_'), grade4: formatRecordCellNum(item, 'grade4', item.grade4, '_'),
+                            balance: formatRecordCellNum(item, 'balance', calcVehicleBalance(item), '_'), remark: item.remark || ''
+                        };
+                        rowsHtml += `<tr><td style="text-align:center;">${toMyanmarNumerals(serial)}</td>${vehCols.visibleBuiltins.map(c => `<td${c.align === 'right' ? ' style="text-align:right;"' : (c.align === 'center' ? ' style="text-align:center;"' : '')}>${escapeHtml(map[c.key] ?? '')}</td>`).join('')}${vehCols.customColumns.map(c => `<td>${escapeHtml(formatTableTextNum(item.customFields && item.customFields[c.key], ''))}</td>`).join('')}</tr>`;
+                    });
+                    const grpTotals = calcVehiclesTotals(grp.items);
+                    const subCells = buildVehiclesTotalCellsHtml(vehCols, grpTotals, { isPrint: true, script: getCollectionPreferredScript(grp.items) });
+                    rowsHtml += `<tr style="background:#f8fafc;font-weight:700;"><td></td>${subCells.builtinTds}${subCells.customTds}</tr>`;
+                });
+            }
+            const tfootCells = buildVehiclesTotalCellsHtml(vehCols, totals, { isPrint: true, script: getCollectionPreferredScript(filtered) });
+            const printStyles = `@page { size: A4 landscape; margin: 10mm; } #di-print-sheet h2 { margin: 0 0 4px !important; font-size: 15px !important; font-weight: 700 !important; } #di-print-sheet .meta { font-size: 10px !important; color: #475569 !important; margin-bottom: 10px !important; } #di-print-sheet table { width: 100% !important; border-collapse: collapse !important; } #di-print-sheet th, #di-print-sheet td { border: 1px solid #cbd5e1 !important; padding: 5px 7px !important; font-size: 10px !important; } #di-print-sheet th, #di-print-sheet tfoot td { background: #f1f5f9 !important; font-weight: 700 !important; }`;
+            const bodyHtml = `<h2>${escapeHtml(screenTitle)}</h2><div class="meta">ထုတ်သည့်ရက်စွဲ - ${escapeHtml(toMyanmarNumerals(new Date().toLocaleDateString('en-GB')))} · ဖွဲ့စည်း: ${escapeHtml(toMyanmarNumerals(formatProdNum(totals.authorized)))} · ရရှိ: ${escapeHtml(toMyanmarNumerals(formatProdNum(totals.onHand)))}</div><table><thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr><td></td>${tfootCells.builtinTds}${tfootCells.customTds}</tr></tfoot></table>`;
+            printHtmlDocument(screenTitle, printStyles, bodyHtml);
+        }
+
+        function initTableZeroInputBehavior() {
+            document.addEventListener('focusin', (e) => {
+                const inp = e.target;
+                if (!inp || inp.tagName !== 'INPUT' || inp.disabled || inp.readOnly) return;
+                if (!inp.closest('table')) return;
+                const isNumTableInput = inp.getAttribute('inputmode') === 'decimal'
+                    || inp.dataset.rosterField === 'weaponQty'
+                    || inp.dataset.rosterField === 'ammoQty';
+                if (!isNumTableInput) return;
+                if (String(inp.value || '').trim() === '_') {
+                    inp.value = '';
+                }
+            });
+            document.addEventListener('focusout', (e) => {
+                const inp = e.target;
+                if (!inp || inp.tagName !== 'INPUT' || inp.disabled || inp.readOnly) return;
+                if (!inp.closest('table')) return;
+                if (inp.getAttribute('inputmode') !== 'decimal') return;
+                const raw = String(inp.value || '').trim();
+                if (!raw || parseMyanmarNumber(raw, 0) === 0) {
+                    inp.value = '_';
+                }
+            });
+        }
+
+        function initFloatingScrollButton() {
+            const workspace = document.getElementById('main-workspace');
+            if (workspace) {
+                workspace.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
+                if (typeof MutationObserver !== 'undefined') {
+                    let domSyncTimer = null;
+                    const screenObserver = new MutationObserver(() => {
+                        if (activeTabKey !== 'dashboard') {
+                            dashboardSummariesDirty = true;
+                            return;
+                        }
+                        clearTimeout(domSyncTimer);
+                        domSyncTimer = setTimeout(() => {
+                            if (activeTabKey === 'dashboard' && typeof refreshDashboardDynamicSummaries === 'function') {
+                                refreshDashboardDynamicSummaries(true);
+                            }
+                        }, 120);
+                    });
+                    screenObserver.observe(workspace, { childList: true });
+                }
+            }
+            window.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
+            document.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
+            updateFloatingScrollButton();
+        }
+    </script>
+</body>
+</html>
