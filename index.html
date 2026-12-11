@@ -6285,6 +6285,7 @@ var db = admin.firestore();</pre>
             return { ...DEFAULT_FIREBASE_CONFIG };
         })();
         let firestoreDb = null;
+        let firestorePersistencePromise = null;
         let firebaseAuth = null;
         let firebaseAuthStateUnsubscribe = null;
         let firestoreUnsubscribe = null;
@@ -16575,7 +16576,7 @@ var db = admin.firestore();</pre>
             updateGoogleSheetsSyncUI('offline', 'Offline mode: use Get Data or Send Data to sync');
         }
 
-        function initFirebaseFirestore() {
+        async function initFirebaseFirestore() {
             try {
                 if (typeof firebase === 'undefined') {
                     updateFirebaseSyncUI('offline', 'Firebase SDK မတင်နိုင်ပါ');
@@ -16607,7 +16608,22 @@ var db = admin.firestore();</pre>
                     firestoreDb = firebase.firestore();
                     try {
                         firestoreDb.settings({ ignoreUndefinedProperties: true });
-                    } catch (settingsErr) {}
+                    } catch (settingsErr) {
+                        console.warn('Firestore settings initialization note:', settingsErr);
+                    }
+                    if (!firestorePersistencePromise) {
+                        firestorePersistencePromise = Promise.resolve()
+                            .then(() => {
+                                if (typeof firestoreDb.enablePersistence !== 'function') {
+                                    throw new Error('Firestore persistence is not available in this SDK');
+                                }
+                                return firestoreDb.enablePersistence({ synchronizeTabs: true });
+                            })
+                            .catch((err) => {
+                                console.warn('Firestore persistent offline cache unavailable:', err);
+                            });
+                    }
+                    await firestorePersistencePromise;
                     updateFirebaseSyncUI('connected');
 
                     if (manualOfflineMode) {
@@ -34296,6 +34312,15 @@ function doGet(e) {
             window.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
             document.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
             updateFloatingScrollButton();
+        }
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js').catch((error) => {
+                    console.error('Service Worker registration failed:', error);
+                });
+            });
         }
     </script>
 </body>
