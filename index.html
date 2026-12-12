@@ -1088,8 +1088,8 @@
             border-color: #334155 !important;
         }
         html.dark header {
-            background: #1D676A !important;
-            border-bottom: 1px solid #14494B !important;
+            background: #1E3A8A !important;
+            border-bottom: 1px solid #1E40AF !important;
             color: #FFFFFF !important;
         }
         html.dark aside .text-slate-900,
@@ -1113,10 +1113,18 @@
             border-left: none !important;
             box-shadow: 0 2px 6px rgba(29, 103, 106, 0.35) !important;
         }
+        header #page-header-title,
+        header #page-header-icon,
+        header #menu-toggle-btn,
+        header #header-theme-toggle-btn,
+        header #mobile-view-toggle-btn {
+            color: #FFFFFF !important;
+        }
         html.dark header #firebase-sync-indicator,
         html.dark header #gsheets-sync-indicator,
         header #menu-toggle-btn,
         header #header-theme-toggle-btn,
+        header #mobile-view-toggle-btn,
         header #gsheets-sync-indicator {
             background-color: transparent !important;
             border: none !important;
@@ -1343,6 +1351,28 @@
             #duty-outside-view .duty-roster-mobile-cards {
                 display: grid !important;
             }
+        }
+        /* Android/Mobile view modes: "table" shows the real grid (Custom View applies),
+           "cards" shows cards generated from the same visible columns. */
+        @media (max-width: 767px) {
+            body.di-mobile-view-table [id$="-mobile-cards"],
+            body.di-mobile-view-table #duty-mobile-container,
+            body.di-mobile-view-table .duty-roster-mobile-cards {
+                display: none !important;
+            }
+            body.di-mobile-view-table .di-mobile-table-wrap {
+                display: block !important;
+            }
+            body.di-mobile-view-table #duty-inside-view .duty-roster-table-wrap,
+            body.di-mobile-view-table #duty-outside-view .duty-roster-table-wrap {
+                display: block !important;
+            }
+        }
+        .di-mobile-generic-card:active {
+            opacity: .92;
+        }
+        .di-mobile-generic-card .di-mobile-card-actions button {
+            pointer-events: auto;
         }
         /* Auto-Fit Table Columns & Ultra-Compact Row Height across all screens */
         table {
@@ -2172,7 +2202,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 h-screen overflow-hidden flex flex-col md:flex-row antialiased selection:bg-blue-600 selection:text-white">
+<body class="di-mobile-view-table bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 h-screen overflow-hidden flex flex-col md:flex-row antialiased selection:bg-blue-600 selection:text-white">
 
     <!-- Launch Fade-In Splash Overlay (App Logo + Loading Progress) -->
     <div id="app-di-splash" aria-hidden="true">
@@ -2387,6 +2417,12 @@
                     <span data-menu-title-key="vehicles" class="font-normal">ယာဉ်အခြေပြဇယား</span>
                 </button>
                 <div id="sidebar-custom-tables-nav" class="hidden flex flex-col gap-1"></div>
+                <button id="nav-activity" onclick="switchTab('activity')" title="လုပ်ဆောင်ချက်မှတ်တမ်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span data-menu-title-key="activity" class="font-normal">လုပ်ဆောင်ချက်မှတ်တမ်း</span>
+                </button>
             </nav>
         </div>
 
@@ -2429,14 +2465,14 @@
     <!-- MAIN CONTENT SHELL -->
     <div class="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
         <!-- Top Modern Theme Header Bar (Fixed) -->
-        <header class="relative bg-[#e5e7eb] border-b border-[#cbd5e1] text-slate-900 px-3 sm:px-4 py-1.5 min-h-[48px] shadow-md flex flex-nowrap justify-between items-center gap-2.5 flex-shrink-0 z-20">
+        <header class="relative bg-[#1E3A8A] border-b border-[#1E40AF] text-white px-3 sm:px-4 py-1.5 min-h-[48px] shadow-md flex flex-nowrap justify-between items-center gap-2.5 flex-shrink-0 z-20">
             <div class="flex items-center gap-2 min-w-0 flex-1">
-                <button id="menu-toggle-btn" onclick="toggleSlideMenu()" class="inline-flex md:hidden items-center justify-center w-9 h-9 text-slate-900 hover:opacity-80 active:opacity-65 transition cursor-pointer flex-shrink-0" title="မီနူးဖွင့်ရန်" aria-label="Toggle Navigation Menu">
+                <button id="menu-toggle-btn" onclick="toggleSlideMenu()" class="inline-flex md:hidden items-center justify-center w-9 h-9 text-white hover:opacity-80 active:opacity-65 transition cursor-pointer flex-shrink-0" title="မီနူးဖွင့်ရန်" aria-label="Toggle Navigation Menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
                 </button>
-                <span id="page-header-icon" class="inline-flex items-center justify-center w-5 h-5 flex-shrink-0 text-slate-900" aria-hidden="true">
+                <span id="page-header-icon" class="inline-flex items-center justify-center w-5 h-5 flex-shrink-0 text-white" aria-hidden="true">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V19.5a.75.75 0 00.75.75H9.75v-5.25a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V20.25H18a.75.75 0 00.75-.75V9.75"/>
                     </svg>
@@ -2444,9 +2480,18 @@
                 <h1 id="page-header-title" class="font-normal text-xs leading-normal py-0.5 tracking-wide truncate">Dashboard Summary</h1>
             </div>
             <div class="flex items-center gap-2 sm:gap-2.5 text-xs flex-shrink-0">
+                <!-- Android/Mobile View Mode Toggle (Table / Cards) -->
+                <button type="button" id="mobile-view-toggle-btn" onclick="toggleMobileViewMode()" class="md:hidden inline-flex items-center justify-center w-9 h-9 text-white hover:opacity-80 active:opacity-65 transition cursor-pointer" title="ဇယား/ကတ် မြင်ကွင်း ပြောင်းရန်" aria-label="ဇယား/ကတ် မြင်ကွင်း ပြောင်းရန်" aria-pressed="false">
+                    <svg data-mobile-view-icon="table" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.5h16.5v15H3.75zM3.75 9.75h16.5M3.75 15h16.5M9.375 4.5v15M14.625 4.5v15"/>
+                    </svg>
+                    <svg data-mobile-view-icon="cards" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.25h16.5v4.5H3.75zM3.75 14.25h16.5v4.5H3.75z"/>
+                    </svg>
+                </button>
                 <!-- Light / Dark / System Mode Toggle Button -->
                 <div class="inline-flex items-center gap-1.5">
-                    <button onclick="toggleTheme()" id="header-theme-toggle-btn" class="inline-flex items-center justify-center w-9 h-9 text-slate-900 hover:opacity-80 active:opacity-65 transition cursor-pointer" title="အလင်း/အမှောင်/System ပြောင်းရန်" aria-label="Toggle theme">
+                    <button onclick="toggleTheme()" id="header-theme-toggle-btn" class="inline-flex items-center justify-center w-9 h-9 text-white hover:opacity-80 active:opacity-65 transition cursor-pointer" title="အလင်း/အမှောင်/System ပြောင်းရန်" aria-label="Toggle theme">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/>
                             <circle cx="12" cy="12" r="4"/>
@@ -2456,11 +2501,11 @@
 
                 <!-- Google Sheets Sync Trigger Icon (Admin: Send/Get Data Popup, User 1-3: Curved Arrow Get Data) -->
                 <div id="gsheets-sync-indicator" title="Google Sheets Sync (Get Data)" class="hidden items-center justify-center w-9 h-9 hover:opacity-80 active:opacity-65 transition cursor-pointer" onclick="toggleHeaderGoogleSheetsPopup(event)">
-                    <svg id="gsheets-sync-icon" class="w-6 h-6 text-slate-600 transition-colors" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg id="gsheets-sync-icon" class="w-6 h-6 text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M7 16V4m0 0L3 8m4-4l4 4"/>
                         <path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
                     </svg>
-                    <svg id="gsheets-sync-curved-icon" class="w-6 h-6 text-slate-600 transition-colors hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg id="gsheets-sync-curved-icon" class="w-6 h-6 text-white transition-colors hidden" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21 12a9 9 0 1 1-3-6.7L21 8"/>
                         <path d="M21 3v5h-5"/>
                     </svg>
@@ -2973,7 +3018,7 @@
                 <div id="personnel-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
                 <!-- Desktop Personnel Directory Table (>= md) -->
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table class="w-full text-left text-xs whitespace-nowrap">
                         <thead class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600 align-middle">
                             <tr>
@@ -3103,7 +3148,7 @@
                 <div id="civilian-master-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
                 <!-- Table Card (Desktop >= md, Matched to Dependents Tab) -->
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table class="w-full text-left text-xs whitespace-nowrap">
                         <thead id="civilian-master-thead" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                             <tr>
@@ -3224,7 +3269,7 @@
 
                 <div id="dependents-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table class="w-full text-left text-xs whitespace-nowrap">
                         <thead id="dependents-table-thead" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600"></thead>
                         <tbody id="dependents-list-container" class="divide-y divide-slate-200 dark:divide-slate-700 align-middle"></tbody>
@@ -3373,7 +3418,7 @@
                 <div id="workshop-buildings-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
                 <!-- Table (Desktop >= md, Matched to Prod Statement Style) -->
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table id="workshop-buildings-table" class="w-full text-left text-xs whitespace-nowrap">
                         <thead id="workshop-buildings-thead" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600"></thead>
                         <tbody id="workshop-buildings-tbody" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
@@ -3458,7 +3503,7 @@
                 <div id="vehicles-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
                 <!-- Table (Desktop >= md, Matched to Prod Statement Style) -->
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table id="vehicles-table" class="w-full text-left text-xs whitespace-nowrap">
                         <thead id="vehicles-thead" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600"></thead>
                         <tbody id="vehicles-tbody" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
@@ -3535,7 +3580,7 @@
                         📊 ဌာနအလိုက် ရှိရင်း / တန်းစီ / ပျက်ကွက် အင်အားစာရင်းချုပ်
                     </div>
                     <div id="absent-strength-mobile-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 md:hidden"></div>
-                    <div class="hidden md:block overflow-x-auto">
+                    <div class="hidden md:block di-mobile-table-wrap overflow-x-auto">
                         <table id="absent-strength-table" aria-label="ရှိရင်း-တန်းစီ-ပျက်ကွက်" class="w-full text-xs whitespace-nowrap">
                             <thead class="bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                                 <tr>
@@ -3563,7 +3608,7 @@
                         </div>
                     </div>
                     <div id="absent-reasons-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 md:hidden"></div>
-                    <div class="hidden md:block overflow-x-auto">
+                    <div class="hidden md:block di-mobile-table-wrap overflow-x-auto">
                         <table aria-label="ပျက်ကွက်အင်အားစာရင်း" class="w-full text-xs whitespace-nowrap">
                             <thead class="bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                                 <tr>
@@ -3595,7 +3640,7 @@
                         </div>
                     </div>
                     <div id="absent-detail-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 md:hidden"></div>
-                    <div class="hidden md:block overflow-x-auto">
+                    <div class="hidden md:block di-mobile-table-wrap overflow-x-auto">
                         <table aria-label="ပျက်ကွက်အမည်စာရင်း" class="w-full text-left text-xs whitespace-nowrap">
                             <thead class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                                 <tr>
@@ -3688,7 +3733,7 @@
                 <div id="duty-total-view" class="space-y-3">
                     <div id="duty-mobile-container" class="space-y-3 md:hidden"></div>
 
-                    <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                    <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                         <table class="w-full text-left text-xs whitespace-nowrap">
                             <thead id="duty-table-thead" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                                 <tr>
@@ -3916,7 +3961,7 @@
 
                 <div id="armory-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table class="w-full text-left text-xs whitespace-nowrap">
                         <thead id="armory-table-thead" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600"></thead>
                         <tbody id="armory-list-container" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
@@ -4078,7 +4123,7 @@
 
                 <div id="prod-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table class="w-full text-left text-xs whitespace-nowrap">
                         <thead id="prod-table-thead" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                             <tr>
@@ -4172,7 +4217,7 @@
 
                 <div id="prod-businesses-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table id="prod-businesses-table" class="w-full text-left text-xs whitespace-nowrap">
                         <thead id="prod-businesses-thead" class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600">
                             <tr>
@@ -4318,7 +4363,7 @@
                 <div id="user-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden"></div>
 
                 <!-- Desktop User Management Table (>= md) -->
-                <div class="hidden md:block bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="hidden md:block di-mobile-table-wrap bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-x-auto">
                     <table class="w-full text-left text-xs whitespace-nowrap">
                         <thead class="bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600 align-middle">
                             <tr>
@@ -5376,7 +5421,7 @@
                         <div id="custom-table-dynamic-filters" class="flex flex-wrap items-center gap-3"></div>
                     </div>
                     <div id="custom-table-mobile-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 md:hidden"></div>
-                    <div class="hidden md:block overflow-x-auto">
+                    <div class="hidden md:block di-mobile-table-wrap overflow-x-auto">
                         <table class="w-full text-left text-xs whitespace-nowrap">
                             <thead id="custom-table-thead" class="bg-slate-50 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-600"></thead>
                             <tbody id="custom-table-tbody" class="divide-y divide-slate-200 dark:divide-slate-700 align-middle"></tbody>
@@ -5597,7 +5642,7 @@ var db = admin.firestore();</pre>
                        onkeyup="renderGlobalSearchResults()"
                        onfocus="if(this.value.trim()) renderGlobalSearchResults()"
                        onkeydown="handleGlobalSearchKeydown(event)"
-                       placeholder="ရှာဖွေရန်..."
+                       placeholder="Ctrl + K"
                        class="w-full h-9 border border-slate-300/70 rounded-[5px] pl-7 pr-6 py-1 text-xs outline-none focus:border-blue-500 transition">
                 <button type="button"
                         id="global-search-clear-btn"
@@ -6236,6 +6281,7 @@ var db = admin.firestore();</pre>
             { key: 'vehicles', navId: 'nav-vehicles', tabKeys: ['vehicles'], defaultLabel: 'ယာဉ်အခြေပြဇယား' },
             { key: 'civilian-master', navId: 'nav-civilian-master', tabKeys: ['civilian-master', 'personnel'], defaultLabel: 'Name List Master' },
             { key: 'announcement', navId: 'nav-announcement', tabKeys: ['announcement'], defaultLabel: 'Announcement' },
+            { key: 'activity', navId: 'nav-activity', tabKeys: ['activity'], defaultLabel: 'လုပ်ဆောင်ချက်မှတ်တမ်း' },
             { key: 'settings', navId: 'nav-settings', tabKeys: ['settings'], defaultLabel: 'Setting' }
         ];
         let menuTitleOverrides = {};
@@ -6285,7 +6331,6 @@ var db = admin.firestore();</pre>
             return { ...DEFAULT_FIREBASE_CONFIG };
         })();
         let firestoreDb = null;
-        let firestorePersistencePromise = null;
         let firebaseAuth = null;
         let firebaseAuthStateUnsubscribe = null;
         let firestoreUnsubscribe = null;
@@ -7265,6 +7310,151 @@ var db = admin.firestore();</pre>
             });
         }
 
+        const MOBILE_VIEW_MODE_STORAGE_KEY = 'di.mobileViewMode.v1';
+
+        function getMobileViewMode() {
+            try {
+                return localStorage.getItem(MOBILE_VIEW_MODE_STORAGE_KEY) === 'cards' ? 'cards' : 'table';
+            } catch (error) {
+                return 'table';
+            }
+        }
+
+        function applyMobileViewMode(rawMode) {
+            const mode = rawMode === 'cards' ? 'cards' : 'table';
+            document.body.classList.toggle('di-mobile-view-table', mode === 'table');
+            document.body.classList.toggle('di-mobile-view-cards', mode === 'cards');
+            try { localStorage.setItem(MOBILE_VIEW_MODE_STORAGE_KEY, mode); } catch (error) {}
+            const btn = document.getElementById('mobile-view-toggle-btn');
+            if (btn) {
+                const isTable = mode === 'table';
+                btn.setAttribute('aria-pressed', isTable ? 'true' : 'false');
+                btn.title = isTable ? 'ကတ်မြင်ကွင်းသို့ ပြောင်းရန်' : 'ဇယားမြင်ကွင်းသို့ ပြောင်းရန်';
+                btn.setAttribute('aria-label', btn.title);
+                btn.querySelectorAll('[data-mobile-view-icon]').forEach(icon => {
+                    icon.classList.toggle('hidden', icon.getAttribute('data-mobile-view-icon') !== mode);
+                });
+            }
+        }
+
+        function toggleMobileViewMode() {
+            applyMobileViewMode(getMobileViewMode() === 'table' ? 'cards' : 'table');
+        }
+
+        /** Reads the current header cells (in Custom View order) and the matching body cells. */
+        function collectMobileCardRowData(tableEl, row) {
+            const headerRow = tableEl?.tHead?.rows?.[0];
+            if (!headerRow || !row) return null;
+            const headerCells = Array.from(headerRow.cells).filter(cell => (
+                !cell.hasAttribute('data-row-cb-header') && !cell.hasAttribute('data-row-photo-header')
+            ));
+            const actions = [];
+            const fields = [];
+            let titleHtml = '';
+            let titleInteractive = false;
+            let columnIndex = 0;
+            Array.from(row.cells || []).forEach(cell => {
+                if (cell.hasAttribute('data-row-cb-cell') || cell.hasAttribute('data-row-photo-cell')) return;
+                const span = Math.max(1, Number(cell.colSpan) || 1);
+                const headerCell = headerCells[columnIndex];
+                const label = headerCell ? String(headerCell.textContent || '').replace(/\s+/g, ' ').trim() : '';
+                const coveredHeaders = headerCells.slice(columnIndex, columnIndex + span);
+                const isHidden = coveredHeaders.length > 0 && coveredHeaders.every(header => header.style.display === 'none');
+                if (!isHidden) {
+                    const actionEls = Array.from(cell.querySelectorAll('button, a[onclick], a[href]'));
+                    if (actionEls.length) {
+                        actionEls.forEach(el => actions.push(el.outerHTML));
+                        const contentOnly = cell.cloneNode(true);
+                        contentOnly.querySelectorAll('button, a[onclick], a[href]').forEach(el => el.remove());
+                        const restText = String(contentOnly.textContent || '').replace(/\s+/g, ' ').trim();
+                        if (restText && !/^[›»>]+$/.test(restText)) {
+                            const valueHtml = String(contentOnly.innerHTML || '').trim();
+                            const interactive = !!cell.querySelector('select, input, textarea');
+                            if (!titleHtml) { titleHtml = valueHtml; titleInteractive = interactive; }
+                            else fields.push({ label, valueHtml, interactive });
+                        }
+                    } else {
+                        const text = String(cell.textContent || '').replace(/\s+/g, ' ').trim();
+                        if (text && !/^[›»>]+$/.test(text)) {
+                            const valueHtml = String(cell.innerHTML || '').trim();
+                            const interactive = !!cell.querySelector('select, input, textarea');
+                            if (!titleHtml) { titleHtml = valueHtml; titleInteractive = interactive; }
+                            else fields.push({ label, valueHtml, interactive });
+                        }
+                    }
+                }
+                columnIndex += span;
+            });
+            return { titleHtml, fields, actions };
+        }
+
+        function sanitizeMobileCardHtml(html) {
+            return String(html || '').replace(/\sid="[^"]*"/g, '').replace(/\sfor="[^"]*"/g, '');
+        }
+
+        function buildMobileCardHtmlFromRow(tableEl, row) {
+            const data = collectMobileCardRowData(tableEl, row);
+            if (!data) return '';
+            const rowOnclick = row.getAttribute('onclick');
+            const isHighlighted = row.getAttribute('data-search-highlighted') === 'true' || row.classList.contains('search-row-highlight');
+            const fieldsHtml = data.fields.map(field => {
+                const labelHtml = field.label ? `<span class="text-slate-500 dark:text-slate-400">${escapeHtml(field.label)}:</span> ` : '';
+                const stopAttr = field.interactive ? ' onclick="event.stopPropagation()"' : '';
+                return `<div class="min-w-0 break-words"${stopAttr}>${labelHtml}<span class="font-semibold" data-no-i18n="true">${sanitizeMobileCardHtml(field.valueHtml)}</span></div>`;
+            }).join('');
+            const actionsHtml = data.actions.length
+                ? `<div class="flex items-center justify-end gap-1 flex-shrink-0" onclick="event.stopPropagation()">${sanitizeMobileCardHtml(data.actions.join(''))}</div>`
+                : '';
+            return `
+                <div${rowOnclick ? ` onclick="${escapeHtml(rowOnclick)}"` : ''} ${isHighlighted ? 'data-search-highlighted="true"' : ''} data-di-mobile-generated="1" class="di-mobile-generic-card bg-white dark:bg-slate-800 p-3 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-2${isHighlighted ? ' search-row-highlight' : ''}${rowOnclick ? ' cursor-pointer' : ''}">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="font-bold text-slate-900 dark:text-white text-sm leading-snug break-words min-w-0 flex-1"${data.titleInteractive ? ' onclick="event.stopPropagation()"' : ''} data-no-i18n="true">${sanitizeMobileCardHtml(data.titleHtml) || '-'}</div>
+                        ${actionsHtml}
+                    </div>
+                    ${fieldsHtml ? `<div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] bg-slate-50 dark:bg-slate-700/50 px-2.5 py-2 rounded-lg text-slate-700 dark:text-slate-300">${fieldsHtml}</div>` : ''}
+                </div>
+            `;
+        }
+
+        /** Rebuilds a screen's mobile cards from its current table rows so Custom View applies to both. */
+        function mobileCardsSignature(html) {
+            let hash = 5381;
+            for (let i = 0; i < html.length; i++) hash = ((hash * 33) ^ html.charCodeAt(i)) >>> 0;
+            return `${hash.toString(36)}:${html.length}`;
+        }
+
+        function refreshMobileCardsFromTable(tableEl, container) {
+            if (!tableEl || !container) return;
+            const body = tableEl.tBodies && tableEl.tBodies[0];
+            if (!body || !body.rows || !body.rows.length) return;
+            if (body.querySelector('textarea, input:not([type="checkbox"])')) return;
+            if (!tableEl.tHead || !tableEl.tHead.rows.length) return;
+            const html = Array.from(body.rows).map(row => buildMobileCardHtmlFromRow(tableEl, row)).join('');
+            if (!html) return;
+            const sig = mobileCardsSignature(html);
+            const alreadyGenerated = !!container.querySelector('[data-di-mobile-generated="1"]');
+            if (alreadyGenerated && container.getAttribute('data-di-mobile-sig') === sig) return;
+            container.setAttribute('data-di-mobile-sig', sig);
+            container.innerHTML = html;
+        }
+
+        function syncSectionMobileCards(sectionEl) {
+            if (!sectionEl) return;
+            const tables = Array.from(sectionEl.querySelectorAll('table')).filter(tbl => !tbl.closest('[data-tab-filter-panel]'));
+            const containers = Array.from(sectionEl.querySelectorAll('[id$="-mobile-cards"], #duty-mobile-container'));
+            if (!tables.length || !containers.length) return;
+            if (tables.length === containers.length) {
+                tables.forEach((tbl, idx) => refreshMobileCardsFromTable(tbl, containers[idx]));
+                return;
+            }
+            containers.forEach(container => {
+                const base = String(container.id || '').replace(/-mobile-cards$/, '');
+                if (!base) return;
+                const tbl = tables.find(candidate => candidate.id === `${base}-table` || candidate.id === base);
+                if (tbl) refreshMobileCardsFromTable(tbl, container);
+            });
+        }
+
         function getVisibleTablesForActionBar(actionBar) {
             const section = actionBar?.closest('section.tab-content');
             if (!section) return [];
@@ -7365,6 +7555,8 @@ var db = admin.firestore();</pre>
                             return;
                         }
                         applyCustomTableView(selectedTable);
+                        const modalSection = selectedTable.closest('section.tab-content');
+                        if (modalSection) syncSectionMobileCards(modalSection);
                     });
                     const text = document.createElement('span');
                     text.textContent = label;
@@ -8877,7 +9069,7 @@ var db = admin.firestore();</pre>
         }
 
         const DI_APP_LANGUAGE_KEY = 'DI_APP_LANGUAGE';
-        let currentAppLanguage = (typeof localStorage !== 'undefined' && localStorage.getItem(DI_APP_LANGUAGE_KEY) === 'en') ? 'en' : 'mm';
+        let currentAppLanguage = 'mm';
 
         function getAppLanguage() {
             return currentAppLanguage;
@@ -14533,6 +14725,7 @@ var db = admin.firestore();</pre>
                         syncTableColumnSorting(tbl);
                         applyCustomTableView(tbl);
                     });
+                    syncSectionMobileCards(section);
                 });
                 document.querySelectorAll('[data-tab-filter-panel]').forEach(panel => {
                     const key = panel.getAttribute('data-tab-filter-panel');
@@ -16576,7 +16769,7 @@ var db = admin.firestore();</pre>
             updateGoogleSheetsSyncUI('offline', 'Offline mode: use Get Data or Send Data to sync');
         }
 
-        async function initFirebaseFirestore() {
+        function initFirebaseFirestore() {
             try {
                 if (typeof firebase === 'undefined') {
                     updateFirebaseSyncUI('offline', 'Firebase SDK မတင်နိုင်ပါ');
@@ -16608,22 +16801,7 @@ var db = admin.firestore();</pre>
                     firestoreDb = firebase.firestore();
                     try {
                         firestoreDb.settings({ ignoreUndefinedProperties: true });
-                    } catch (settingsErr) {
-                        console.warn('Firestore settings initialization note:', settingsErr);
-                    }
-                    if (!firestorePersistencePromise) {
-                        firestorePersistencePromise = Promise.resolve()
-                            .then(() => {
-                                if (typeof firestoreDb.enablePersistence !== 'function') {
-                                    throw new Error('Firestore persistence is not available in this SDK');
-                                }
-                                return firestoreDb.enablePersistence({ synchronizeTabs: true });
-                            })
-                            .catch((err) => {
-                                console.warn('Firestore persistent offline cache unavailable:', err);
-                            });
-                    }
-                    await firestorePersistencePromise;
+                    } catch (settingsErr) {}
                     updateFirebaseSyncUI('connected');
 
                     if (manualOfflineMode) {
@@ -18902,12 +19080,12 @@ function doGet(e) {
                 indicator.classList.toggle('inline-flex', isLoggedIn);
                 indicator.title = titleText;
             }
-            const iconColorClass = effStatus === 'unconfigured' ? 'text-slate-300/70' :
-                effStatus === 'syncing' ? 'text-amber-300 animate-pulse' :
-                isQueued ? 'text-orange-400' :
-                isOffline ? 'text-slate-300' :
-                effStatus === 'error' ? 'text-rose-400' :
-                'text-emerald-400';
+            const iconColorClass = effStatus === 'unconfigured' ? 'text-white/60' :
+                effStatus === 'syncing' ? 'text-amber-200 animate-pulse' :
+                isQueued ? 'text-orange-200' :
+                isOffline ? 'text-white/70' :
+                effStatus === 'error' ? 'text-rose-200' :
+                'text-white';
 
             if (iconEl) {
                 iconEl.classList.toggle('hidden', !isAdmin);
@@ -18915,7 +19093,7 @@ function doGet(e) {
             }
             if (curvedIconEl) {
                 curvedIconEl.classList.toggle('hidden', isAdmin);
-                const spinClass = effStatus === 'syncing' ? 'text-amber-300 animate-spin' : iconColorClass;
+                const spinClass = effStatus === 'syncing' ? 'text-amber-200 animate-spin' : iconColorClass;
                 curvedIconEl.setAttribute('class', `w-6 h-6 ${spinClass} transition-colors${isAdmin ? ' hidden' : ''}`);
             }
             if (badge) {
@@ -22775,6 +22953,20 @@ function doGet(e) {
 
                 const rows = Array.from(table.querySelectorAll('tbody tr[data-duty-roster-row]'));
                 const visibleColumns = [...rosterCols.visibleBuiltins, ...rosterCols.customColumns];
+                const rosterPrefs = readCustomTableViewPreferences();
+                const rosterHiddenKeys = new Set(Array.isArray(rosterPrefs[getCustomViewTableKey(table)]) ? rosterPrefs[getCustomViewTableKey(table)] : []);
+                const isRosterColumnHidden = column => {
+                    const label = String(column?.displayLabel || column?.label || '').replace(/\s+/g, ' ').trim();
+                    if (!label) return false;
+                    for (const key of rosterHiddenKeys) {
+                        if (String(key).startsWith(`${label}::`)) return true;
+                    }
+                    return false;
+                };
+                const isRosterCoreHidden = key => {
+                    const column = visibleColumns.find(col => col.key === key);
+                    return column ? isRosterColumnHidden(column) : false;
+                };
                 const headerCellIndex = key => {
                     const index = rosterCols.visibleBuiltins.findIndex(col => col.key === key);
                     return index < 0 ? -1 : index + 1;
@@ -22783,16 +22975,18 @@ function doGet(e) {
                 const coreKeys = new Set(['personId', 'rankAbbr', 'name', 'deptAbbr']);
                 const rowCards = rows.map((row, rowIndex) => {
                     const cells = Array.from(row.cells);
-                    const personIdHtml = getCellHtml(cells, headerCellIndex('personId'));
-                    const rankHtml = getCellHtml(cells, headerCellIndex('rankAbbr'));
-                    const nameHtml = getCellHtml(cells, headerCellIndex('name'));
-                    const deptHtml = getCellHtml(cells, headerCellIndex('deptAbbr'));
+                    const personIdHtml = isRosterCoreHidden('personId') ? '' : getCellHtml(cells, headerCellIndex('personId'));
+                    const rankHtml = isRosterCoreHidden('rankAbbr') ? '' : getCellHtml(cells, headerCellIndex('rankAbbr'));
+                    const nameHtml = isRosterCoreHidden('name') ? '' : getCellHtml(cells, headerCellIndex('name'));
+                    const deptHtml = isRosterCoreHidden('deptAbbr') ? '' : getCellHtml(cells, headerCellIndex('deptAbbr'));
                     const rowNumber = cells[0]?.textContent.trim() || toMyanmarNumerals(rowIndex + 1);
+                    const rosterSnHidden = Array.from(rosterHiddenKeys).some(key => String(key).startsWith('စဉ်::'));
                     const titleHtml = [rankHtml, nameHtml].filter(value => value && value !== '-').join(' ') || 'စာရင်းမရှိပါ';
                     const isEditingMobileRow = row.dataset.dutyRosterRow.endsWith(':draft') ||
                         (editingDutyRosterRow?.mode === safeMode && editingDutyRosterRow?.dutyIdx === Number(row.dataset.dutyRosterRow.split(':').pop()));
                     const fieldsHtml = visibleColumns.map((column, columnIndex) => {
                         if (coreKeys.has(column.key)) return '';
+                        if (isRosterColumnHidden(column)) return '';
                         const cellIndex = columnIndex + 1;
                         const fieldValueHtml = getCellHtml(cells, cellIndex);
                         return `<div class="flex items-start justify-between gap-2"><span class="font-semibold text-slate-500 dark:text-slate-300">${escapeHtml(column.displayLabel || column.label)}</span><div class="min-w-0 text-right" data-no-i18n="true">${fieldValueHtml}</div></div>`;
@@ -22803,20 +22997,22 @@ function doGet(e) {
                         <div data-duty-roster-mobile-row="${escapeHtml(row.dataset.dutyRosterRow || '')}" class="bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-2">
                             <div class="flex justify-between items-start gap-2">
                                 <div class="min-w-0">
-                                    <span class="text-xs font-bold text-blue-600 dark:text-blue-400" data-no-i18n="true">${personIdHtml}</span>
-                                    <h4 class="font-bold text-slate-900 dark:text-white text-sm" data-no-i18n="true">${titleHtml}</h4>
-                                    <p class="text-xs text-slate-500" data-no-i18n="true">${deptHtml}</p>
+                                    ${personIdHtml ? `<span class="text-xs font-bold text-blue-600 dark:text-blue-400" data-no-i18n="true">${personIdHtml}</span>` : ''}
+                                    ${(!isRosterCoreHidden('rankAbbr') || !isRosterCoreHidden('name')) ? `<h4 class="font-bold text-slate-900 dark:text-white text-sm" data-no-i18n="true">${titleHtml}</h4>` : ''}
+                                    ${deptHtml ? `<p class="text-xs text-slate-500" data-no-i18n="true">${deptHtml}</p>` : ''}
                                 </div>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${rowNumber}</span>
+                                ${rosterSnHidden ? '' : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${rowNumber}</span>`}
                             </div>
-                            <button type="button" onclick="toggleDutyRosterMobileDetails(this)" aria-expanded="${isEditingMobileRow}" class="w-full flex items-center justify-between gap-2 text-xs font-semibold text-blue-700 dark:text-blue-300 py-1">
-                                <span>အသေးစိတ်ကြည့်ရန်</span>
-                                <svg class="w-4 h-4 transition-transform ${isEditingMobileRow ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
-                            </button>
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <button type="button" onclick="toggleDutyRosterMobileDetails(this)" aria-expanded="${isEditingMobileRow}" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 dark:text-blue-300 py-1">
+                                    <span>အသေးစိတ်ကြည့်ရန်</span>
+                                    <svg class="w-4 h-4 transition-transform ${isEditingMobileRow ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                                </button>
+                                <div class="flex items-center gap-1.5 flex-shrink-0">${actionsHtml}</div>
+                            </div>
                             <div data-duty-roster-mobile-details class="${isEditingMobileRow ? '' : 'hidden'} text-xs space-y-1 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-700/50 p-2.5 rounded-lg border border-slate-100 dark:border-slate-600">
                                 ${fieldsHtml || '<div class="text-slate-400">အသေးစိတ်မရှိပါ</div>'}
                             </div>
-                            <div class="flex justify-end gap-1.5 pt-1">${actionsHtml}</div>
                         </div>
                     `;
                 }).join('');
@@ -30893,6 +31089,7 @@ function doGet(e) {
             // Default to Light Mode unless user explicitly chose Dark or System Mode
             const savedThemeMode = localStorage.getItem('DI_THEME_MODE') || 'light';
             applyThemeMode(savedThemeMode, false);
+            applyMobileViewMode(getMobileViewMode());
 
             if (window.matchMedia) {
                 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
@@ -30963,6 +31160,11 @@ function doGet(e) {
                 if (typeof positionOpenTabFilterPanels === 'function') positionOpenTabFilterPanels();
             }, { passive: true });
             document.addEventListener('keydown', event => {
+                if ((event.ctrlKey || event.metaKey) && String(event.key || '').toLowerCase() === 'k') {
+                    event.preventDefault();
+                    toggleGlobalSearch(true);
+                    return;
+                }
                 if (event.key === 'Escape') {
                     if (typeof closeMultiSelectPopover === 'function') closeMultiSelectPopover();
                     if (typeof closeAllTabFilterPanels === 'function') closeAllTabFilterPanels();
@@ -34312,15 +34514,6 @@ function doGet(e) {
             window.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
             document.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
             updateFloatingScrollButton();
-        }
-    </script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./service-worker.js').catch((error) => {
-                    console.error('Service Worker registration failed:', error);
-                });
-            });
         }
     </script>
 </body>
