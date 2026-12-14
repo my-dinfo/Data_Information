@@ -157,13 +157,24 @@
             will-change: transform;
             backface-visibility: hidden;
             transition: transform 150ms ease-out, box-shadow 180ms ease;
+            width: fit-content !important;
+            width: max-content !important;
+            min-width: 0 !important;
+            max-width: min(36rem, calc(100vw - 1.5rem)) !important;
+        }
+        html.light aside#slide-menu,
+        html.light aside#slide-menu > #slide-menu-header,
+        html.light aside#slide-menu > #slide-menu-scroll,
+        html.light aside#slide-menu > #slide-menu-bottom {
+            background-color: #FFFFFF !important;
         }
         @media (min-width: 768px) {
             aside#slide-menu {
                 visibility: visible !important;
                 transform: translateX(0) !important;
+                width: fit-content !important;
                 width: max-content !important;
-                min-width: 18rem !important;
+                min-width: 0 !important;
                 max-width: min(36rem, calc(100vw - 2rem)) !important;
                 box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.35) !important;
             }
@@ -524,9 +535,6 @@
             scrollbar-width: none;
         }
         /* Sidebar menu scrollbar: hidden at rest, shown only while scrolling up/down */
-        #slide-menu-scroll {
-            scrollbar-gutter: stable;
-        }
         #slide-menu-scroll:not(.is-scrolling) {
             -ms-overflow-style: none;
             scrollbar-width: none;
@@ -1108,10 +1116,10 @@
             color: #FFFFFF !important;
         }
         html.dark aside .nav-btn.bg-blue-600 {
-            background-color: #1D676A !important;
+            background-color: #1d4ed8 !important;
             color: #FFFFFF !important;
             border-left: none !important;
-            box-shadow: 0 2px 6px rgba(29, 103, 106, 0.35) !important;
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35) !important;
         }
         header #page-header-title,
         header #page-header-icon,
@@ -2183,7 +2191,7 @@
         }
         aside#slide-menu .nav-btn.is-active,
         aside#slide-menu .nav-btn[data-nav-parent-active="true"] {
-            background: #1D676A !important;
+            background: #1d4ed8 !important;
             color: #ffffff !important;
         }
         aside#slide-menu .nav-btn:not(.is-active):not([data-nav-parent-active="true"]):hover {
@@ -2194,11 +2202,45 @@
         }
         html.dark aside#slide-menu .nav-btn.is-active,
         html.dark aside#slide-menu .nav-btn[data-nav-parent-active="true"] {
-            background: #1D676A !important;
+            background: #1d4ed8 !important;
             color: #ffffff !important;
         }
         html.dark aside#slide-menu .nav-btn:not(.is-active):not([data-nav-parent-active="true"]):hover {
             background: rgba(255, 255, 255, 0.08) !important;
+        }
+        #global-search-modal #global-search-modal-input {
+            font-size: 13px !important;
+            line-height: 1.5 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+        #global-search-modal #global-search-modal-input::placeholder {
+            font-size: 12px !important;
+            color: #64748b !important;
+        }
+        html.dark #global-search-modal #global-search-modal-input::placeholder {
+            color: #94a3b8 !important;
+        }
+        #global-search-modal [data-search-result-item] {
+            border: 1px solid transparent;
+        }
+        #global-search-modal [data-search-result-item][data-search-active="true"] {
+            background-color: #eff6ff !important;
+            border-color: #93c5fd !important;
+        }
+        html.dark #global-search-modal [data-search-result-item][data-search-active="true"] {
+            background-color: rgba(29, 78, 216, 0.28) !important;
+            border-color: #3b82f6 !important;
+        }
+        #global-search-modal .gs-result-title {
+            font-size: 12px !important;
+        }
+        #global-search-modal .gs-result-sub,
+        #global-search-modal .gs-result-badge,
+        #global-search-modal .gs-summary-bar,
+        #global-search-modal .gs-modal-footer {
+            font-size: 10.5px !important;
         }
     </style>
 </head>
@@ -2333,9 +2375,9 @@
     <div id="slide-menu-backdrop" onclick="toggleSlideMenu(false)" class="fixed inset-0 bg-slate-900/50 z-40 transition-opacity duration-150 ease-out opacity-0 pointer-events-none invisible"></div>
 
     <!-- SLIDE NAVIGATION MENU (Drawer) -->
-    <aside id="slide-menu" class="fixed top-0 bottom-0 left-0 w-72 max-w-[85vw] h-full bg-slate-100 dark:bg-slate-800 border-r border-slate-300 dark:border-slate-700 shadow-lg z-50 transform -translate-x-full flex flex-col overflow-hidden invisible">
+    <aside id="slide-menu" class="fixed top-0 bottom-0 left-0 w-max max-w-[calc(100vw-1.5rem)] h-full bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 shadow-lg z-50 transform -translate-x-full flex flex-col overflow-hidden invisible">
         <!-- Brand & Close Header -->
-        <div id="slide-menu-header" class="p-3 bg-slate-300 dark:bg-slate-950 border-b border-slate-400/70 dark:border-slate-700 flex items-center justify-between gap-2 flex-shrink-0">
+        <div id="slide-menu-header" class="p-3 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 flex-shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
                 <img src="di-logo.png" alt="Data Information" style="border-radius: 0px;" class="w-8 h-8 rounded-none object-cover shadow flex-shrink-0">
                 <div id="slide-menu-brand-text" class="truncate">
@@ -2361,7 +2403,7 @@
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
                     </svg>
-                    <span data-menu-title-key="namelists" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">အမည်စာရင်းများ</span>
+                    <span data-menu-title-key="namelists" class="font-normal whitespace-nowrap text-left leading-relaxed py-0.5">အမည်စာရင်းများ</span>
                 </button>
                 <button id="nav-absent" onclick="switchTab('absent')" title="တန်းစီအင်အားစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -2370,12 +2412,12 @@
                     <span data-menu-title-key="absent" class="font-normal">တန်းစီအင်အားစာရင်း</span>
                 </button>
                 <div data-nav-group="duty" class="flex flex-col gap-1">
-                    <button type="button" id="nav-duty" onclick="switchTab('duty')" title="လုံခြုံရေးတာဝန်အမည်စာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
-                        <span class="flex items-center gap-2 min-w-0 flex-1">
+                    <button type="button" id="nav-duty" onclick="switchTab('duty')" title="လုံခြုံရေးတာဝန်အမည်စာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
+                        <span class="flex items-center gap-2">
                             <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
                             </svg>
-                            <span data-menu-title-key="duty" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">လုံခြုံရေးတာဝန်အမည်စာရင်း</span>
+                            <span data-menu-title-key="duty" class="font-normal whitespace-nowrap text-left leading-relaxed py-0.5">လုံခြုံရေးတာဝန်အမည်စာရင်း</span>
                         </span>
                     </button>
                 </div>
@@ -2401,12 +2443,12 @@
                     <span data-menu-title-key="prod-businesses" class="font-normal">လုပ်ငန်းခွဲများစာရင်း</span>
                 </button>
                 <div data-nav-group="buildings" class="flex flex-col gap-1">
-                    <button type="button" id="nav-buildings" onclick="switchTab('quarters')" title="အဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition">
-                        <span class="flex items-center gap-2 min-w-0 flex-1">
+                    <button type="button" id="nav-buildings" onclick="switchTab('quarters')" title="အဆောက်အဦစာရင်း" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2.5 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
+                        <span class="flex items-center gap-2">
                             <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819"/>
                             </svg>
-                            <span data-menu-title-key="buildings" class="font-normal whitespace-normal text-left leading-relaxed py-0.5">အဆောက်အဦစာရင်း</span>
+                            <span data-menu-title-key="buildings" class="font-normal whitespace-nowrap text-left leading-relaxed py-0.5">အဆောက်အဦစာရင်း</span>
                         </span>
                     </button>
                 </div>
@@ -2427,7 +2469,7 @@
         </div>
 
         <!-- Bottom Admin Menu, Settings & User Profile/Logout -->
-        <div id="slide-menu-bottom" class="p-2.5 border-t border-slate-300 dark:border-slate-700 flex flex-col gap-1 flex-shrink-0 bg-slate-200/50 dark:bg-slate-900/50">
+        <div id="slide-menu-bottom" class="p-2.5 border-t border-slate-200 dark:border-slate-700 flex flex-col gap-1 flex-shrink-0 bg-white dark:bg-slate-900/50">
             <button id="nav-civilian-master" onclick="switchTab('civilian-master')" title="Name List Master" class="nav-btn flex items-center justify-start gap-2 px-3.5 py-2 rounded-xl text-xs font-normal text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 whitespace-nowrap transition">
                 <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 7h6m-6 4h4"/>
@@ -2449,7 +2491,7 @@
             </button>
 
             <!-- User Name (Name only) & LogOut Button at Bottom of Menu -->
-            <div id="sidebar-user-profile" class="mt-1.5 pt-2 border-t border-slate-300/80 dark:border-slate-700 flex items-center justify-between gap-2 bg-white/80 dark:bg-slate-800/90 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div id="sidebar-user-profile" class="mt-1.5 pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 bg-white dark:bg-slate-800/90 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700">
                 <span id="sidebar-user-name" class="font-bold text-slate-900 dark:text-white truncate">Guest</span>
                 <button id="sidebar-logout-btn" type="button" onclick="toggleSlideMenu(false); handleUserLogout()" title="LogOut" class="inline-flex items-center gap-1 px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-bold transition whitespace-nowrap flex-shrink-0">
                     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
@@ -2460,7 +2502,7 @@
     </aside>
 
     <!-- DESKTOP COLLAPSED ICON RAIL SPACER -->
-    <div id="sidebar-rail-spacer" class="hidden md:block w-72 flex-shrink-0 pointer-events-none" aria-hidden="true"></div>
+    <div id="sidebar-rail-spacer" class="hidden md:block w-auto flex-shrink-0 pointer-events-none" aria-hidden="true"></div>
 
     <!-- MAIN CONTENT SHELL -->
     <div class="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
@@ -5666,6 +5708,49 @@ var db = admin.firestore();</pre>
         </button>
     </nav>
 
+    <!-- GLOBAL SEARCH POPUP MODAL (Shortcut: Ctrl + K or /) -->
+    <div id="global-search-modal"
+         class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-start justify-center p-3 sm:p-4 pt-12 sm:pt-20"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="global-search-modal-title"
+         onclick="if (event.target === this) closeGlobalSearchModal()">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-xl rounded-[5px] border border-slate-200 dark:border-slate-700 overflow-hidden modal-animate flex flex-col max-h-[80vh]">
+            <div class="px-3.5 py-2.5 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path stroke-linecap="round" d="m20 20-4-4"></path>
+                </svg>
+                <h3 id="global-search-modal-title" class="sr-only">Global Search</h3>
+                <input id="global-search-modal-input"
+                       type="text"
+                       autocomplete="off"
+                       oninput="syncAndRenderGlobalSearchModal()"
+                       onkeyup="syncAndRenderGlobalSearchModal()"
+                       onkeydown="handleGlobalSearchModalKeydown(event)"
+                       placeholder="စာရင်းအားလုံးတွင် ရှာဖွေရန်..."
+                       class="flex-1 min-w-0 bg-transparent text-slate-900 dark:text-white outline-none border-0 shadow-none p-0">
+                <button type="button"
+                        id="global-search-modal-clear-btn"
+                        onclick="clearGlobalSearchModalInput()"
+                        class="hidden w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-bold items-center justify-center transition cursor-pointer flex-shrink-0"
+                        title="ရှာဖွေစာသား ဖျက်ရန်"
+                        aria-label="Clear search">✕</button>
+                <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold flex-shrink-0">Esc</kbd>
+                <button type="button"
+                        onclick="closeGlobalSearchModal()"
+                        class="px-2 py-1 rounded text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold transition cursor-pointer flex-shrink-0"
+                        title="ပိတ်မည်"
+                        aria-label="ပိတ်မည်">✕</button>
+            </div>
+            <div id="global-search-modal-results" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
+            <div class="gs-modal-footer px-3.5 py-2 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex flex-wrap items-center justify-between gap-2 text-slate-500 dark:text-slate-400">
+                <span>Global Search · စာရင်းအားလုံးကို ရှာဖွေနိုင်သည်</span>
+                <span class="hidden sm:inline">Ctrl + K / "/" · ↑↓ ရွေး · Enter ဖွင့် · Esc ပိတ်</span>
+            </div>
+        </div>
+    </div>
+
     <!-- RECORD DETAIL CENTERED POPUP MODAL (အတန်းနှိပ်လျှင် မျက်နှာပြင်အလယ်တွင်ပေါ်မည့် Detail Modal) -->
     <div id="personnel-modal" onclick="if(event.target === this) closePersonnelModal()" class="fixed inset-0 bg-slate-950/55 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-100 dark:border-slate-700 overflow-hidden max-h-[90vh] flex flex-col modal-animate">
@@ -8184,22 +8269,14 @@ var db = admin.firestore();</pre>
             return out;
         }
 
-        function renderGlobalSearchResults() {
-            const input = document.getElementById('global-search-input');
-            const resultsEl = document.getElementById('global-search-results');
-            const popover = document.getElementById('global-search-popover');
-            if (!input || !resultsEl) return;
+        let globalSearchModalActiveIdx = -1;
 
-            const rawQuery = input.value.trim();
-            const query = normalizeMyanmarDigitsToAscii(rawQuery).toLocaleLowerCase();
-            resultsEl.replaceChildren();
-            if (!query) {
-                clearLiveSearchDomHighlights();
-                if (popover) popover.classList.add('hidden');
-                return;
-            }
-            if (popover) popover.classList.remove('hidden');
+        function collectGlobalSearchMatches(rawQuery) {
+            const trimmed = String(rawQuery || '').trim();
+            const query = normalizeMyanmarDigitsToAscii(trimmed).toLocaleLowerCase();
+            if (!query) return { query: '', rawLower: '', matches: [] };
 
+            const rawLower = trimmed.toLocaleLowerCase();
             const matches = [];
             const ignoredKeys = new Set(['photo', 'password', 'passwordHash', 'serviceAccountCredential']);
             getGlobalSearchCollections().forEach(collection => {
@@ -8211,38 +8288,97 @@ var db = admin.firestore();</pre>
                     });
                     const rawText = tokens.join(' ').toLocaleLowerCase();
                     const normText = normalizeMyanmarDigitsToAscii(rawText);
-                    if (!normText.includes(query) && !rawText.includes(rawQuery.toLocaleLowerCase())) return;
+                    if (!normText.includes(query) && !rawText.includes(rawLower)) return;
                     matches.push({ ...collection, record });
                 });
             });
+            return { query, rawLower, matches };
+        }
+
+        function setGlobalSearchModalActiveIndex(nextIndex) {
+            const resultsEl = document.getElementById('global-search-modal-results');
+            if (!resultsEl) return;
+            const items = Array.from(resultsEl.querySelectorAll('[data-search-result-item]'));
+            if (!items.length) {
+                globalSearchModalActiveIdx = -1;
+                return;
+            }
+            const bounded = ((nextIndex % items.length) + items.length) % items.length;
+            globalSearchModalActiveIdx = bounded;
+            items.forEach((item, idx) => {
+                const isActive = idx === bounded;
+                item.setAttribute('data-search-active', isActive ? 'true' : 'false');
+                if (isActive) {
+                    item.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
+
+        function renderGlobalSearchMatchList(resultsEl, rawQuery, options = {}) {
+            if (!resultsEl) return;
+            const isModal = Boolean(options.isModal);
+            const { query, matches } = collectGlobalSearchMatches(rawQuery);
+            resultsEl.replaceChildren();
+            if (isModal) globalSearchModalActiveIdx = -1;
+
+            if (!query) {
+                if (!isModal) return;
+                const intro = document.createElement('div');
+                intro.className = 'px-3 py-4 text-center space-y-2';
+                const hint = document.createElement('div');
+                hint.className = 'gs-result-title font-semibold text-slate-700 dark:text-slate-200';
+                hint.textContent = 'စာရင်းအားလုံးတွင် အမည်၊ ရာထူး၊ နံပါတ် စသည်ဖြင့် ရိုက်ထည့်ရှာဖွေပါ';
+                const chips = document.createElement('div');
+                chips.className = 'flex flex-wrap justify-center gap-1.5 pt-1';
+                getGlobalSearchCollections().forEach(col => {
+                    const count = Array.isArray(col.records) ? col.records.length : 0;
+                    const chip = document.createElement('span');
+                    chip.className = 'gs-result-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600';
+                    chip.textContent = `${col.label} (${toMyanmarNumerals(count)})`;
+                    chips.appendChild(chip);
+                });
+                intro.append(hint, chips);
+                resultsEl.appendChild(intro);
+                return;
+            }
 
             const summaryBar = document.createElement('div');
-            summaryBar.className = 'px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between';
+            summaryBar.className = 'gs-summary-bar px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:text-slate-300 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between';
             summaryBar.textContent = `တွေ့ရှိမှု - ${toMyanmarNumerals(matches.length)} ခု`;
             resultsEl.appendChild(summaryBar);
 
             if (!matches.length) {
                 const emptyMsg = document.createElement('div');
-                emptyMsg.className = 'px-3 py-2 text-xs text-slate-500 dark:text-slate-400';
+                emptyMsg.className = 'gs-result-title px-3 py-3 text-xs text-slate-500 dark:text-slate-400 text-center';
                 emptyMsg.textContent = 'ကိုက်ညီသော စာရင်းမတွေ့ပါ။';
                 resultsEl.appendChild(emptyMsg);
                 return;
             }
 
-            matches.slice(0, 60).forEach(match => {
+            matches.slice(0, 60).forEach((match, idx) => {
                 const record = match.record;
                 const resultButton = document.createElement('button');
                 resultButton.type = 'button';
+                resultButton.setAttribute('data-search-result-item', 'true');
                 resultButton.className = 'w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition';
+                const topRow = document.createElement('span');
+                topRow.className = 'flex items-center justify-between gap-2';
                 const title = document.createElement('span');
-                title.className = 'block font-semibold text-slate-900 dark:text-white';
+                title.className = 'gs-result-title block font-semibold text-slate-900 dark:text-white truncate';
                 const firstCustomVal = match.type === 'custom-table'
                     ? Object.values(record || {}).find(v => v !== null && v !== undefined && String(v).trim() !== '')
                     : '';
                 const titleStr = String(record.title || record.memberName || record.name || record.headName || record.weaponType || record.nomenclature || record.username || record.id || firstCustomVal || 'စာရင်း');
                 title.textContent = titleStr;
+                topRow.appendChild(title);
+                if (isModal) {
+                    const badge = document.createElement('span');
+                    badge.className = 'gs-result-badge px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-semibold flex-shrink-0';
+                    badge.textContent = match.label;
+                    topRow.appendChild(badge);
+                }
                 const subtitle = document.createElement('span');
-                subtitle.className = 'block text-slate-500 dark:text-slate-400';
+                subtitle.className = 'gs-result-sub block text-slate-500 dark:text-slate-400 truncate';
                 const detail = match.type === 'announcement'
                     ? formatAnnouncementTimestamp(record.createdAt)
                     : String(record.id || record.code || record.username || record.financialYears || (match.type === 'custom-table' ? 'Custom Table' : ''));
@@ -8253,10 +8389,133 @@ var db = admin.firestore();</pre>
                     if (matchedToken) subStr += ` · ${matchedToken}`;
                 }
                 subtitle.textContent = subStr;
-                resultButton.append(title, subtitle);
+                resultButton.append(topRow, subtitle);
+                if (isModal) {
+                    resultButton.addEventListener('mouseenter', () => setGlobalSearchModalActiveIndex(idx));
+                }
                 resultButton.addEventListener('click', () => openGlobalSearchMatch(match));
                 resultsEl.appendChild(resultButton);
             });
+            if (isModal) {
+                setGlobalSearchModalActiveIndex(0);
+            }
+        }
+
+        function renderGlobalSearchResults() {
+            const input = document.getElementById('global-search-input');
+            const resultsEl = document.getElementById('global-search-results');
+            const popover = document.getElementById('global-search-popover');
+            if (!input || !resultsEl) return;
+
+            const rawQuery = input.value.trim();
+            if (!rawQuery) {
+                resultsEl.replaceChildren();
+                clearLiveSearchDomHighlights();
+                if (popover) popover.classList.add('hidden');
+                return;
+            }
+            if (popover) popover.classList.remove('hidden');
+            renderGlobalSearchMatchList(resultsEl, rawQuery, { isModal: false });
+        }
+
+        function updateGlobalSearchModalClearBtn() {
+            const modalInput = document.getElementById('global-search-modal-input');
+            const clearBtn = document.getElementById('global-search-modal-clear-btn');
+            if (!modalInput || !clearBtn) return;
+            const hasValue = modalInput.value.length > 0;
+            clearBtn.classList.toggle('hidden', !hasValue);
+            clearBtn.classList.toggle('inline-flex', hasValue);
+        }
+
+        function syncAndRenderGlobalSearchModal() {
+            const modalInput = document.getElementById('global-search-modal-input');
+            const inlineInput = document.getElementById('global-search-input');
+            const resultsEl = document.getElementById('global-search-modal-results');
+            if (!modalInput || !resultsEl) return;
+            if (inlineInput && inlineInput.value !== modalInput.value) {
+                inlineInput.value = modalInput.value;
+            }
+            updateGlobalSearchModalClearBtn();
+            renderGlobalSearchMatchList(resultsEl, modalInput.value, { isModal: true });
+        }
+
+        function clearGlobalSearchModalInput() {
+            const modalInput = document.getElementById('global-search-modal-input');
+            const inlineInput = document.getElementById('global-search-input');
+            if (modalInput) {
+                modalInput.value = '';
+                modalInput.focus();
+            }
+            if (inlineInput) inlineInput.value = '';
+            clearLiveSearchDomHighlights();
+            syncAndRenderGlobalSearchModal();
+        }
+
+        function openGlobalSearchModal(toggleIfOpen = false) {
+            const authScreen = document.getElementById('auth-gateway-screen');
+            if (authScreen && !authScreen.classList.contains('hidden')) return;
+            const modal = document.getElementById('global-search-modal');
+            const modalInput = document.getElementById('global-search-modal-input');
+            const inlineInput = document.getElementById('global-search-input');
+            const popover = document.getElementById('global-search-popover');
+            if (!modal || !modalInput) return;
+
+            if (toggleIfOpen && !modal.classList.contains('hidden')) {
+                closeGlobalSearchModal(false);
+                return;
+            }
+            if (popover) popover.classList.add('hidden');
+            if (inlineInput && inlineInput.value.trim() && !modalInput.value.trim()) {
+                modalInput.value = inlineInput.value;
+            }
+            modal.classList.remove('hidden');
+            syncAndRenderGlobalSearchModal();
+            requestAnimationFrame(() => {
+                modalInput.focus();
+                modalInput.select();
+            });
+        }
+
+        function closeGlobalSearchModal(clearInputOnClose = false) {
+            const modal = document.getElementById('global-search-modal');
+            const modalInput = document.getElementById('global-search-modal-input');
+            const inlineInput = document.getElementById('global-search-input');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            globalSearchModalActiveIdx = -1;
+            if (clearInputOnClose) {
+                if (modalInput) modalInput.value = '';
+                if (inlineInput) inlineInput.value = '';
+                updateGlobalSearchModalClearBtn();
+                const modalResults = document.getElementById('global-search-modal-results');
+                if (modalResults) modalResults.replaceChildren();
+            }
+        }
+
+        function handleGlobalSearchModalKeydown(event) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
+                closeGlobalSearchModal(false);
+                return;
+            }
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                setGlobalSearchModalActiveIndex(globalSearchModalActiveIdx + 1);
+                return;
+            }
+            if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                setGlobalSearchModalActiveIndex(globalSearchModalActiveIdx - 1);
+                return;
+            }
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const resultsEl = document.getElementById('global-search-modal-results');
+                const activeBtn = resultsEl?.querySelector('[data-search-result-item][data-search-active="true"]')
+                    || resultsEl?.querySelector('[data-search-result-item]');
+                activeBtn?.click();
+            }
         }
 
         function openGlobalSearchMatch(match) {
@@ -8380,6 +8639,7 @@ var db = admin.firestore();</pre>
 
             scrollToHighlightedSearchTarget();
             toggleGlobalSearch(false, true);
+            closeGlobalSearchModal(true);
         }
 
         function handleGlobalSearchKeydown(event) {
@@ -14818,7 +15078,8 @@ var db = admin.firestore();</pre>
                 'user-entry-modal': () => typeof closeUserFormModal === 'function' ? closeUserFormModal() : top.classList.add('hidden'),
                 'custom-table-row-modal': () => typeof closeCustomTableRowModal === 'function' ? closeCustomTableRowModal() : top.classList.add('hidden'),
                 'column-config-modal': () => typeof closeColumnConfigModal === 'function' ? closeColumnConfigModal() : top.classList.add('hidden'),
-                'profile-photo-modal': () => typeof closeProfilePhotoModal === 'function' ? closeProfilePhotoModal() : top.classList.add('hidden')
+                'profile-photo-modal': () => typeof closeProfilePhotoModal === 'function' ? closeProfilePhotoModal() : top.classList.add('hidden'),
+                'global-search-modal': () => typeof closeGlobalSearchModal === 'function' ? closeGlobalSearchModal(false) : top.classList.add('hidden')
             };
             const fn = closeMap[top.id];
             if (typeof fn === 'function') {
@@ -31162,7 +31423,19 @@ function doGet(e) {
             document.addEventListener('keydown', event => {
                 if ((event.ctrlKey || event.metaKey) && String(event.key || '').toLowerCase() === 'k') {
                     event.preventDefault();
-                    toggleGlobalSearch(true);
+                    openGlobalSearchModal(true);
+                    return;
+                }
+                if (
+                    event.key === '/' &&
+                    !event.ctrlKey &&
+                    !event.metaKey &&
+                    !event.altKey &&
+                    !(event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]')) &&
+                    !openModalStack.some(m => document.body.contains(m) && !m.classList.contains('hidden'))
+                ) {
+                    event.preventDefault();
+                    openGlobalSearchModal(false);
                     return;
                 }
                 if (event.key === 'Escape') {
@@ -34245,276 +34518,3 @@ function doGet(e) {
         function renderVehicles() {
             ensureVehiclesStructure();
             const thead = document.getElementById('vehicles-thead');
-            const tbody = document.getElementById('vehicles-tbody');
-            const tfoot = document.getElementById('vehicles-tfoot');
-            const mobileContainer = document.getElementById('vehicles-mobile-cards');
-            if (!tbody || !tfoot) return;
-
-            const vehCols = getEffectiveModuleColumns('vehicles');
-            const totalColSpan = 1 + vehCols.visibleBuiltins.length + vehCols.customColumns.length + 1;
-
-            if (thead) {
-                const builtinThs = vehCols.visibleBuiltins.map(col => {
-                    if (col.key === 'vehicleName') {
-                        return `<th id="veh-th-name" class="p-2.5 sticky left-12 bg-slate-100 dark:bg-slate-700 z-20">${escapeHtml(col.displayLabel)}</th>`;
-                    }
-                    const alignCls = col.align === 'right' ? 'text-right' : (col.align === 'center' ? 'text-center' : '');
-                    return `<th class="p-2.5 ${alignCls}">${escapeHtml(col.displayLabel)}</th>`;
-                }).join('');
-                const customThs = vehCols.customColumns.map(col => (
-                    `<th class="p-2.5 text-blue-700 dark:text-blue-300">${escapeHtml(col.label)}</th>`
-                )).join('');
-                thead.innerHTML = `<tr><th id="veh-th-sr" class="p-2.5 text-center sticky left-0 bg-slate-100 dark:bg-slate-700 z-20">${escapeHtml(localizeDisplayText('စဉ်'))}</th>${builtinThs}${customThs}<th class="role-write-action p-2.5 text-center"></th></tr>`;
-            }
-
-            const filtered = getFilteredVehicles();
-            if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="${totalColSpan}" class="text-center py-8 text-slate-400">ယာဉ်အခြေပြဇယား မရှိသေးပါ</td></tr>`;
-                tfoot.innerHTML = '';
-                if (mobileContainer) {
-                    mobileContainer.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-800 rounded-xl p-6 text-center text-slate-400 border border-slate-200 dark:border-slate-700">ယာဉ်အခြေပြဇယား မရှိသေးပါ</div>`;
-                }
-                updateVehiclesSummaryBoxes(filtered);
-                renderPaginationControls('vehicles-pagination-bar', 'vehicles', 1, 0, 'မျိုး', 0);
-                return;
-            }
-
-            const { paginated: paginatedVeh, currentPage: vehCurrentPage, startIdx: vehStartIdx, pageSize: vehPageSize } = paginateTableItems(filtered, 'vehicles', 0);
-            const groups = getGroupedVehicles(paginatedVeh);
-            let serial = vehStartIdx;
-            let bodyHtml = '';
-            let mobileHtml = '';
-
-            groups.forEach(grp => {
-                const safeGrp = escapeHtml(grp.title);
-                bodyHtml += `
-                    <tr class="bg-slate-100/90 dark:bg-slate-700/70">
-                        <td colspan="${totalColSpan}" class="p-2.5 text-xs text-slate-900 dark:text-white font-bold">${safeGrp}</td>
-                    </tr>
-                `;
-
-                grp.items.forEach(item => {
-                    serial += 1;
-                    const safeId = escapeHtml(item.id);
-                    const isHl = typeof isSearchHighlightedRecord === 'function' && isSearchHighlightedRecord('vehicles', item);
-                    const rowHighlightClass = isHl ? 'search-row-highlight' : 'hover:bg-blue-50/70 dark:hover:bg-slate-700/60';
-                    const stickyBgClass = isHl ? 'bg-amber-100 dark:bg-amber-900/40' : 'bg-white dark:bg-slate-800';
-                    const ohVal = calcVehicleOnHand(item);
-                    const balVal = calcVehicleBalance(item);
-
-                    const builtinTds = vehCols.visibleBuiltins.map(col => {
-                        if (col.key === 'vehicleName') {
-                            return `<td class="p-2.5 font-bold text-slate-900 dark:text-white sticky left-12 ${stickyBgClass} z-10 veh-name-cell" data-no-i18n="true">${escapeHtml(item.vehicleName || '-')}</td>`;
-                        }
-                        if (col.key === 'unit') {
-                            return `<td class="p-2.5 text-center font-semibold text-slate-600 dark:text-slate-300" data-no-i18n="true">${escapeHtml(String(item.unit || '').trim() || '-')}</td>`;
-                        }
-                        if (col.key === 'remark') {
-                            return `<td class="p-2.5 text-slate-600 dark:text-slate-400" data-no-i18n="true">${escapeHtml(formatTableTextNum(item.remark, '-'))}</td>`;
-                        }
-                        if (col.key === 'authorized') {
-                            return `<td class="p-2.5 text-right font-semibold text-blue-700 dark:text-blue-300" data-no-i18n="true">${formatRecordCellNum(item, 'authorized', Number(item.authorized) || 0, '_')}</td>`;
-                        }
-                        if (col.key === 'onHand') {
-                            return `<td class="p-2.5 text-right font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-900/10" data-no-i18n="true">${formatRecordCellNum(item, 'onHand', ohVal, '_')}</td>`;
-                        }
-                        if (col.key === 'balance') {
-                            return `<td class="p-2.5 text-right font-bold text-rose-700 dark:text-rose-300 bg-rose-50/40 dark:bg-rose-900/10" data-no-i18n="true">${formatRecordCellNum(item, 'balance', balVal, '_')}</td>`;
-                        }
-                        return `<td class="p-2.5 text-right" data-no-i18n="true">${formatRecordCellNum(item, col.key, Number(item[col.key]) || 0, '_')}</td>`;
-                    }).join('');
-
-                    const customTds = vehCols.customColumns.map(col => {
-                        const cVal = (item.customFields && item.customFields[col.key] !== undefined) ? String(item.customFields[col.key]).trim() : '';
-                        return `<td class="p-2.5" data-no-i18n="true">${escapeHtml(formatTableTextNum(cVal, '-'))}</td>`;
-                    }).join('');
-
-                    bodyHtml += `
-                        <tr onclick="openVehicleDetailDrawer('${safeId}')" ${isHl ? 'data-search-highlighted="true"' : ''} class="${rowHighlightClass} transition text-slate-800 dark:text-slate-200 cursor-pointer">
-                            <td class="p-2.5 text-center font-bold sticky left-0 ${stickyBgClass} z-10">${toMyanmarNumerals(serial)}</td>
-                            ${builtinTds}
-                            ${customTds}
-                            <td class="role-write-action p-2.5 text-center space-x-1" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openVehicleModal('${safeId}')" class="role-write-action p-1.5 bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg font-bold transition" title="ပြင်ဆင်မည်">✏️</button>
-                                <button type="button" onclick="deleteVehicleRow('${safeId}')" class="role-write-action p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-700 rounded-lg transition" title="ဖျက်မည်">🗑️</button>
-                            </td>
-                        </tr>
-                    `;
-
-                    mobileHtml += `
-                        <div onclick="openVehicleDetailDrawer('${safeId}')" ${isHl ? 'data-search-highlighted="true"' : ''} class="bg-white dark:bg-slate-800 p-3.5 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-2.5 cursor-pointer${isHl ? ' search-row-highlight' : ''}">
-                            <div class="flex justify-between items-start gap-2">
-                                <div>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">${toMyanmarNumerals(serial)} &bull; ${escapeHtml(grp.title)}</span>
-                                    <div class="font-bold text-slate-900 dark:text-white text-sm mt-1"><span data-no-i18n="true">${escapeHtml(item.vehicleName || '-')}</span> <span class="text-slate-400 font-normal text-xs" data-no-i18n="true">(${escapeHtml(item.unit || 'စီး')})</span></div>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-3 gap-1.5 text-[11px] bg-slate-50 dark:bg-slate-700/50 p-2 rounded-lg text-center">
-                                <div><span class="block text-slate-400 text-[10px]">ဖွဲ့စည်း</span><strong class="text-blue-700 dark:text-blue-300" data-no-i18n="true">${formatRecordCellNum(item, 'authorized', item.authorized, '0')}</strong></div>
-                                <div><span class="block text-slate-400 text-[10px]">ရရှိ</span><strong class="text-emerald-700 dark:text-emerald-300" data-no-i18n="true">${formatRecordCellNum(item, 'onHand', ohVal, '0')}</strong></div>
-                                <div><span class="block text-slate-400 text-[10px]">ရရန်ကျန်</span><strong class="text-rose-700 dark:text-rose-300" data-no-i18n="true">${formatRecordCellNum(item, 'balance', balVal, '0')}</strong></div>
-                            </div>
-                            <div class="grid grid-cols-4 gap-1 text-[10px] text-center text-slate-500 dark:text-slate-400">
-                                <div>(၁): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade1', item.grade1, '0')}</strong></div>
-                                <div>(၂): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade2', item.grade2, '0')}</strong></div>
-                                <div>(၃): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade3', item.grade3, '0')}</strong></div>
-                                <div>(၄): <strong data-no-i18n="true">${formatRecordCellNum(item, 'grade4', item.grade4, '0')}</strong></div>
-                            </div>
-                            ${item.remark ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">မှတ်ချက်: <span data-no-i18n="true">${escapeHtml(item.remark)}</span></div>` : ''}
-                            <div class="role-write-action flex justify-end gap-1.5 pt-1 border-t dark:border-slate-700" onclick="event.stopPropagation()">
-                                <button type="button" onclick="openVehicleModal('${safeId}')" class="p-1.5 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg font-bold transition" title="ပြင်ဆင်မည်" aria-label="ပြင်ဆင်မည်">✏️</button>
-                                <button type="button" onclick="deleteVehicleRow('${safeId}')" class="p-1.5 bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded-lg font-bold transition" title="ဖျက်မည်" aria-label="ဖျက်မည်">🗑️</button>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                const grpTotals = calcVehiclesTotals(grp.items);
-                const grpCells = buildVehiclesTotalCellsHtml(vehCols, grpTotals, { groupName: grp.title, script: getCollectionPreferredScript(grp.items) });
-                bodyHtml += `<tr class="bg-slate-100/90 dark:bg-slate-700/60 border-t border-b border-slate-200 dark:border-slate-600"><td class="p-2.5"></td>${grpCells.builtinTds}${grpCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
-            });
-
-            tbody.innerHTML = bodyHtml;
-            if (mobileContainer) mobileContainer.innerHTML = mobileHtml;
-
-            if (typeof requestAnimationFrame === 'function') {
-                requestAnimationFrame(() => {
-                    const srTh = document.getElementById('veh-th-sr');
-                    const nameTh = document.getElementById('veh-th-name');
-                    if (srTh && nameTh) {
-                        const cbTh = srTh.parentElement?.querySelector('th[data-row-cb-header="true"]');
-                        const photoTh = srTh.parentElement?.querySelector('th[data-row-photo-header="true"]');
-                        const leftOffset = (cbTh ? cbTh.offsetWidth : 0) + (photoTh ? photoTh.offsetWidth : 0) + srTh.offsetWidth;
-                        nameTh.style.left = `${leftOffset}px`;
-                        document.querySelectorAll('.veh-name-cell').forEach(cell => {
-                            cell.style.left = `${leftOffset}px`;
-                        });
-                    }
-                });
-            }
-
-            const grandTotals = calcVehiclesTotals(filtered);
-            const tfootCells = buildVehiclesTotalCellsHtml(vehCols, grandTotals, { isFoot: true, script: getCollectionPreferredScript(filtered) });
-            tfoot.innerHTML = `<tr><td class="p-2.5"></td>${tfootCells.builtinTds}${tfootCells.customTds}<td class="role-write-action p-2.5"></td></tr>`;
-            updateVehiclesSummaryBoxes(filtered);
-            renderPaginationControls('vehicles-pagination-bar', 'vehicles', vehCurrentPage, filtered.length, 'မျိုး', vehPageSize);
-        }
-
-        function exportVehiclesExcel() {
-            if (!ensureExcelLibrary()) return;
-            const filtered = getFilteredVehicles();
-            const vehCols = getEffectiveModuleColumns('vehicles');
-            const groups = getGroupedVehicles(filtered);
-            const exportRows = [];
-            let serial = 0;
-            groups.forEach(grp => {
-                grp.items.forEach(item => {
-                    serial += 1;
-                    const rowObj = { 'စဉ်': serial, 'အုပ်စု': grp.title };
-                    const map = {
-                        vehicleName: item.vehicleName || '', unit: item.unit || '',
-                        authorized: Number(item.authorized) || 0, onHand: calcVehicleOnHand(item),
-                        grade1: Number(item.grade1) || 0, grade2: Number(item.grade2) || 0,
-                        grade3: Number(item.grade3) || 0, grade4: Number(item.grade4) || 0,
-                        balance: calcVehicleBalance(item), remark: item.remark || ''
-                    };
-                    vehCols.visibleBuiltins.forEach(col => { rowObj[col.displayLabel] = map[col.key] ?? ''; });
-                    vehCols.customColumns.forEach(col => { rowObj[col.label] = (item.customFields && item.customFields[col.key]) || ''; });
-                    exportRows.push(rowObj);
-                });
-            });
-            const ws = XLSX.utils.json_to_sheet(exportRows.length ? exportRows : [{ 'မှတ်ချက်': 'စာရင်း မရှိပါ' }]);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Vehicles_State');
-            saveWorkbookToLocal(wb, `Vehicles_State_${new Date().toISOString().split('T')[0]}.xlsx`, 'ယာဉ်အခြေပြဇယား Local Excel ဖိုင် သိမ်းဆည်းပြီးပါပြီ');
-        }
-
-        function printVehiclesScreen() {
-            const filtered = getFilteredVehicles();
-            const vehCols = getEffectiveModuleColumns('vehicles');
-            const totals = calcVehiclesTotals(filtered);
-            const screenTitle = getMenuTitle('vehicles', 'ယာဉ်အခြေပြဇယား');
-            const headers = ['စဉ်', ...vehCols.visibleBuiltins.map(c => c.displayLabel), ...vehCols.customColumns.map(c => c.label)];
-            const groups = getGroupedVehicles(filtered);
-            let serial = 0;
-            let rowsHtml = '';
-            if (!filtered.length) {
-                rowsHtml = `<tr><td colspan="${headers.length}" style="text-align:center;color:#64748b;">စာရင်း မရှိပါ</td></tr>`;
-            } else {
-                groups.forEach(grp => {
-                    rowsHtml += `<tr><td colspan="${headers.length}" style="background:#e2e8f0;font-weight:700;">${escapeHtml(grp.title)}</td></tr>`;
-                    grp.items.forEach(item => {
-                        serial += 1;
-                        const map = {
-                            vehicleName: item.vehicleName || '', unit: item.unit || '',
-                            authorized: formatRecordCellNum(item, 'authorized', item.authorized, '_'), onHand: formatRecordCellNum(item, 'onHand', calcVehicleOnHand(item), '_'),
-                            grade1: formatRecordCellNum(item, 'grade1', item.grade1, '_'), grade2: formatRecordCellNum(item, 'grade2', item.grade2, '_'),
-                            grade3: formatRecordCellNum(item, 'grade3', item.grade3, '_'), grade4: formatRecordCellNum(item, 'grade4', item.grade4, '_'),
-                            balance: formatRecordCellNum(item, 'balance', calcVehicleBalance(item), '_'), remark: item.remark || ''
-                        };
-                        rowsHtml += `<tr><td style="text-align:center;">${toMyanmarNumerals(serial)}</td>${vehCols.visibleBuiltins.map(c => `<td${c.align === 'right' ? ' style="text-align:right;"' : (c.align === 'center' ? ' style="text-align:center;"' : '')}>${escapeHtml(map[c.key] ?? '')}</td>`).join('')}${vehCols.customColumns.map(c => `<td>${escapeHtml(formatTableTextNum(item.customFields && item.customFields[c.key], ''))}</td>`).join('')}</tr>`;
-                    });
-                    const grpTotals = calcVehiclesTotals(grp.items);
-                    const subCells = buildVehiclesTotalCellsHtml(vehCols, grpTotals, { isPrint: true, script: getCollectionPreferredScript(grp.items) });
-                    rowsHtml += `<tr style="background:#f8fafc;font-weight:700;"><td></td>${subCells.builtinTds}${subCells.customTds}</tr>`;
-                });
-            }
-            const tfootCells = buildVehiclesTotalCellsHtml(vehCols, totals, { isPrint: true, script: getCollectionPreferredScript(filtered) });
-            const printStyles = `@page { size: A4 landscape; margin: 10mm; } #di-print-sheet h2 { margin: 0 0 4px !important; font-size: 15px !important; font-weight: 700 !important; } #di-print-sheet .meta { font-size: 10px !important; color: #475569 !important; margin-bottom: 10px !important; } #di-print-sheet table { width: 100% !important; border-collapse: collapse !important; } #di-print-sheet th, #di-print-sheet td { border: 1px solid #cbd5e1 !important; padding: 5px 7px !important; font-size: 10px !important; } #di-print-sheet th, #di-print-sheet tfoot td { background: #f1f5f9 !important; font-weight: 700 !important; }`;
-            const bodyHtml = `<h2>${escapeHtml(screenTitle)}</h2><div class="meta">ထုတ်သည့်ရက်စွဲ - ${escapeHtml(toMyanmarNumerals(new Date().toLocaleDateString('en-GB')))} · ဖွဲ့စည်း: ${escapeHtml(toMyanmarNumerals(formatProdNum(totals.authorized)))} · ရရှိ: ${escapeHtml(toMyanmarNumerals(formatProdNum(totals.onHand)))}</div><table><thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr><td></td>${tfootCells.builtinTds}${tfootCells.customTds}</tr></tfoot></table>`;
-            printHtmlDocument(screenTitle, printStyles, bodyHtml);
-        }
-
-        function initTableZeroInputBehavior() {
-            document.addEventListener('focusin', (e) => {
-                const inp = e.target;
-                if (!inp || inp.tagName !== 'INPUT' || inp.disabled || inp.readOnly) return;
-                if (!inp.closest('table')) return;
-                const isNumTableInput = inp.getAttribute('inputmode') === 'decimal'
-                    || inp.dataset.rosterField === 'weaponQty'
-                    || inp.dataset.rosterField === 'ammoQty';
-                if (!isNumTableInput) return;
-                if (String(inp.value || '').trim() === '_') {
-                    inp.value = '';
-                }
-            });
-            document.addEventListener('focusout', (e) => {
-                const inp = e.target;
-                if (!inp || inp.tagName !== 'INPUT' || inp.disabled || inp.readOnly) return;
-                if (!inp.closest('table')) return;
-                if (inp.getAttribute('inputmode') !== 'decimal') return;
-                const raw = String(inp.value || '').trim();
-                if (!raw || parseMyanmarNumber(raw, 0) === 0) {
-                    inp.value = '_';
-                }
-            });
-        }
-
-        function initFloatingScrollButton() {
-            const workspace = document.getElementById('main-workspace');
-            if (workspace) {
-                workspace.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
-                if (typeof MutationObserver !== 'undefined') {
-                    let domSyncTimer = null;
-                    const screenObserver = new MutationObserver(() => {
-                        if (activeTabKey !== 'dashboard') {
-                            dashboardSummariesDirty = true;
-                            return;
-                        }
-                        clearTimeout(domSyncTimer);
-                        domSyncTimer = setTimeout(() => {
-                            if (activeTabKey === 'dashboard' && typeof refreshDashboardDynamicSummaries === 'function') {
-                                refreshDashboardDynamicSummaries(true);
-                            }
-                        }, 120);
-                    });
-                    screenObserver.observe(workspace, { childList: true });
-                }
-            }
-            window.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
-            document.addEventListener('scroll', updateFloatingScrollButton, { passive: true });
-            updateFloatingScrollButton();
-        }
-    </script>
-</body>
-</html>
