@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Data Information Mobile App",
   "scripts": {
-    "build": "node -e \"const fs=require('fs'); if(!fs.existsSync('www')) fs.mkdirSync('www'); fs.copyFileSync('index.html', 'www/index.html'); console.log('Web assets built to www/');\"",
+    "build": "node -e \"const fs=require('fs'); if(!fs.existsSync('www')) fs.mkdirSync('www'); for (const f of ['index.html','app.js','tailwindcss.js','xlsx.full.min.js','manifest.json','service-worker.js','favicon.ico','apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','icon.svg','di-logo.png']) if (fs.existsSync(f)) fs.copyFileSync(f, 'www/'+f); console.log('Web assets built to www/');\"",
     "cap:sync": "npx cap sync android",
     "cap:build": "npx cap build android"
   },
