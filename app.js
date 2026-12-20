@@ -3285,6 +3285,10 @@ const effectiveHeaderTitle = isNameListNavigationView
 : localizeDisplayText(getTabHeaderTitleForKey(tabName, targetInfo.title));
 if (headerIconEl) headerIconEl.innerHTML = getTabHeaderIconSvg(isNameListNavigationView ? 'civilian-master' : tabName, 'w-5 h-5');
 if (headerTitleEl) headerTitleEl.textContent = getAppTitle();
+['armory-screen-title', 'dependents-screen-title', 'personnel-screen-title'].forEach(id => {
+const el = document.getElementById(id);
+if (el) el.textContent = effectiveHeaderTitle || '';
+});
 const screenTitleEl = document.getElementById('page-header-screen-title');
 if (screenTitleEl) {
 screenTitleEl.textContent = effectiveHeaderTitle || '';
@@ -23700,6 +23704,10 @@ if (screenTitleEl) {
 screenTitleEl.textContent = effective || '';
 screenTitleEl.classList.toggle('hidden', !effective);
 }
+['armory-screen-title', 'dependents-screen-title', 'personnel-screen-title'].forEach(id => {
+const el = document.getElementById(id);
+if (el) el.textContent = effective || '';
+});
 const cmTitleEl = document.getElementById('civilian-master-title');
 if (cmTitleEl && ['officer', 'soldier', 'staff', 'civilian', 'civilian-master', 'personnel'].includes(activeTabKey)) {
 cmTitleEl.textContent = effective;
